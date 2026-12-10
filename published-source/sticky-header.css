@@ -1,7 +1,7 @@
-/* Shared frosted navigation: always accessible while scrolling. */
+/* Shared opaque navigation: keep the same dark color on every page. */
 :root{--site-header-height:96px}
 html{scroll-padding-top:calc(var(--site-header-height) + 24px)}
-body>header{position:fixed!important;inset:0 0 auto!important;width:100%;max-width:none!important;height:var(--site-header-height)!important;min-height:0!important;margin:0!important;padding:0 max(4vw,24px)!important;z-index:100;background:rgba(17,18,24,.78)!important;color:#fff!important;border-bottom:1px solid #ffffff18;box-shadow:0 5px 24px #00000012;-webkit-backdrop-filter:blur(22px) saturate(125%);backdrop-filter:blur(22px) saturate(125%);animation:none!important;transform:none!important;opacity:1!important}
+body>header{position:fixed!important;inset:0 0 auto!important;width:100%;max-width:none!important;height:var(--site-header-height)!important;min-height:0!important;margin:0!important;padding:0 max(4vw,24px)!important;z-index:100;background:#111218!important;color:#fff!important;border-bottom:1px solid #ffffff18;box-shadow:0 5px 24px #00000012;-webkit-backdrop-filter:none;backdrop-filter:none;animation:none!important;transform:none!important;opacity:1!important}
 body.course-page,body.subpage-page,body.faculty-page,body.works-page{padding-top:var(--site-header-height)}
 body>header nav a{color:#eee}
 body>header nav a:hover{color:var(--gold)}
@@ -10,7 +10,7 @@ body>header .brand{flex-basis:auto!important}
 .profile-tabs{top:var(--site-header-height)}
 .profile-section,.profile-talk{scroll-margin-top:70px}
 .skip,.faculty-skip{z-index:110}
-@supports not (backdrop-filter:blur(1px)){body>header{background:rgba(17,18,24,.96)!important}}
+@supports not (backdrop-filter:blur(1px)){body>header{background:#111218!important}}
 @media(max-width:850px){
  :root{--site-header-height:84px}
  body>header{gap:16px!important;padding:0 22px!important;flex-wrap:nowrap!important}

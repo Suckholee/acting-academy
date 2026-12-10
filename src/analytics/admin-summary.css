@@ -62,7 +62,10 @@
 .kjt-section-description{min-width:0}.kjt-section-path{display:block;font:11px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;margin:4px 0;color:#526b60}
 .kjt-section-related{margin-top:6px;font-size:12px}.kjt-section-related summary{cursor:pointer;color:#214e43}.kjt-section-related a{display:block;color:#214e43;padding:4px 0}
 @media(max-width:600px){.kjt-dwell-table{min-width:570px}.kjt-dwell-table td:first-child{min-width:270px}.kjt-section-destination{gap:10px}.kjt-section-destination img{flex-basis:88px;width:88px;height:64px}}
-.kjt-application-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.kjt-application-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+@media(max-width:600px){.kjt-application-counts{grid-template-columns:1fr}}
 .kjt-application-count{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;border:1px solid #d4d1c8;border-radius:12px;background:#f7f8f2}
 .kjt-application-count span{font-size:13px;color:#60736c}.kjt-application-count strong{font-size:26px;color:#214e43}.kjt-application-count a{font-size:12px;color:#214e43}
+.kjt-page-tools{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 8px}.kjt-page-tools input{flex:1;min-width:180px;padding:10px 12px;border:1px solid #aab8b0;border-radius:8px;font:inherit;background:#fff;color:#253b3b}.kjt-page-tools input:focus-visible{outline:3px solid #bd941e;outline-offset:2px}
+.kjt-page-table-wrap{overflow-x:auto}.kjt-page-table{min-width:720px}.kjt-page-table td:first-child{min-width:240px;max-width:400px}.kjt-page-table a{display:block;color:#214e43;font-weight:700;text-decoration:underline;text-underline-offset:3px}.kjt-page-table small{margin-top:4px;overflow-wrap:anywhere}
 @media(max-width:600px){.kjt-sources-page-header{padding:14px 16px;gap:10px}.kjt-sources-page-header nav{order:2;flex-basis:100%;gap:3px}.kjt-sources-page-header nav a{font-size:12px;padding:7px 9px}.kjt-sources-page-header button{margin-left:auto}.kjt-sources-page-main{margin:28px auto;padding:0 14px 30px}.kjt-sources-page-main h1{font-size:28px}}

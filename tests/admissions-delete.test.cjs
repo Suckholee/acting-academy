@@ -36,6 +36,10 @@ async function screen({count=1,confirm=true,remove=async()=>({ok:true,json:async
  const calls=[],prompts=[];window.confirm=message=>{prompts.push(message);return confirm;};
  const fetch=async(url,options={})=>{
   calls.push({url,...options});if(options.method==='DELETE')return remove(options);
+  if(options.method==='PATCH'){
+   const {completed}=JSON.parse(options.body);
+   return {ok:true,json:async()=>({record:{id,consultation_completed:completed}})};
+  }
   return {ok:true,json:async()=>url==='/api/admin-auth'?{authenticated:true}:{records,scheduleReady}};
  };
  const requireLocal=require('node:module').createRequire(path.resolve('src/admissions/app.js'));
@@ -66,4 +70,18 @@ test('detail deletion blocks repeat requests and closes the dialog after success
  finish({ok:true,json:async()=>({id})});await deletion;
  assert.equal(ui.document.querySelector('dialog'),null);assert.match(ui.document.querySelector('.register-bar').textContent,/총 0명/);
  ui.button('타임테이블형').onclick();assert.equal(ui.document.querySelector('.calendar-event'),null);assert.equal(ui.document.querySelector('.unscheduled'),null);
+});
+
+test('completed contacts leave the active list and can be restored from the completed list',async()=>{
+ const ui=await screen();
+ let box=ui.document.querySelector('.consultation-completion input');
+ assert.equal(box.checked,false);box.checked=true;await box.onchange();
+ assert.equal(ui.document.querySelector('.consultation-completion input'),null);
+ ui.button('상담 완료 1명').onclick();
+ box=ui.document.querySelector('.consultation-completion input');
+ assert.equal(box.checked,true);box.checked=false;await box.onchange();
+ assert.equal(ui.document.querySelector('.consultation-completion input'),null);
+ ui.button('진행 중 1명').onclick();
+ assert.equal(ui.document.querySelector('.consultation-completion input').checked,false);
+ assert.deepEqual(ui.calls.filter(call=>call.method==='PATCH').map(call=>JSON.parse(call.body).completed),[true,false]);
 });

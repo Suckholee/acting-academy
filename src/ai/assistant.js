@@ -5,11 +5,11 @@ async function request(url,options={}){const response=await fetch(url,{credentia
 const post=(url,data)=>request(url,{method:'POST',body:JSON.stringify(data)});
 const tasks=workspace?[
  ['reply','상담 답변 초안','문의 내용을 입력하면 담당자가 검토할 답변을 작성합니다.','처음 연기를 배우는데 어떤 반이 좋을까요?'],
- ['summary','상담 요약','상담 기록의 핵심과 다음 확인 사항을 정리합니다.','성인 입문자가 취미반과 카메라 연기 과정에 관심이 있습니다. 수업 시간과 수강료를 문의했습니다.'],
+ ['summary','상담 요약','상담 기록의 핵심과 다음 확인 사항을 정리합니다.','성인 입문자가 퇴근 후 연기와 카메라 연기에 관심이 있습니다. 수업 시간과 수강료를 문의했습니다.'],
  ['faq','FAQ 제안','문의 기록에서 자주 묻는 질문과 답변 후보를 만듭니다.','처음 배우는 사람도 수강할 수 있나요? 시니어 과정도 있나요? 수업 시간은 언제인가요?'],
- ['marketing','홍보 글 초안','제공한 사실을 바탕으로 공지와 SNS 글을 작성합니다.','취미로 연기를 시작하고 싶은 분들에게 취미반을 소개해주세요. 개강일과 수강료는 담당자에게 문의하도록 안내해주세요.'],
+ ['marketing','홍보 글 초안','제공한 사실을 바탕으로 공지와 SNS 글을 작성합니다.','취미로 연기를 시작하고 싶은 분들에게 퇴근 후 연기를 소개해주세요. 개강일과 수강료는 담당자에게 문의하도록 안내해주세요.'],
  ['review','후기 편집','실제 후기의 의미를 유지하며 문장을 다듬습니다.','처음에는 사람들 앞에서 말하기가 어색했는데, 연습하면서 조금씩 편해졌어요.']
-]:[['inquiry','AI 문의','교육과정에 대해 편하게 물어보세요.','처음 연기를 배우는데 어떤 과정이 있나요?'],['recommend','과정 추천','관심 분야와 수강 목적을 알려주세요.','취미로 뮤지컬과 보컬을 배우고 싶어요.']];
+]:[['inquiry','AI 문의','교육과정에 대해 편하게 물어보세요.','처음 연기를 배우는데 어떤 과정이 있나요?'],['recommend','과정 추천','관심 분야와 수강 목적을 알려주세요.','퇴근 후 연기를 배우고 나만의 영상을 남기고 싶어요.']];
 let task=tasks[0][0],busy=false,mode='unavailable';
 const root=node(workspace?'section':'dialog',null,{class:'academy-ai '+(workspace?'ai-workspace':'ai-chat'),'aria-label':workspace?'AI 작업실':'AI 상담'});
 if(workspace)workspace.append(root);else document.body.append(root);
@@ -19,9 +19,9 @@ let launcher;
 if(!workspace){const close=node('button','닫기',{type:'button',class:'ai-close'});close.onclick=()=>root.close();header.append(close);launcher=node('button','✦ AI 상담',{type:'button',class:'ai-launcher','aria-haspopup':'dialog'});launcher.onclick=()=>{if(!root.open)root.showModal();};document.body.append(launcher);root.addEventListener('close',()=>launcher.focus());}
 root.append(header);
 const builtInAnswer=text=>{
- if(/수강료|비용|가격|얼마/.test(text))return '기본 교습비는 월 40만 원입니다. 주 1회, 회당 3시간(8명 기준), 최대 8명으로 안내합니다. 기본 교습비 기준 3개월 등록 시 10% 할인되어 108만 원입니다. 프리미엄·개인 레슨은 별도 문의이며, 반별 일정과 등록 가능 여부는 담당자가 확인해 드립니다.';
+ if(/수강료|비용|가격|얼마/.test(text))return require('../../content/course-copy.json').tuition+' '+require('../../content/course-copy.json').schedule;
  if(/위치|주소|오시는|어디/.test(text))return '서울 강서구 공항대로 186, 로뎀타워 306호입니다. 마곡역 4번 출구에서 도보 약 1분입니다. 대표전화 02-2666-4528, 상담 담당 010-9942-4528로 문의하실 수 있습니다.';
- if(/과정|어떤 반|종류/.test(text))return '다음 과정을 안내하고 있습니다.\n\n'+courseCatalog.map(c=>'• '+c.title+(c.audience?' ('+c.audience+')':'')).join('\n')+'\n\n관심 있는 분야를 알려주시면 안내해 드립니다. 반별 일정과 등록 가능 여부는 담당자 확인이 필요합니다.';
+ if(/과정|어떤 반|종류/.test(text))return '다음 과정을 안내하고 있습니다.\n\n'+courseCatalog.map(c=>'• '+c.title).join('\n')+'\n\n관심 있는 분야를 알려주시면 안내해 드립니다. 반별 일정과 등록 가능 여부는 담당자 확인이 필요합니다.';
  if(/안녕|반가|처음/.test(text))return '안녕하세요. 김정태 배우아카데미입니다! 처음 배우는 분도 시작하실 수 있습니다. 관심 있는 분야나 수강 목적을 알려주세요. 아래 수강 신청하기 버튼으로 담당자에게 신청을 남길 수 있습니다.';
  return null;
 };
@@ -51,7 +51,7 @@ const submit=node('button',workspace?'초안 만들기':'답변 받기',{type:'s
 const status=node('p','',{role:'status',class:'ai-status'});form.append(label,input,consentLabel,submit,status);tools.append(form);
 const result=node('section',null,{class:'ai-result',hidden:''});const output=node('textarea',null,{rows:workspace?'12':'8','aria-label':workspace?'검토 및 수정할 AI 초안':'AI 안내 답변',...(!workspace?{readonly:''}:{})});
 const resultTitle=node('h3',workspace?'검토할 초안':'안내 답변');result.append(resultTitle,output);
-const links=node('div',null,{class:'ai-links'});for(const [title,url]of [['교육과정 보기','/programs'],['FAQ 보기','/faq'],['수강 신청하기','/apply']])links.append(node('a',title,{href:url}));result.append(links);
+const links=node('div',null,{class:'ai-links'});for(const [title,url]of [['교육과정 보기','/programs'],['FAQ 보기','/faq'],['수강 신청하기','/apply'],['내 문의함','/inquiries']])links.append(node('a',title,{href:url}));result.append(links);
 if(workspace){const copy=node('button','수정한 초안 복사',{type:'button',class:'ai-secondary'});copy.onclick=async()=>{try{await navigator.clipboard.writeText(output.value);status.textContent='초안을 복사했습니다. 게시 전 내용을 확인해주세요.';}catch{output.focus();output.select();status.textContent='초안을 선택했습니다. 복사 기능을 이용해주세요.';}};result.append(copy);}
 tools.append(result,node('p',workspace?'생성한 초안은 확인·수정한 뒤 사용하세요. 자동 게시되거나 발송되지 않습니다.':'AI 안내는 참고용입니다. 수강 확정은 담당자의 일정·등록 가능 여부 확인 후 진행됩니다.',{class:'ai-footnote'}));
 form.onsubmit=async event=>{event.preventDefault();if(busy)return;if(!workspace){const answer=builtInAnswer(input.value);if(answer||mode==='unavailable'){output.value=answer||'수강료·교육과정·위치는 위 버튼에서 바로 확인하실 수 있습니다. 자세한 문의는 수강 신청을 남기시거나 010-9942-4528로 연락해주세요.';resultTitle.textContent='기본 안내';result.hidden=false;status.textContent='';return;}}if(mode==='live'&&!consent.checked){status.textContent='AI 처리 안내에 동의해주세요.';return;}busy=true;submit.disabled=true;buttons.forEach(b=>b.disabled=true);result.hidden=true;status.textContent=workspace?'초안을 작성하고 있습니다…':'안내를 준비하고 있습니다…';try{const data=await post('/api/ai-assistant',{task,text:input.value,consent:consent.checked});output.value=data.answer;resultTitle.textContent=data.mode==='demo'?'시연용 예시 결과':workspace?'검토할 초안':'AI 안내 답변';result.hidden=false;status.textContent=data.mode==='demo'?'실제 AI가 생성한 답변이 아닌 기능 시연용 예시입니다.':'답변이 준비되었습니다.';}catch(error){status.textContent=error.message;}finally{busy=false;submit.disabled=workspace&&mode==='unavailable';buttons.forEach(b=>b.disabled=false);}};

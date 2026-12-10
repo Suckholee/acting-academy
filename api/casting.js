@@ -1,4 +1,5 @@
 const {castingApplicant}=require('./_casting-member');
+const {normalizeCastingSource}=require('../src/casting/source.cjs');
 const access=require('./_casting-access');
 const crypto=require('node:crypto'),auth=require('./_admin'),core=require('./_casting'),m=require('../src/casting/model.cjs');
 function createHandler({repo=core.repository(),storage=core.bucket,limit=core.rateLimit,now=()=>Date.now(),requireMember=castingApplicant}={}){return async(req,res)=>{
@@ -34,9 +35,14 @@ function createHandler({repo=core.repository(),storage=core.bucket,limit=core.ra
    return res.json({signedUrl:data.signedUrl,receipt:core.signReceipt(file),type:file.type});
   }
   if(b.action!=='submit')throw core.fail(400,'요청을 확인해주세요.');
+  if(b.includeMemberPortfolio!==undefined&&typeof b.includeMemberPortfolio!=='boolean')throw core.fail(400,'포트폴리오 제출 선택을 확인해주세요.');
+  if(b.includeMemberPortfolio&&!applicant)throw core.fail(403,'본인 계정으로 로그인해 포트폴리오를 제출해주세요.');
   for(const receipt of [b.receipt,...(Array.isArray(b.photos)?b.photos.map(p=>p.receipt):[])]){if(core.receipt(receipt,c.id,now()).memberId!==applicant?.id)throw core.fail(403,'본인 계정에서 첨부한 자료로 지원해주세요.');}
   const file=await core.verifiedFile(b.receipt,c.id,storage,'document',now()),photos=await core.verifiedPhotos(b.photos,c.id,storage,now());
-  const result=await repo.submit(c,m.cleanApplication(b.answers),{...file,submittedAs:applicant?'member':'guest',...(applicant?{memberId:applicant.id}:{}),...(photos.length?{photos}:{})});
+  const answers=m.cleanApplication(b.answers);
+  if(b.entrySource!==undefined)answers.entrySource=normalizeCastingSource(b.entrySource);
+  if(b.includeMemberPortfolio)answers.includeMemberPortfolio=true;
+  const result=await repo.submit(c,answers,{...file,submittedAs:applicant?'member':'guest',...(applicant?{memberId:applicant.id}:{}),...(photos.length?{photos}:{}),...(b.includeMemberPortfolio?{memberPortfolio:true}:{})});
   if(!result?.id)throw Error('not_saved');
   return res.status(201).json({id:result.id,editKey:core.editKey(result.id),message:'지원서가 접수되었습니다. 일정 및 결과는 담당자가 별도로 안내합니다.'});
  }catch(e){if(e.retryAfter)res.setHeader('Retry-After',String(e.retryAfter));return res.status(e.status||503).json({error:e.status?e.message:'저장을 확인하지 못했습니다. 잠시 후 다시 시도해주세요.'});}

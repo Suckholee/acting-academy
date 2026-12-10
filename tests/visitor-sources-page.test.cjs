@@ -10,7 +10,7 @@ const data=period=>({period,from:'2026-10-23',through:'2026-10-29',updatedAt:'20
 const ok=data=>({ok:true,json:async()=>data});
 function panel(fetcher){
   const {document}=parseHTML('<html><body></body></html>');
-  const context={module:{exports:{}},require:()=>({sourceName}),document,fetch:fetcher,AbortSignal,Date,Number,setTimeout:()=>1,clearTimeout(){}};
+  const context={module:{exports:{}},require:()=>require('../src/analytics/source-model.cjs'),document,fetch:fetcher,AbortSignal,Date,Number,setTimeout:()=>1,clearTimeout(){}};
   vm.runInNewContext(fs.readFileSync('src/analytics/source-panel.cjs','utf8'),context);
   const widget=context.module.exports.createVisitorSources({fetcher});document.body.append(widget.element);return{widget,document};
 }
@@ -37,4 +37,12 @@ test('dedicated page requires admin authentication and honors the period in its 
     else{assert.deepEqual(calls,['/api/admin-auth']);assert.ok(document.querySelector('input[type="password"]'));assert.equal(document.querySelectorAll('tbody tr').length,0);}
     assert.equal(document.querySelector('dialog'),null);
   }
+});
+
+test('Naver detail table distinguishes failed reads from zero and keeps AI sources visible',async()=>{
+ const payload={...data('today'),sources:[{hostname:'chatgpt.com',visitors:0,pageviews:0,grouped:true},{hostname:'gemini.google.com',visitors:2,pageviews:3,grouped:true}],naverChannels:[{key:'search',visitors:7,pageviews:9},{key:'blog',visitors:null,pageviews:null},{key:'cafe',visitors:0,pageviews:0},{key:'other',visitors:1,pageviews:1}]};
+ const {widget}=panel(async()=>ok(payload));widget.setActive(true);await flush();
+ const rows=widget.element.querySelector('[aria-label="네이버 서비스별 방문자와 조회 수"]').querySelectorAll('tbody tr');
+ assert.match(rows[0].textContent,/네이버 검색7명9회/);assert.match(rows[1].textContent,/네이버 블로그조회 불가조회 불가/);assert.match(rows[2].textContent,/네이버 카페0명0회/);
+ assert.match(widget.element.textContent,/ChatGPT/);assert.match(widget.element.textContent,/Gemini/);widget.setActive(false);
 });

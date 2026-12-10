@@ -1,0 +1,13 @@
+const fs=require('node:fs'),path=require('node:path');
+const {planImport}=require('../src/reservations/roster.cjs');
+const dir=process.argv[2];if(!dir)throw Error('명단 작업 폴더를 지정해주세요.');
+const read=name=>JSON.parse(fs.readFileSync(path.join(dir,name),'utf8'));
+const drive=read('drive-roster.json'),web=read('website-roster.json'),castik=read('castik-roster.json');
+const rows=web.map(r=>({name:r.answers.name,phone:r.answers.phone,email:r.answers.email||'',application_id:r.id,sources:['홈페이지 · '+r.id]}));
+for(const [id,name,phone] of castik)rows.push({name,phone,sources:['https://castik.co.kr/mystudio/357/auditions/653/applications/'+id]});
+let excluded=0;
+drive.sheets['시트1'].values.slice(1).forEach((r,i)=>{if(!['캐스틱오디션','홈페이지'].includes(r[6])){excluded++;return;}rows.push({name:r[1],phone:r[4],sources:[drive.url+'#gid=0&range=B'+(i+2)+' · '+r[6]]});});
+drive.sheets['메일 유입'].values.slice(1).forEach((r,i)=>rows.push({name:r[1],phone:r[4],sources:[drive.url+'#gid=1408640769&range=B'+(i+2)+' · '+r[5],...(r[7]?[r[7]]:[])]}));
+const plan=planImport(rows),report={preparedAt:new Date().toISOString(),sources:{website:web.length,castikApplications:castik.length,driveMain:drive.sheets['시트1'].values.length-1-excluded,driveEmail:drive.sheets['메일 유입'].values.length-1,excludedWorkshop:excluded},input:plan.inputCount,ready:plan.ready.length,duplicateRows:plan.duplicates,reviewRows:plan.review.length,reviewReasons:plan.review.reduce((a,r)=>(a[r.issue]=(a[r.issue]||0)+1,a),{})};
+for(const [file,data] of Object.entries({'import-ready.json':plan.ready,'import-review.json':plan.review,'import-summary.json':report}))fs.writeFileSync(path.join(dir,file),JSON.stringify(data,null,2),{mode:0o600});
+console.log(JSON.stringify(report,null,2));

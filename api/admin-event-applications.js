@@ -1,12 +1,15 @@
 const auth = require('./_admin');
 const store = require('./_cms-store');
-const {EVENT, TAG} = require('./event-application');
+const {TAG} = require('./event-application');
+const {getEvent, getSession} = require('../src/events/schedule.cjs');
 function createHandler({database = store, requireAdmin = (...args) => auth.requireAdmin(...args)} = {}) {
   return async (req, res) => {
     res.setHeader('Cache-Control', 'private, no-store');
     if (!await requireAdmin(req, res)) return;
     if (!['GET', 'DELETE', 'PATCH'].includes(req.method)) { res.setHeader('Allow', 'GET, DELETE, PATCH'); return res.status(405).json({error: '지원하지 않는 요청입니다.'}); }
-    const eventFilter = 'purposes=cs.' + encodeURIComponent(JSON.stringify([TAG])) + '&courses=cs.' + encodeURIComponent(JSON.stringify([EVENT]));
+    const event = getEvent(req.query?.eventId ?? new URL(req.url || '/', 'http://localhost').searchParams.get('eventId') ?? undefined);
+    if (!event) return res.status(400).json({error: '특강을 확인해주세요.'});
+    const eventFilter = 'purposes=cs.' + encodeURIComponent(JSON.stringify([TAG])) + '&courses=cs.' + encodeURIComponent(JSON.stringify([event.title]));
     if (req.method === 'PATCH') {
       let data; try { data = auth.body(req); } catch { return res.status(400).json({error: '메모 내용을 확인해주세요.'}); }
       if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(data?.id || '') || typeof data.note !== 'string' || data.note.length > 2000 || typeof data.previousNote !== 'string') return res.status(400).json({error: '메모는 2,000자 이내로 입력해주세요.'});
@@ -36,7 +39,25 @@ function createHandler({database = store, requireAdmin = (...args) => auth.requi
     }
     try {
       const records = await database.request('/rest/v1/academy_inquiries?select=id,name,phone,created_at,memo&' + eventFilter + '&order=created_at.asc,id.asc&limit=1000');
-      return res.json({event: EVENT, capacity: 40, records: records.map(record => { let survey = {}, adminNote = ''; try { const parsed = JSON.parse(record.memo || '{}'); adminNote = typeof parsed.adminNote === 'string' ? parsed.adminNote : ''; if(parsed.eventId === 'kim-jung-tae-20261107') survey = {gender:parsed.gender || '',ageGroup:parsed.ageGroup || '',interests:Array.isArray(parsed.interests) ? parsed.interests : [],experience:parsed.experience || '',question:parsed.question || ''}; } catch {} const {memo, ...basic} = record; return {...basic, survey, adminNote}; })});
+      return res.json({event: event.title, capacity: event.capacity, records: records.map(record => {
+        let survey = {};
+        let adminNote = '';
+        let session = '';
+        try {
+          const parsed = JSON.parse(record.memo || '{}');
+          adminNote = typeof parsed.adminNote === 'string' ? parsed.adminNote : '';
+          if (parsed.eventId === event.id) {
+            survey = {
+              gender: parsed.gender || '', ageGroup: parsed.ageGroup || '',
+              interests: Array.isArray(parsed.interests) ? parsed.interests : [],
+              experience: parsed.experience || '', question: parsed.question || ''
+            };
+            session = getSession(event, parsed.sessionId)?.label || '';
+          }
+        } catch {}
+        const {memo, ...basic} = record;
+        return {...basic, survey, adminNote, ...(event.sessions ? {session} : {})};
+      })});
     } catch { return res.status(503).json({error: '특강 신청 명단을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.'}); }
   };
 }

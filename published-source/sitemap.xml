@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.kactstar.com/events/kim-jung-tae-20261211</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://www.kactstar.com/about</loc><lastmod>2026-10-15</lastmod></url>
   <url><loc>https://www.kactstar.com/facilities</loc><lastmod>2026-10-15</lastmod></url>
   <url><loc>https://www.kactstar.com/faq</loc><lastmod>2026-10-16</lastmod></url>
@@ -14,10 +15,12 @@
   <url><loc>https://www.kactstar.com/works</loc><lastmod>2026-10-15</lastmod></url>
   <url><loc>https://www.kactstar.com/terms</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://www.kactstar.com/privacy</loc><lastmod>2026-10-26</lastmod></url>
-  <url><loc>https://www.kactstar.com/courses/camera</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://www.kactstar.com/courses/camera-advanced</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://www.kactstar.com/courses/premium</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://www.kactstar.com/courses/audition-prep</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://www.kactstar.com/courses/senior-model</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://www.kactstar.com/courses/hobby</loc><lastmod>2026-10-20</lastmod></url>
+  <url><loc>https://www.kactstar.com/press</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://www.kactstar.com/courses/camera</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://www.kactstar.com/courses/camera-advanced</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://www.kactstar.com/courses/premium</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://www.kactstar.com/courses/audition-prep</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://www.kactstar.com/courses/senior-model</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://www.kactstar.com/courses/hobby</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://www.kactstar.com/courses/k-actor</loc><lastmod>2026-11-12</lastmod></url>
 </urlset>

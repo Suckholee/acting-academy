@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { parseHTML } = require('linkedom');
+const courseIds = new Set(require('../content/courses.json').map(course => course.id));
 
 // Run after page generators so every public consultation entry uses the same form.
 function unifyConsultationLinks(directory) {
@@ -20,9 +21,10 @@ function unifyConsultationLinks(directory) {
         link.innerHTML = node.innerHTML;
         node.replaceWith(link);
       }
+      const course = new URL(link.getAttribute('href') || '/', 'https://www.kactstar.com').searchParams.get('consult') || link.getAttribute('data-consult');
       link.removeAttribute('data-consult');
       link.removeAttribute('type');
-      link.setAttribute('href', '/apply');
+      link.setAttribute('href', courseIds.has(course) ? '/apply?course=' + encodeURIComponent(course) : '/apply');
       // Keep existing layout and course-specific wording while removing telephone prompts.
       link.innerHTML = link.innerHTML.replace(/1:1 교육 전화 상담하기/g, '1:1 교육 상담 신청하기').replace(/전화 상담/g, '상담 신청').replace(/학원으로 전화하기|상담 담당자에게 전화하기/g, '상담 신청하기');
       dirty = true;

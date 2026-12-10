@@ -139,3 +139,125 @@ body:has(#member-app) .language-picker{position:static;width:max-content;max-wid
 @media(prefers-reduced-motion:reduce){.dashboard-nav button{transition:none}}
 
 @media(max-width:450px){.dashboard-nav svg{display:none}.dashboard-nav button{font-size:11px;padding:12px 8px}}
+
+.member-portfolio,.member-portfolio-sections,.member-portfolio-rows{display:grid;gap:16px;min-width:0}
+.member-portfolio-toolbar,.member-portfolio-actions,.member-portfolio-credit-heading,.member-portfolio-photo-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.member-portfolio-toolbar,.member-portfolio-credit-heading,.member-portfolio-photo-nav{justify-content:space-between}
+.member-portfolio-layout{display:grid;grid-template-columns:minmax(190px,.82fr) minmax(0,1.45fr);gap:16px;align-items:start}
+.member-portfolio .member-portfolio-profile{padding:0;overflow:hidden}
+.member-portfolio-portrait{aspect-ratio:2/3;display:grid;place-items:center;background:#f2eee9;color:#62564e}
+.member-portfolio-portrait img{width:100%;height:100%;object-fit:cover;min-height:0}
+.member-portfolio-caption,.member-portfolio-photo-nav{padding:12px 16px}
+.member-portfolio-caption h2,.member-portfolio-card h2{margin:0 0 10px}
+.member-portfolio-card p,.member-portfolio-caption p,.member-portfolio-credit h3{margin:0}
+.member-portfolio-card>p{margin-bottom:12px}
+.member-portfolio-info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0}
+.member-portfolio-info dt{font-weight:650}
+.member-portfolio-info dd{margin:0;overflow-wrap:anywhere}
+.member-portfolio-copy{white-space:pre-wrap;overflow-wrap:anywhere}
+.member-portfolio-credit{display:grid;gap:8px;border:1px solid #e7e2dc;border-radius:12px;padding:14px;margin-bottom:10px}
+.member-portfolio-credit:last-child{margin-bottom:0}
+.member-portfolio-credit time{font-size:.9rem;color:#665c54}
+.member-portfolio-card .member-button,.member-portfolio-photo-nav .member-button{min-height:36px;font-size:.86rem}
+.member-portfolio-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.member-portfolio-thumbs button,.member-portfolio-mini{display:grid;place-items:center;aspect-ratio:2/3;overflow:hidden;border:1px solid #e7e2dc;border-radius:8px;padding:0;background:#f2eee9;color:#62564e}
+.member-portfolio-thumbs button{cursor:pointer}
+.member-portfolio-thumbs img,.member-portfolio-mini img{width:100%;height:100%;min-height:0;object-fit:cover}
+.member-portfolio-card video,.member-portfolio-card iframe{display:block;width:100%;max-width:640px;aspect-ratio:16/9;border:0;border-radius:10px}
+.member-portfolio-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.member-portfolio .member-field{min-width:0;margin-bottom:12px}
+.member-portfolio .member-field select,.member-portfolio-textarea{width:100%;padding:10px 12px;border:1px solid #d9d3ca;border-radius:8px;background:#fff;color:inherit;font:inherit}
+.member-portfolio-textarea{resize:vertical}
+.member-portfolio-file{display:flex;gap:10px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere;margin:0 0 8px}
+.member-portfolio-mini{width:44px}
+.member-portfolio-rows:not(:empty){margin-bottom:12px}
+.member-portfolio [hidden]{display:none}
+@media(max-width:720px){
+ .member-portfolio-layout{grid-template-columns:minmax(0,1fr)}
+ .member-portfolio-profile{max-width:400px;width:100%}
+}
+@media(max-width:420px){
+ .member-portfolio-fields{grid-template-columns:minmax(0,1fr)}
+}
+
+.member-signup-page {
+  background: radial-gradient(ellipse at 12% 5%, #eaddc5 0%, transparent 48%), #f5f1e9;
+}
+.member-signup-page .member-layout:not(.member-admin-layout) {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  width: min(calc(100% - 48px), 1040px);
+  max-width: none;
+  margin: 44px auto;
+  background: #fff;
+  border: 1px solid #ddd2c1;
+  border-radius: 22px;
+  box-shadow: 0 24px 65px #32231224;
+}
+.member-signup-page .member-main {
+  min-width: 0;
+  padding: clamp(24px, 4vw, 46px);
+}
+.signup-benefits {
+  min-width: 0;
+  padding: 38px;
+  color: #fffaf2;
+  background: #1c1716;
+  background-image: linear-gradient(180deg, #1c171622 0, #1c171677 165px, #1c1716 320px), url('/assets/course-camera-actors-ai-20261016.jpg');
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 100% auto;
+}
+.signup-benefits-content { margin-top: clamp(160px, 20vw, 226px); }
+.signup-benefits h2 {
+  margin: 0 0 24px;
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.32;
+  letter-spacing: -.035em;
+  word-break: keep-all;
+}
+.signup-benefits ul { margin: 0; padding: 0; list-style: none; }
+.signup-benefits li {
+  display: grid;
+  grid-template-columns: 43px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding: 15px 0;
+  border-top: 1px solid #fff5e229;
+}
+.signup-benefit-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid #ebcb8b57;
+  border-radius: 11px;
+  background: #ebcb8b16;
+  color: #f2cf88;
+}
+.signup-benefit-icon svg { width: 23px; height: 23px; }
+.signup-benefits strong { font-size: 15px; }
+.signup-benefits p { margin: 3px 0 0; color: #dfd3c6; font-size: 13px; word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .member-signup-page .member-layout:not(.member-admin-layout) {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(calc(100% - 32px), 540px);
+    margin: 24px auto;
+    border-radius: 16px;
+  }
+  .signup-benefits {
+    padding: 22px;
+    background-image: linear-gradient(115deg, #1c1716 10%, #1c1716ee 65%, #1c1716c9), url('/assets/course-camera-actors-ai-20261016.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+  .signup-benefits-content { margin-top: 0; }
+  .signup-desktop-break { display: none; }
+  .signup-benefits h2 { font-size: 20px; margin-bottom: 13px; }
+  .signup-benefits li { grid-template-columns: 31px minmax(0, 1fr); gap: 10px; padding: 9px 0; }
+  .signup-benefits li:last-child { padding-bottom: 0; }
+  .signup-benefit-icon { width: 31px; height: 31px; border-radius: 8px; }
+  .signup-benefit-icon svg { width: 17px; height: 17px; }
+  .signup-benefits strong { font-size: 13px; }
+  .signup-benefits p { font-size: 12px; margin-top: 1px; }
+}

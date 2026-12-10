@@ -1,0 +1,12 @@
+// Local preview only. All records are lost when the preview process stops.
+const {randomUUID}=require('node:crypto');
+function inquiryRepository(){const threads=new Map(),messages=new Map();const copy=x=>structuredClone(x);return {
+ async list(user,offset){return [...threads.values()].filter(t=>!user||t.user_id===user).sort((a,b)=>b.updated_at.localeCompare(a.updated_at)).slice(offset,offset+50).map(copy);},
+ async detail(id,user){const t=threads.get(id);return t&&(!user||t.user_id===user)?{thread:copy(t),messages:copy(messages.get(id))}:null;},
+ async create(id,user,body){if(threads.has(id)){const t=threads.get(id);if(t.user_id!==user||messages.get(id)[0].body!==body)throw Error('conflict');return {thread:copy(t),created:false};}if([...threads.values()].filter(t=>t.user_id===user&&Date.parse(t.created_at)>Date.now()-86400000).length>=20)throw Error('limit');const t={id,user_id:user,title:body.slice(0,100),status:'awaiting_staff',revision:0,created_at:new Date().toISOString(),updated_at:new Date().toISOString()};threads.set(id,t);messages.set(id,[{id:randomUUID(),thread_id:id,request_id:id,role:'member',body,created_at:t.created_at}]);return {thread:copy(t),created:true};},
+ async append(id,user,request,role,body,revision){const t=threads.get(id);if(!t||t.user_id!==user)throw Error('not_found');const list=messages.get(id),existing=list.find(m=>m.request_id===request&&m.role===role);if(existing){if(existing.body!==body)throw Error('conflict');return {thread:copy(t),message:copy(existing),created:false};}if(revision!==t.revision||list.length>=500)throw Error('conflict');const m={id:randomUUID(),thread_id:id,request_id:request,role,body,created_at:new Date().toISOString()};list.push(m);t.revision++;t.updated_at=m.created_at;if(role==='staff')t.status='answered';if(role==='member')t.status='awaiting_staff';return {thread:copy(t),message:copy(m),created:true};},
+ async status(id,status,revision){const t=threads.get(id);if(!t||t.revision!==revision)throw Error('conflict');Object.assign(t,{status,revision:revision+1,updated_at:new Date().toISOString()});return copy(t);},
+ async remove(id){threads.delete(id);messages.delete(id);}
+};}
+function portfolioRepository(){let value={profiles:[],works:[]},revision=0;return {async read(){return {value:structuredClone(value),revision};},async save(next,expected){if(expected!==revision)return null;value=structuredClone(next);return ++revision;}};}
+module.exports={inquiryRepository,portfolioRepository};

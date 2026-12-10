@@ -15,9 +15,9 @@ test('first platform survives internal navigation, expires and stores only an en
  assert.equal(entrySource({href:'https://www.kactstar.com/apply',referrer:'https://www.kactstar.com/',storage:{getItem(){throw Error();},setItem(){throw Error();}}}),'unknown');
 });
 test('private conversion API only requests aggregate counts and authenticates cached reads',async()=>{
- let allowed=true,calls=0;const handler=createHandler({authorize:async(req,res)=>{if(allowed)return true;res.status(401).json({error:'login'});return false;},now:()=>new Date('2026-10-29T07:00:00Z'),database:{request:async(route,options)=>{calls++;assert.equal(route,'/rest/v1/rpc/academy_application_sources');assert.deepEqual(JSON.parse(options.body),{p_since:'2026-10-28T15:00:00.000Z',p_until:'2026-10-29T07:00:00.000Z'});return[{source:'uncollected',consultations:3,events:2}];}}});
+ let allowed=true,calls=0;const handler=createHandler({authorize:async(req,res)=>{if(allowed)return true;res.status(401).json({error:'login'});return false;},now:()=>new Date('2026-10-29T07:00:00Z'),database:{request:async(route,options)=>{calls++;if(route.startsWith('/rest/v1/academy_casting_applications?'))return [];assert.equal(route,'/rest/v1/rpc/academy_application_sources');assert.deepEqual(JSON.parse(options.body),{p_since:'2026-10-28T15:00:00.000Z',p_until:'2026-10-29T07:00:00.000Z'});return[{source:'uncollected',consultations:3,events:2}];}}});
  const req={method:'GET',url:'/api/admin-application-sources?period=today'},first=response();await handler(req,first);assert.equal(first.code,200);assert.deepEqual(first.data.sources,[{source:'uncollected',consultations:3,events:2}]);assert.equal(first.headers['Cache-Control'],'private, no-store');
- await handler(req,response());assert.equal(calls,1);allowed=false;const denied=response();await handler(req,denied);assert.equal(denied.code,401);assert.equal(calls,1);
+ await handler(req,response());assert.equal(calls,2);allowed=false;const denied=response();await handler(req,denied);assert.equal(denied.code,401);assert.equal(calls,2);
 });
 test('SQL preserves historical unknowns, separates application types and grants no public access',async()=>{
  const {PGlite}=require('@electric-sql/pglite'),db=new PGlite();

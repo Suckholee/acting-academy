@@ -17,3 +17,18 @@ test('confirmed consultation saves the validated first platform without raw URLs
   assert.equal(r.code,201);assert.equal(saved.attribution_source,expected);assert.doesNotMatch(JSON.stringify(saved),/phone=secret|facebook.com/);
  }
 });
+
+test('every existing course ID saves the current public course name',async()=>{
+ for(const course of require('../content/courses.json')){
+  let saved;const result=await run({ready:()=>true,request:async(route,options)=>{saved=JSON.parse(options.body);return[{id:saved.id}];}},{...body,course:course.id});
+  assert.equal(result.code,201);assert.deepEqual(saved.courses,[course.title]);
+ }
+});
+
+test('optional birth date persists only when supplied and rejects nonexistent dates',async()=>{
+ let saved;
+ const store={ready:()=>true,request:async(route,options)=>{saved=JSON.parse(options.body);return [{id:saved.id}];}};
+ assert.equal((await run(store,{...body,birthDate:'2000-02-29'})).code,201);
+ assert.equal(saved.birth_date,'2000-02-29');
+ assert.equal((await run({ready:()=>true,request:()=>assert.fail()},{...body,birthDate:'2001-02-29'})).code,400);
+});

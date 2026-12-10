@@ -19,6 +19,7 @@ function createDemo(){const users=new Map(),sessions=new Map(),codes=new Map(),i
  if(action==='unlink'){if(u.providers.length<=1)return responseError(res,'마지막 로그인 수단은 해제할 수 없습니다.');const subject=body.provider+':demo-subject';if(identities.get(subject)===u.user_id)identities.delete(subject);u.providers=u.providers.filter(p=>p!==body.provider);return res.json({user:publicUser(u)});}
  if(action==='withdraw'&&body.confirm==='탈퇴 요청'){u.status='withdrawal_requested';return res.json({user:publicUser(u)});}return responseError(res,'요청을 확인해주세요.');
  };
+ handler.identify=req=>{const u=user(req);return u?publicUser(u):null;};
  handler.list=(q,offset)=>[...users.values()].filter(u=>!q||[u.name,u.email,u.phone].some(v=>String(v).toLowerCase().includes(q.toLowerCase()))).slice(offset,offset+50).map(publicUser);handler.update=(id,status)=>{const u=users.get(id);if(!u)return null;u.status=status;return publicUser(u);};return handler;
 }
 module.exports={createDemo};

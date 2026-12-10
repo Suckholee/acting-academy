@@ -1,0 +1,20 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const {parseHTML}=require('linkedom');
+const {scan}=require('../src/published-editor/scan.cjs');
+test('thumbnail navigation selects the matching film and tracks CMS changes without adding editable fields',()=>{
+ const names=['김형민','편보승','김정태','임도윤','이성구','조영빈'];
+ const {document,window}=parseHTML('<html><body><section class="video-slot-section video-orbit" id="academy-reel"><h2>소개 영상</h2><div class="video-orbit-track">'+names.map((name,i)=>`<article class="video-orbit-card" aria-label="${name}"><div class="video-slot-frame"><img src="/poster-${i}.jpg"><video poster="/poster-${i}.jpg"></video></div><h3 class="video-orbit-caption">${name}</h3></article>`).join('')+'</div><div class="video-orbit-controls"><button data-orbit-prev></button><p class="video-orbit-current">01 / 06</p><button data-orbit-next></button></div></section></body></html>');
+ const editableBefore=scan(document,'/').groups.map(g=>g.fields.map(f=>({key:f.key,type:f.type})));
+ const track=document.querySelector('.video-orbit-track'),cards=[...track.children],paused=Array(6).fill(0),frames=[];let mutation;
+ Object.defineProperty(track,'clientWidth',{value:1000});track.scrollLeft=0;
+ cards.forEach((card,i)=>{Object.defineProperty(card,'offsetLeft',{value:i*744});Object.defineProperty(card,'offsetWidth',{value:720});card.querySelector('video').pause=()=>paused[i]++;});
+ track.scrollTo=({left})=>{track.scrollLeft=left;track.dispatchEvent(new window.Event('scroll'));};
+ vm.runInNewContext(fs.readFileSync('published-source/video-orbit.js','utf8'),{document,window,matchMedia:()=>({matches:true}),requestAnimationFrame:fn=>frames.push(fn),HTMLVideoElement:function(){},IntersectionObserver:class{observe(){}},ResizeObserver:class{observe(){}},MutationObserver:class{constructor(fn){mutation=fn;}observe(){}}});
+ const flush=()=>{let n=0;while(frames.length){assert(n++<20,'render loop');frames.shift()();}};flush();
+ const buttons=()=>[...document.querySelectorAll('.video-orbit-thumb')];assert.equal(buttons().length,6);assert.equal(buttons()[2].getAttribute('aria-pressed'),'true');
+ buttons()[4].click();flush();assert.equal(document.querySelector('.video-orbit-current').textContent,'05 / 06');assert.equal(buttons()[4].getAttribute('aria-pressed'),'true');assert.equal(paused[4],0);assert.equal(paused[2],1);
+ assert.deepEqual(scan(document,'/').groups.map(g=>g.fields.map(f=>({key:f.key,type:f.type}))),editableBefore);
+ cards[1].hidden=true;cards[4].querySelector('img').src='/updated-poster.jpg';cards[4].querySelector('h3').textContent='이성구 대표';mutation();flush();
+ assert.equal(buttons().length,5);assert.equal(buttons()[3].getAttribute('aria-label'),'이성구 대표 영상 선택');assert.equal(buttons()[3].querySelector('img').getAttribute('src'),'/updated-poster.jpg');
+ buttons()[3].click();flush();assert.equal(document.querySelector('.video-orbit-current').textContent,'04 / 05');
+});

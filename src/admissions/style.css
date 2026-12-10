@@ -11,3 +11,7 @@ body{background:#f0f4f8;color:#24344c;font-size:13px}header{background:#243f7f;c
 
 /* Consultation deletion actions. */
 .record-actions{display:flex;flex-direction:column;align-items:stretch;gap:6px}.delete-record{color:#a32424;border-color:#d8b6b6;background:#fff;min-height:36px;padding:5px 9px;font-size:12px}.delete-record:hover:not(:disabled){background:#fff1f1}.detail .delete-record{margin-top:12px;min-height:44px}.admissions-feedback{margin:12px 20px;color:#334f71}.admissions-feedback:empty,.delete-status:empty{display:none}
+
+.consultation-completion-tabs{margin:0 0 10px}
+.consultation-completion{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.data-grid .consultation-completion input{width:auto;min-width:0;margin:0;accent-color:#17634d}

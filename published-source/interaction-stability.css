@@ -178,3 +178,24 @@ footer:not(.faculty-footer) p,footer:not(.faculty-footer)>span{color:#62626b}
 /* Fit the full film between fixed bars, even on a short laptop screen. */
 #instructor-video .video-slot-frame{width:min(100%,calc((100svh - var(--site-header-height,96px) - 124px - env(safe-area-inset-bottom,0px)) * 16 / 9));margin-inline:auto;scroll-margin:16px 0}
 body.kjt-video-watching>:is(header,.sticky-inquiry,.ai-launcher,.language-picker,.back-top){visibility:hidden!important;pointer-events:none!important}
+
+/* Landscape interview films retain their full frame on every screen. */
+#academy-reel .video-orbit-track{--interview-width:min(720px,82vw);padding-inline:calc((100% - var(--interview-width))/2)}
+#academy-reel .video-orbit-card{flex:0 0 var(--interview-width);width:var(--interview-width);max-width:var(--interview-width)}
+#academy-reel .video-slot-frame{width:100%;height:auto;aspect-ratio:16/9;background:#101010}
+#academy-reel .video-slot-frame>.kjt-video-player{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0}
+#academy-reel .video-orbit-caption{margin:20px 8px 0;color:#f5f0e5;font-size:18px;font-weight:600;text-align:center;line-height:1.5}
+@media(max-width:700px){#academy-reel .video-orbit-track{--interview-width:88vw}#academy-reel .video-orbit-caption{margin-top:14px;font-size:16px}}
+
+/* All six speakers remain discoverable beneath the main screen. */
+.video-orbit-thumbnails{display:block;position:static;inset:auto;background:none;border-radius:0;width:min(100%,960px);margin:0 auto 24px;padding:0 24px;box-sizing:border-box}
+.video-orbit-thumbnails[hidden]{display:none}
+.video-orbit-thumbnails-hint{margin:0 0 14px;color:#c8c3b8;font-size:13px;text-align:center;line-height:1.5}
+.video-orbit-thumbnail-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.video-orbit-thumbnails .video-orbit-thumb{display:flex;flex-direction:column;gap:9px;min-width:0;width:100%;padding:5px 5px 9px;margin:0;background:#ffffff05;border:1px solid #ffffff26;border-radius:12px;color:#c8c3b8;cursor:pointer;font:inherit;text-align:center;transition:border-color .18s,background-color .18s,color .18s}
+.video-orbit-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:7px;background:#101010}
+.video-orbit-thumb span{font-size:13px;line-height:1.4;word-break:keep-all}
+.video-orbit-thumbnails .video-orbit-thumb[aria-pressed="true"]{border-color:#ecc04c;background:#ecc04c14;color:#f7d97a;box-shadow:0 0 0 1px #ecc04c55}
+.video-orbit-thumbnails .video-orbit-thumb:hover{border-color:#ecc04c99;color:#f5f0e5}
+.video-orbit-thumb:focus-visible{outline:3px solid #ecc04c;outline-offset:4px}
+@media(max-width:700px){.video-orbit-thumbnails{padding-inline:24px;margin-bottom:22px}.video-orbit-thumbnail-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.video-orbit-thumbnails .video-orbit-thumb{padding:4px 4px 8px;gap:7px}.video-orbit-thumb span{font-size:12px}}
