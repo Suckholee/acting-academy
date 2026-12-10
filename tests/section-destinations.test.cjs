@@ -54,14 +54,15 @@ test('homepage arrival opens the announcement while anchors, daily hiding and pr
     assert.equal(opened,shouldOpen);
   }
 });
-test('poster preloading follows the same homepage, daily hiding and explicit reopening rules',()=>{
-  const source=fs.readFileSync('published-source/event-popup-preload.js','utf8');
-  for(const [pathname,hash,search,stored,expected]of [
-    ['/','','',false,true],['/','','',true,false],['/','#announcement','',true,true],
-    ['/','#faq','',false,false],['/','','?admin=1',false,false],['/','','?chat=1',false,false],['/journal','','',false,false]
-  ]){
-    let preload=false;
-    vm.runInNewContext(source,{location:{pathname,hash,search},URLSearchParams,Intl,Date:LectureDate,localStorage:{getItem:()=>stored?new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new LectureDate()):null},document:{createElement:()=>({}),head:{append:()=>{preload=true;}}}});
-    assert.equal(preload,expected);
+test('the current text notice does not preload the closed recruitment poster', () => {
+  const source = fs.readFileSync('published-source/event-popup-preload.js', 'utf8');
+  for (const hash of ['', '#announcement']) {
+    const appended = [];
+    vm.runInNewContext(source, {
+      location: {pathname: '/', hash, search: ''}, URLSearchParams, Intl, Date: LectureDate,
+      localStorage: {getItem: () => null},
+      document: {createElement: () => ({}), head: {append: element => appended.push(element)}}
+    });
+    assert.deepEqual(appended, []);
   }
 });
