@@ -9,7 +9,8 @@ function renderVideo(frame,value){
  frame.removeAttribute('role');frame.removeAttribute('aria-label');
  const player=document.createElement(source.kind==='file'?'video':'iframe');player.className='kjt-video-player';
  if(source.kind==='file'){
-  player.controls=true;player.playsInline=true;player.preload='metadata';if(image)player.poster=image.getAttribute('src');
+  player.controls=true;player.playsInline=true;player.preload=frame.dataset.videoPreload==='none'?'none':'metadata';if(image)player.poster=image.getAttribute('src');
+  player.setAttribute('aria-label',frame.closest('.video-orbit-card')?.querySelector('.video-orbit-caption')?.textContent.trim()||'아카데미 소개 영상');
   const error=document.createElement('p');error.textContent='이 브라우저에서 영상을 재생할 수 없습니다.';player.append(error);
  }else{
   player.title='아카데미 소개 영상';player.loading='lazy';player.referrerPolicy='strict-origin-when-cross-origin';player.allow='fullscreen; picture-in-picture';player.allowFullscreen=true;

@@ -69,3 +69,63 @@ body.casting-public .casting-shell{max-width:1320px;margin:0 auto;padding:44px 3
 
 /* Original staff-shared artwork is shown without cropping its information. */
 .audition-welcome-banner{margin:0 0 32px;border:1px solid #d8bb7f40;border-radius:12px;overflow:hidden;background:#17181c}.audition-welcome-banner img{display:block;width:100%;height:auto;max-height:400px;object-fit:contain}.casting-public .public-call-card .reference-card-image{height:360px;background:#111}.casting-public .public-call-card .reference-card-image img{object-fit:contain}.casting-public .detail-poster{padding:0;aspect-ratio:auto;background:#111;align-self:start}.casting-public .detail-poster a{display:block;width:100%;color:#e6d2a6;text-decoration:none}.casting-public .detail-poster img{display:block;width:100%;height:auto;object-fit:contain}.casting-public .detail-poster a span{display:block;font-size:12px;padding:10px;text-align:center}@media(max-width:700px){.audition-welcome-banner{margin-bottom:24px}.casting-public .detail-poster{max-width:360px;aspect-ratio:auto}.casting-public .public-call-card .reference-card-image{height:340px}}
+
+.casting-roster-scroll{grid-column:1/-1;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.casting-roster-table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+.casting-roster-table th,.casting-roster-table td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.casting-roster-table th{white-space:nowrap;background:#f8f7f4}
+.casting-roster-table td:not(:nth-child(5)){white-space:nowrap}
+.casting-roster-table td:nth-child(5){min-width:140px;overflow-wrap:anywhere}
+.casting-roster-table tr:last-child td{border-bottom:0}
+.casting-roster-table button{white-space:nowrap}
+
+/* A single-screen workspace: controls stay visible and only the roster scrolls. */
+body.academy-admin[data-casting-screen="applicants"]{padding-top:0!important;height:100dvh;overflow:hidden}
+body.academy-admin[data-casting-screen="applicants"] .academy-admin-bar,body[data-casting-screen="applicants"]>footer{display:none}
+body.academy-admin[data-casting-screen="applicants"] #casting-root[data-admin]{max-width:none;width:auto;height:100dvh;min-height:0;padding:8px 12px;display:flex;flex-direction:column;overflow:hidden}
+.applicant-database{--line:#dbe3ee;display:flex;flex-direction:column;flex:1;min-height:0;background:#fff;border:1px solid #cdd8e6;border-radius:6px;overflow:hidden;color:#25354b}
+.applicant-database-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;background:#f7f9fc;border-bottom:1px solid var(--line);flex-shrink:0}
+.applicant-heading{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-width:0}
+.applicant-heading>a{font-size:11px;white-space:nowrap;text-decoration:none;color:#64748b}
+.applicant-heading h1{font-size:17px;line-height:1.3;margin:0;white-space:nowrap;color:#172b46}
+.applicant-call-title{font-size:12px;color:#66758c;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.applicant-result-count{font-size:12px;margin:0;color:#526784;font-variant-numeric:tabular-nums;white-space:nowrap}
+.applicant-database .applicant-tools{gap:5px;margin:0;flex-wrap:nowrap;flex-shrink:0}
+.applicant-database button{min-height:30px;padding:4px 9px;font-size:12px;line-height:1.5;border-color:#ccd8e7;border-radius:4px;white-space:nowrap}
+.applicant-database button.applicant-export{background:#087b60;border-color:#087b60;color:#fff}
+.applicant-database .applicant-filters{display:grid;grid-template-columns:minmax(180px,2fr) minmax(160px,1.4fr) minmax(100px,1fr) minmax(100px,1fr) auto;gap:8px;padding:8px 12px;margin:0;background:#fff;align-items:center;border:0;border-radius:0;flex-shrink:0}
+.applicant-database .ops-field{font-size:0;margin:0;gap:0;min-width:0}
+.applicant-database input,.applicant-database select{border:1px solid #cbd8e8;border-radius:4px;min-height:34px;height:34px;padding:5px 9px;font-size:13px;color:#25354b}
+.applicant-database input:focus,.applicant-database select:focus{outline:2px solid #168cff;outline-offset:1px}
+.applicant-database .applicant-filters>button{margin:0;min-height:34px;padding:5px 16px;background:#243f7f;border-color:#243f7f}
+.applicant-status-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:0 12px 7px;border-bottom:1px solid var(--line);flex-shrink:0}
+.applicant-status-tabs>button[aria-pressed="true"]{background:#23334d;color:#fff;border-color:#23334d}
+.applicant-view-controls{display:flex;gap:3px;margin-left:auto;padding:2px;background:#edf2f8;border-radius:5px}
+.applicant-view-controls button{border-color:transparent;background:transparent;min-height:26px;padding:2px 8px;color:#687c95}
+.applicant-view-controls button[aria-pressed="true"]{background:white;color:#203f75;box-shadow:0 1px 4px #23334d15}
+.applicant-database .applicant-grid{gap:0;display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+.applicant-database .applicant-grid:has(.applicant-card){display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));align-content:start;gap:12px;padding:12px;overflow:auto}
+.applicant-database .casting-roster-scroll{flex:1;min-height:0;max-height:none;border:0;border-radius:0;overscroll-behavior:contain}
+.applicant-database .casting-roster-table{min-width:1000px;font-size:13px;border-collapse:separate;border-spacing:0}
+.applicant-database .casting-roster-table th{position:sticky;top:0;z-index:1;background:#eef3f9;color:#40536f;font-size:12px;border-top:0;font-weight:750}
+.applicant-database .casting-roster-table th,.applicant-database .casting-roster-table td{padding:7px 10px;border-right:1px solid #e1e8f1;border-bottom:1px solid #e1e8f1}
+.applicant-database .casting-roster-table th:last-child,.applicant-database .casting-roster-table td:last-child{border-right:0;text-align:center;position:sticky;right:0;background:#f7faff;box-shadow:-1px 0 0 #dbe3ee}
+.applicant-database .casting-roster-table th:last-child{z-index:2;background:#eef3f9}
+.applicant-database .casting-roster-table tbody tr:nth-child(even){background:#fafcfe}
+.applicant-database .casting-roster-table tbody tr:hover{background:#f0f6ff}
+.applicant-database .casting-roster-table .roster-index{width:42px;text-align:center;color:#8b9db4;font-variant-numeric:tabular-nums}
+.roster-name{font-weight:750;color:#20314d}.roster-phone{font-variant-numeric:tabular-nums}.roster-source{font-size:12px;color:#71839b}
+.roster-role-chips{display:flex;flex-wrap:wrap;gap:4px;min-width:140px;max-width:350px}
+.roster-role-chips span{display:inline-block;font-size:11px;line-height:1.5;padding:2px 6px;border:1px solid #dae4f1;border-radius:4px;background:#f3f6fb;color:#49617f;overflow-wrap:anywhere}
+.roster-badge{display:inline-block;padding:2px 7px;border:1px solid #cbdff6;border-radius:4px;background:#f0f7ff;color:#1765b7;font-size:11px;font-weight:650;white-space:nowrap}
+.roster-badge[data-status="검토 중"]{color:#875a10;border-color:#f0dcad;background:#fffae9}
+.roster-badge[data-status="연락 예정"]{color:#7353a4;border-color:#ded1f4;background:#f7f2ff}
+.roster-badge[data-status="심사 완료"],.roster-badge.is-agreed{color:#08785b;border-color:#b9e8d8;background:#edfaf4}
+.roster-badge.is-muted{color:#7b889a;border-color:#e0e6ee;background:#f7f9fc}
+.applicant-database .casting-roster-table button{min-height:28px;padding:3px 10px;border-color:#b8ddfa;background:#f1f9ff;color:#0672b7;font-size:12px}
+.applicant-list-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 12px;min-height:28px;background:#f7f9fc;border-top:1px solid var(--line);font-size:11px;color:#607691;flex-shrink:0}
+.applicant-list-footer [hidden]{display:none}
+.applicant-database .notice{margin:12px}
+.applicant-secondary-tools{gap:8px;margin:0;flex-shrink:0}.applicant-secondary-tools button{font-size:11px;min-height:24px;padding:1px 6px;border-color:transparent;background:transparent}
+@media(max-width:1200px){.applicant-call-title{max-width:190px}.applicant-heading .applicant-result-count{flex-basis:100%}.applicant-database .applicant-filters{grid-template-columns:minmax(150px,1.7fr) minmax(120px,1.3fr) minmax(100px,1fr) minmax(100px,1fr) auto}}
+@media(max-width:800px){body.academy-admin[data-casting-screen="applicants"]{padding-top:40px!important}body.academy-admin[data-casting-screen="applicants"] .academy-admin-bar{display:flex;height:40px;padding:0 12px;font-size:12px}body.academy-admin[data-casting-screen="applicants"] .academy-admin-toggle{min-height:30px;padding:3px 8px}body.academy-admin[data-casting-screen="applicants"] #casting-root[data-admin]{height:calc(100dvh - 40px);padding:6px}.applicant-database-header{padding:7px 9px;flex-wrap:wrap;gap:7px}.applicant-heading{width:100%;gap:3px 8px}.applicant-call-title{max-width:none;flex:1}.applicant-heading .applicant-result-count{flex-basis:auto}.applicant-database .applicant-tools{width:100%;display:flex}.applicant-tools button{flex:1}.applicant-database .applicant-filters{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 9px;gap:6px}.applicant-filters>.ops-field:first-child{grid-column:1/3}.applicant-filters>.ops-field:nth-child(2){grid-row:2;grid-column:1}.applicant-filters>.ops-field:nth-child(3){grid-row:2;grid-column:2}.applicant-filters>.ops-field:nth-child(4){grid-row:2;grid-column:3}.applicant-filters>button{grid-row:1;grid-column:3}.applicant-database input,.applicant-database select{font-size:16px}.applicant-status-tabs{padding:0 9px 7px;gap:4px}.applicant-status-tabs>button{padding:3px 7px}.applicant-view-controls{margin-left:auto}.applicant-list-footer{padding:4px 9px;flex-wrap:wrap}.applicant-secondary-tools{margin-left:auto}}

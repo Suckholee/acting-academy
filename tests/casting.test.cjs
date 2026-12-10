@@ -10,7 +10,7 @@ const active=()=>({...m.SEED,status:'published',opensAt:new Date(Date.now()-6000
 async function request(handler,method='GET',body,url='/api/casting',headers={}){const req={method,body,url,headers:{host:'localhost',origin:'http://localhost',...headers},socket:{remoteAddress:'127.0.0.1'}};const res={code:200,headers:{},setHeader(k,v){this.headers[k]=v;},status(n){this.code=n;return this;},json(data){this.data=data;return this;}};await handler(req,res);return res;}
 async function fixture(){const demo=createDemo();await demo.repo.saveCall(CALL,active(),0);const uploads=new Map();const storage=()=>({createSignedUploadUrl:async path=>{uploads.set(path,{size:5,content_type:'application/pdf'});return {data:{signedUrl:'https://example.com/upload'}};},info:async path=>({data:uploads.get(path)}),createSignedUrl:async()=>({data:{signedUrl:'https://example.com/private-download'}}),remove:async()=>({error:null})});return {...demo,uploads,storage,handler:publicHandler({repo:demo.repo,storage,limit:async()=>{},requireMember:async()=>({id:'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'})})};}
 async function upload(f){return request(f.handler,'POST',{action:'upload',callId:CALL,revision:1,answers:answers(),file});}
-test('reference template is draft and all required selections validate',()=>{assert.equal(m.SEED.status,'draft');assert.equal(m.validateCampaign(m.SEED),null);assert.equal(m.validateApplication(answers(),m.SEED),null);for(const field of ['name','birthYear','gender','phone','region','experience','introUrl','actingUrl'])assert(m.validateApplication({...answers(),[field]:''},m.SEED),field);for(const field of ['adult','consent'])assert(m.validateApplication({...answers(),[field]:false},m.SEED));});
+test('reference template is draft and all required selections validate',()=>{assert.equal(m.SEED.status,'draft');assert.equal(m.validateCampaign(m.SEED),null);assert.equal(m.validateApplication(answers(),m.SEED),null);for(const field of ['name','birthYear','gender','phone','region','experience'])assert(m.validateApplication({...answers(),[field]:''},m.SEED),field);for(const field of ['adult','consent'])assert(m.validateApplication({...answers(),[field]:false},m.SEED));});
 test('submission rejects script URLs, invented roles, ambiguous date choices and oversized files',()=>{assert(m.validateApplication({...answers(),introUrl:'javascript:alert(1)'},m.SEED));assert(m.validateApplication({...answers(),roles:['invented']},m.SEED));assert(m.validateApplication({...answers(),dates:['전 일정 가능',m.SEED.dates[0]]},m.SEED));assert(!m.validFile({...file,size:m.MAX_FILE+1}));assert(!m.validFile({...file,name:'malware.html'}));assert(!m.validFile({...file,type:'text/html'}));});
 test('campaign validates range, real calendar dates and unique roles',()=>{assert(m.validateCampaign({...m.SEED,closesAt:m.SEED.opensAt}));assert(m.validateCampaign({...m.SEED,dates:['2026-02-31']}));assert(m.validateCampaign({...m.SEED,roles:['a','a']}));});
 test('phase has inclusive start and exclusive end',()=>{const c=active();assert.equal(m.phase(c,Date.parse(c.opensAt)-1),'접수 예정');assert.equal(m.phase(c,Date.parse(c.opensAt)),'접수 중');assert.equal(m.phase(c,Date.parse(c.closesAt)),'접수 마감');});
@@ -43,4 +43,19 @@ test('campaign save preserves one-minute guidance across public page and adminis
  const legacy={...c.document};delete legacy.actingVideoSeconds;
  assert.match(p.detail({...c,document:legacy}),/자유연기 영상 2분 이내/);
  assert(m.validateCampaign({...c.document,actingVideoSeconds:0}));
+});
+
+test('optional videos allow empty or omitted links while supplied links remain validated',()=>{
+ for(const pair of [{introUrl:'',actingUrl:''},{introUrl:undefined,actingUrl:undefined},{introUrl:'https://youtu.be/example',actingUrl:''},{introUrl:'',actingUrl:'https://example.com/video'}])assert.equal(m.validateApplication({...answers(),...pair},m.SEED),null);
+ for(const key of ['introUrl','actingUrl'])for(const value of ['not-a-url','javascript:alert(1)',false,42])assert(m.validateApplication({...answers(),[key]:value},m.SEED));
+});
+test('application upload and submission accept no video links',async()=>{
+ const f=await fixture(),a={...answers(),introUrl:'',actingUrl:'',consultationConsent:false};
+ const ticket=await request(f.handler,'POST',{action:'upload',callId:CALL,revision:1,answers:a,file});
+ assert.equal(ticket.code,200);
+ const result=await request(f.handler,'POST',{action:'submit',callId:CALL,revision:1,answers:a,entrySource:'filmmakers',receipt:ticket.data.receipt});
+ assert.equal(result.code,201);
+ const saved=await f.repo.application(result.data.id);
+ assert.equal(saved.answers.entrySource,'filmmakers');
+ assert.equal(saved.answers.introUrl,'');assert.equal(saved.answers.actingUrl,'');assert.equal(saved.answers.consultationConsent,false);
 });

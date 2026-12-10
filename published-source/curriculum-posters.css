@@ -1,0 +1,28 @@
+.poster-course .course-page-hero{min-height:260px}
+.poster-course .course-page-hero>div{padding:58px max(6%,calc((100vw - 1050px)/2))}
+.poster-course .course-page-hero h1{font-size:clamp(30px,4.5vw,56px);letter-spacing:-.04em}
+.curriculum-poster{max-width:1120px;margin-inline:auto;padding:52px 32px}
+.curriculum-poster h2{margin-bottom:16px;font-size:clamp(28px,4vw,44px)}
+.curriculum-summary{line-height:1.8;color:#625a4e;margin-bottom:28px}
+.curriculum-poster figure{margin:0}
+.curriculum-image-link{display:block;border-radius:12px;overflow:hidden;background:#101112}
+.curriculum-image-link img{display:block;width:100%;height:auto;object-fit:contain}
+.curriculum-image-link:focus-visible{outline:3px solid #b88b42;outline-offset:5px}
+.curriculum-poster figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:18px;font-size:14px;line-height:1.6;color:#655c4e}
+.curriculum-poster figcaption a{text-decoration:underline;text-underline-offset:4px}
+.curriculum-language-links{display:flex;gap:24px;width:100%}
+.curriculum-language-note{width:100%}
+.curriculum-language-note[hidden]{display:none}
+@media(max-width:720px){.poster-course .course-page-hero{min-height:220px}.poster-course .course-page-hero>div{padding:42px 24px}.curriculum-poster{padding:32px 16px}.curriculum-poster h2{line-height:1.3}.curriculum-poster figcaption{font-size:13px}.curriculum-image-link{border-radius:6px}}
+
+.curriculum-outcome{margin-top:32px;padding:24px;background:#f7f6f2;border-radius:12px}.curriculum-outcome h3{font-size:20px;margin:0 0 12px}.curriculum-outcome p{font-size:16px;line-height:1.9;margin:0;color:#625a4e}.poster-course .course-page-hero p:last-child{max-width:800px;line-height:1.8}
+
+.foundation-plan { margin-top: 40px; }
+.foundation-plan h3 { font-size: clamp(19px, 3vw, 25px); margin: 0 0 12px; }
+.foundation-plan h4 { font-size: 17px; margin: 0 0 10px; }
+.foundation-plan ul { padding-inline-start: 1.3em; margin: 0 0 12px; color: #554d41; line-height: 1.75; }
+.foundation-stage { margin-top: 30px; padding-top: 22px; border-top: 1px solid #ded4c3; }
+.foundation-weeks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.foundation-weeks article { padding: 18px; background: #f7f6f2; border-radius: 8px; }
+.foundation-weeks ul { margin-bottom: 0; }
+@media (max-width: 720px) { .foundation-weeks { grid-template-columns: 1fr; } }

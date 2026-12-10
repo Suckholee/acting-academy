@@ -14,7 +14,7 @@ function setup(fetch,{advance=true}={}){
 test('survey form sends selected answers and only shows confirmation after server success',async()=>{let payload;const ctx=setup(async(url,options)=>{assert.equal(url,'/api/event-application');payload=JSON.parse(options.body);return {ok:true,json:async()=>({message:'접수 완료'})};});ctx.form.querySelector('input[name=interests]').setAttribute('checked','');ctx.form.dispatchEvent(new ctx.Event('submit',{cancelable:true}));await tick();assert.deepEqual(payload.interests,['취미·자기표현']);assert.equal(payload.ageGroup,'30대');assert.equal(payload.attributionSource,'facebook');assert.equal(payload.question,'입문 방법');assert.equal(ctx.form.hidden,true);assert.equal(ctx.document.querySelector('#event-success').hidden,false);});
 test('form does not report success on storage failure and permits retry',async()=>{const ctx=setup(async()=>({ok:false,json:async()=>({error:'저장 실패'})}));ctx.form.querySelector('input[name=interests]').setAttribute('checked','');ctx.form.dispatchEvent(new ctx.Event('submit',{cancelable:true}));await tick();assert.equal(ctx.document.querySelector('#event-status').textContent,'저장 실패');assert.equal(ctx.form.hidden,false);assert.equal(ctx.document.querySelector('#event-success').hidden,true);assert.equal(ctx.form.querySelector('button[type=submit]').disabled,false);});
 test('missing interests block submission before network request',async()=>{const ctx=setup(()=>assert.fail());ctx.form.dispatchEvent(new ctx.Event('submit',{cancelable:true}));await tick();assert.match(ctx.document.querySelector('#event-status').textContent,/관심 분야/);});
-test('admin survey text is rendered as text instead of markup',async()=>{const {document}=parseHTML(fs.readFileSync('published-source/admin/event-applications.html','utf8'));vm.runInNewContext(fs.readFileSync('published-source/admin-event-applications.js','utf8'),{document,Intl,Date,fetch:async()=>({ok:true,json:async()=>({records:[{name:'테스트',phone:'01012345678',created_at:'2026-10-22T00:00:00Z',survey:{ageGroup:'30대',gender:'응답 안 함',interests:['배우 준비'],experience:'처음이에요',question:'<img src=x onerror=alert(1)>'}}]})})});await tick();const row=document.querySelector('#event-records tr');assert.equal(row.querySelectorAll('td').length,10);assert(row.textContent.includes('<img src=x onerror=alert(1)>'));assert.equal(row.querySelector('img'),null);});
+test('admin survey text is rendered as text instead of markup',async()=>{const {document}=parseHTML(fs.readFileSync('published-source/admin/event-applications.html','utf8'));vm.runInNewContext(fs.readFileSync('published-source/admin-event-applications.js','utf8'),{document,Intl,Date,URLSearchParams,window:{location:{search:''}},fetch:async()=>({ok:true,json:async()=>({records:[{name:'테스트',phone:'01012345678',created_at:'2026-10-22T00:00:00Z',survey:{ageGroup:'30대',gender:'응답 안 함',interests:['배우 준비'],experience:'처음이에요',question:'<img src=x onerror=alert(1)>'}}]})})});await tick();const row=document.querySelector('#event-records tr');assert.equal(row.querySelectorAll('td').length,10);assert(row.textContent.includes('<img src=x onerror=alert(1)>'));assert.equal(row.querySelector('img'),null);});
 
 test('application stays in the card and returning to earlier steps preserves entered data',()=>{
  const ctx=setup(()=>assert.fail('navigation must not submit'),{advance:false});
@@ -40,4 +40,42 @@ test('invalid first-step field prevents advancing and Enter never submits from t
  ctx.form.elements.phone.checkValidity=()=>true;
  ctx.form.dispatchEvent(new ctx.Event('submit',{cancelable:true}));await tick();
  assert.equal(ctx.document.querySelector('[data-event-step="1"]').hidden,false);assert.equal(requests,0);
+});
+
+test('December presents a single form and submits without survey answers', async () => {
+ const {document,Event}=parseHTML(fs.readFileSync('published-source/events/kim-jung-tae-20261211.html','utf8'));
+ const form=document.querySelector('#event-form');
+ assert.equal(form.hidden,true);
+ assert.equal(form.querySelectorAll('button').length,1);
+ assert.equal(form.querySelector('[data-event-step]'),null);
+ const fields=[...form.querySelectorAll('input')];
+ assert.deepEqual(fields.filter(input=>input.hasAttribute('required')).map(input=>input.name),
+  ['sessionId','sessionId','name','phone','consent']);
+ for(const node of [document.querySelector('#event-success'),...fields]) node.focus=()=>{};
+ for(const input of fields) input.checkValidity=()=>true;
+ const required=name=>form.querySelector('[name="'+name+'"]');
+ const elements=Object.fromEntries(fields.map(input=>[input.name,input]));
+ elements.name.value='신청 점검';
+ elements.phone.value='01000000000';
+ elements.consent.checked=true;
+ required('sessionId').checked=true;
+ Object.defineProperty(form,'elements',{value:elements});
+ form.reset=()=>{};
+ let submitted;
+ class DecemberDate extends Date {static now(){return Date.parse('2026-12-01T12:00:00+09:00');}}
+ vm.runInNewContext(fs.readFileSync('published-source/event-application.js','utf8'),{
+  document,Date:DecemberDate,window:{},fetch:async(url,options)=>{
+   assert.equal(url,'/api/event-application');
+   submitted=JSON.parse(options.body);
+   return {ok:true,json:async()=>({message:'접수 완료'})};
+  }
+ });
+ form.dispatchEvent(new Event('submit',{cancelable:true}));
+ await tick();
+ assert.deepEqual(submitted,{
+  eventId:'kim-jung-tae-20261211',sessionId:'2026-12-11',
+  name:'신청 점검',phone:'01000000000',consent:true,website:'',attributionSource:'unknown'
+ });
+ assert.equal(document.querySelector('#event-success').hidden,false);
+ assert.equal(document.querySelector('#event-success-session').textContent,'12월 11일(금) 오후 7시');
 });

@@ -19,7 +19,7 @@ async function open(id){if(busy||!mayLeave())return;try{const {record}=await req
 let notice;
 function message(text){if(notice)notice.textContent=text;}
 function render(){
- root.replaceChildren();root.append(el('p','CONTENT STUDIO',{class:'journal-label'}),el('h1','정보성 콘텐츠 발행'),el('p','발행될 모습으로 글과 이미지를 확인하고, 필요한 내용을 편집하세요.',{class:'editorial-subtitle'}));
+ root.replaceChildren();root.append(el('h1','콘텐츠 발행'));
  if(demo)root.append(el('p','미리보기 모드 · AI 생성 예시와 저장은 이 기기에서만 시연됩니다.',{class:'editorial-demo'}));
  const workspace=el('div',null,{class:'editorial-workspace'}),sidebar=el('aside',null,{class:'editorial-library','aria-label':'저장한 글'}),main=el('div',null,{class:'editorial-main'});workspace.append(sidebar,main);root.append(workspace);
  const top=el('div',null,{class:'editorial-library-top'});top.append(el('h2','콘텐츠 목록'));button(top,'새 글',()=>{if(mayLeave()){current=null;dirty=false;render();}});sidebar.append(top);

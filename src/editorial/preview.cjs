@@ -2,7 +2,7 @@ const {articleDocument}=require('./article.cjs');
 const {content}=require('./model.cjs');
 function previewDocument(record){
  const draft=content(record.draft);
- return articleDocument({...draft,id:record.id||'',publishedAt:record.published_at||null,modifiedAt:record.updated_at||record.published_at||null},{preview:true});
+ return articleDocument({...draft,id:record.id||'',publishedAt:record.published_at||null,modifiedAt:record.updated_at||record.published_at||null},{preview:true}).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
 }
 function createPublicationPreview(record,{document:doc=globalThis.document,onEdit,large=false}={}){
  const el=(tag,text,attrs={})=>{const n=doc.createElement(tag);if(text)n.textContent=text;for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);return n;};

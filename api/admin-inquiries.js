@@ -1,5 +1,6 @@
 const auth=require('./_admin');const store=require('./_cms-store');
 const {normalizeStage,validate,validateProfile}=require('../src/admissions/model.cjs');
+const {validBirthDate}=require('../src/enrollment/model.cjs');
 const generalFilter='purposes=not.cs.'+encodeURIComponent(JSON.stringify(['무료특강 신청']));
 function createHandler({database=store,requireAdmin=(...args)=>auth.requireAdmin(...args)}={}){return async(req,res)=>{
  res.setHeader('Cache-Control','private, no-store');if(!await requireAdmin(req,res))return;
@@ -20,10 +21,19 @@ function createHandler({database=store,requireAdmin=(...args)=>auth.requireAdmin
   }
   if(req.method!=='PATCH'){res.setHeader('Allow','GET, PATCH, DELETE');return res.status(405).json({error:'지원하지 않는 요청입니다.'});}
   const data=auth.body(req);
+  if(data?.action==='completion'){
+   if(!auth.sameOrigin(req))return res.status(403).json({error:'허용되지 않은 요청입니다.'});
+   if(typeof data.id!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(data.id)||typeof data.completed!=='boolean')return res.status(400).json({error:'상담 대상과 완료 상태를 확인해주세요.'});
+   const records=await database.request('/rest/v1/academy_inquiries?select=id,consultation_completed&id=eq.'+data.id+'&'+generalFilter,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({consultation_completed:data.completed})});
+   if(!records?.[0])return res.status(404).json({error:'상담 신청자를 찾을 수 없습니다.'});
+   return res.json({record:records[0]});
+  }
   if(data?.action==='profile'){
    const error=validateProfile(data);if(error)return res.status(400).json({error});
+   if(!validBirthDate(data.birthDate))return res.status(400).json({error:'생년월일을 확인해주세요.'});
    const changes={name:data.name.trim(),phone:data.phone.replace(/[ -]/g,''),courses:data.courses.map(v=>v.trim()),purposes:data.purposes.map(v=>v.trim())};
-   const rows=await database.request('/rest/v1/academy_inquiries?id=eq.'+data.id,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(changes)});
+   if(Object.hasOwn(data,'birthDate'))changes.birth_date=data.birthDate||null;
+   const rows=await database.request('/rest/v1/academy_inquiries?id=eq.'+data.id+'&'+generalFilter,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(changes)});
    if(!rows?.[0])return res.status(404).json({error:'상담자를 찾을 수 없습니다.'});
    return res.json({record:{id:data.id,...changes}});
   }

@@ -7,8 +7,8 @@ const links=[
  ['/facilities','시설 안내'],
  ['/faq','자주 묻는 질문'],
  ['/journal','연기 노트'],
- ['/auditions','공개 오디션'],
- ['/notices','공지사항']
+ ['/notices','공지사항'],
+ ['/press','언론보도']
 ];
 function siteHeader(current='/journal'){
  const menu=links.map(([href,label])=>`<a href="${href}"${href===current?' aria-current="page"':''}>${label}</a>`).join('');

@@ -1,0 +1,167 @@
+:root{color-scheme:light;--reservation-ink:#24272a;--reservation-gold:#876426;--reservation-line:#dedbd4}*{box-sizing:border-box}.reservation-page{margin:0;background:#f4f3ef;color:var(--reservation-ink);font-family:Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.6}.reservation-root{max-width:1240px;margin:auto;padding:36px 28px 80px}.reservation-heading h1{font-size:34px;letter-spacing:-1.5px;margin:8px 0}.eyebrow,.reservation-brand{font-size:11px;letter-spacing:2px;color:var(--reservation-gold);font-weight:700}.reservation-brand{border-bottom:1px solid var(--reservation-line);padding-bottom:22px;margin-bottom:30px}.reservation-card{background:white;border:1px solid var(--reservation-line);border-radius:16px;padding:26px;margin:20px 0}.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.project-grid .reservation-card{margin:0}.reservation-page h2{font-size:22px;line-height:1.4;margin:8px 0 16px}.reservation-page h3{font-size:16px;margin:24px 0 8px}.reservation-page button,.reservation-page input,.reservation-page select,.reservation-page textarea{font:inherit}.reservation-page button{background:white;border:1px solid #c8c5bc;border-radius:8px;padding:9px 14px;cursor:pointer;color:inherit;min-height:44px}.reservation-page button:hover:not(:disabled){background:#f2eee4;border-color:var(--reservation-gold)}.reservation-page button:disabled{opacity:.5;cursor:default}.reservation-page .primary{background:#263d35;color:white;border-color:#263d35}.reservation-page button:focus-visible,.reservation-page a:focus-visible,.reservation-page input:focus-visible{outline:3px solid #ae8b43;outline-offset:3px}.reservation-page a{color:#775721;text-underline-offset:4px}.reservation-page label{display:block;font-size:14px;font-weight:600;margin:12px 0}.reservation-page input:not([type=checkbox]),.reservation-page select,.reservation-page textarea{display:block;width:100%;padding:11px 12px;border:1px solid #c8c5bc;border-radius:8px;margin-top:6px;background:white;color:inherit;max-width:100%}.reservation-page input[type=checkbox]{margin-left:12px;min-width:18px;min-height:18px;vertical-align:middle}.reservation-page textarea{resize:vertical}.reservation-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.reservation-actions h2{margin-right:auto}.reservation-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:25px}.reservation-stats div{background:#f5f4f0;border-radius:10px;padding:16px}.reservation-stats strong{display:block;font-size:30px}.reservation-stats span{font-size:13px;color:#62655f}.badge{display:inline-block;font-size:12px;background:#e7eee8;color:#264c38;padding:5px 10px;border-radius:30px}.muted{color:#686d67;font-size:13px}.slot-admin-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #eee}.slot-admin-row strong,.slot-admin-row>span:first-child{margin-right:auto}.reservation-table-scroll{overflow:auto;margin-top:20px}.reservation-page table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}.reservation-page th{font-size:12px;background:#f3f2ef}.reservation-page td,.reservation-page th{padding:12px;vertical-align:top;border-bottom:1px solid #e8e6df}.reservation-page td button{font-size:12px;white-space:nowrap;margin:2px}.reservation-page dialog{border:1px solid var(--reservation-line);border-radius:16px;padding:28px;width:min(640px,calc(100% - 24px));max-height:88dvh;overflow:auto;color:var(--reservation-ink)}.reservation-page dialog::backdrop{background:#10221dcc}.reservation-page dialog button,.reservation-page dialog>a{margin:5px 6px 5px 0}.reservation-status{white-space:pre-line;color:#85501a;font-size:14px;overflow-wrap:anywhere}.reservation-status:empty{display:none}.inquiry-picker{max-height:400px;overflow:auto}.reservation-guest{max-width:740px;padding-top:32px}.reservation-guest h1{font-size:34px;letter-spacing:-1px;line-height:1.3}.reservation-instructions{white-space:pre-wrap;background:#fff;padding:20px;border-radius:12px;font-size:14px}.reservation-location{font-size:14px;font-weight:600}.reservation-dates{display:flex;gap:8px;overflow:auto;margin:24px 0 16px;padding-bottom:5px}.reservation-dates button{white-space:nowrap}.reservation-dates button[aria-pressed=true]{background:#263d35;color:white}.reservation-slots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}.reservation-slot{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px!important;min-height:100px!important}.reservation-slot span{font-size:13px}.reservation-slot.own{border:2px solid #547b61;background:#e5ede5;opacity:1!important}.reservation-confirmed{background:#e5ede5;border:1px solid #b2c6b2;border-radius:12px;margin:28px 0;padding:24px}.reservation-notice{border-left:3px solid #a0844b;background:#f0e9db;padding:14px}.reservation-footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--reservation-line)}@media(max-width:640px){.reservation-root{padding:24px 16px 60px}.reservation-card{padding:18px}.reservation-guest h1{font-size:28px}.reservation-stats{grid-template-columns:repeat(2,1fr)}.reservation-actions{align-items:stretch}.reservation-actions h2{width:100%}.slot-admin-row{gap:10px}.reservation-page dialog{padding:20px}.reservation-slot{padding:14px!important}.reservation-slot strong{font-size:16px}}
+
+.mail-intake{border-top:1px solid #ddd;padding:16px 0}.mail-intake summary{cursor:pointer;font-weight:600}.mail-excerpt{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:12px;background:#f5f4f0;padding:14px;max-height:240px;overflow:auto}
+
+.project-workspace-tabs{display:flex;gap:8px;margin:18px 0;position:sticky;top:60px;background:#fff;padding:10px 0;z-index:5}.project-workspace-tabs button{flex:1;padding:14px 10px}.reservation-root .project-workspace-tabs button[aria-current="page"]{background:#242b31;color:#fff;border-color:#242b31}.applicant-code{display:block;max-width:200px;overflow-wrap:anywhere;font-size:11px}.project-messages.sms-root{padding:0;max-width:none}.project-messages .sms-workspace{gap:16px}.project-messages .sms-heading{display:none}
+
+.project-workspace-tabs{overflow-x:auto}.project-workspace-tabs button{flex:1 0 auto;white-space:nowrap}.project-casting.casting-shell{max-width:none;margin:0;padding:0;min-width:0}.project-casting .applicant-database{margin:0}.project-sms-stage{border-top:1px solid #e1e5e9;padding:20px 0}.project-sms-stage summary{cursor:pointer}.project-sms-stage li{margin:8px 0}.project-casting .workflow-charts{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+/* Project workspace: flat lists, compact summaries, and one continuous canvas. */
+body.academy-admin.reservation-page:has(#reservation-admin){background:#fff}
+#reservation-admin{max-width:none;padding:28px 32px 72px;color:#202124;font-size:14px;--accent:#1a73e8;--line:#e8eaed}
+#reservation-admin .reservation-heading{margin:0 0 26px}
+#reservation-admin .reservation-heading .eyebrow{display:none}
+#reservation-admin .reservation-heading h1{font-size:26px;font-weight:650;letter-spacing:-.8px}
+#reservation-admin .reservation-heading>p:last-child{color:#6b7280;font-size:14px}
+#reservation-admin .reservation-card{border:0;border-radius:0;box-shadow:none;background:transparent;margin:0;padding:24px 0}
+#reservation-admin .reservation-card+.reservation-card{border-top:1px solid #e8eaed}
+#reservation-admin .project-header{padding:0 0 8px}
+#reservation-admin .project-header>.reservation-actions{gap:8px;margin-bottom:24px}
+#reservation-admin .project-header>.reservation-actions>button:first-child{margin-right:auto;border:0;padding-left:0;color:#5f6368}
+#reservation-admin .project-header h2{font-size:28px;font-weight:650;letter-spacing:-.8px;margin:0 0 8px}
+#reservation-admin .project-header>p{display:inline;margin-right:16px;font-size:13px;color:#5f6368}
+#reservation-admin .project-header>.badge{background:none;border-radius:0;padding:0;font-size:12px;color:#5f6368}
+#reservation-admin .project-header>.badge:before{content:'';display:inline-block;width:6px;height:6px;background:#80868b;border-radius:50%;margin:0 7px 1px 0}
+#reservation-admin .reservation-stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin:22px 0 12px}
+#reservation-admin .reservation-stats>div{display:flex;align-items:baseline;gap:8px;padding:0;background:none;border:0;border-radius:0}
+#reservation-admin .reservation-stats span{font-size:13px;color:#6b7280}
+#reservation-admin .reservation-stats strong{font-size:16px;font-weight:600;line-height:1.4;color:#202124;font-variant-numeric:tabular-nums}
+#reservation-admin .reservation-notice{border:0;border-radius:0;background:none;padding:4px 0;color:#806020;font-size:12px}
+#reservation-admin .project-header>.reservation-notice{display:block;margin:0}
+#reservation-admin button{border-radius:5px;min-height:36px;padding:7px 12px;font-size:13px;border-color:#dadce0;box-shadow:none}
+#reservation-admin button:hover:not(:disabled){background:#f1f3f4;border-color:#bdc1c6}
+#reservation-admin button.primary,#reservation-admin .sms-primary{background:#202124;border-color:#202124;color:#fff}
+#reservation-admin button.primary:hover,#reservation-admin .sms-primary:hover{background:#3c4043}
+#reservation-admin .project-workspace-tabs{gap:24px;margin:14px 0 0;padding:0;background:#fff;border-bottom:1px solid #dadce0;top:64px;overflow-x:auto}
+#reservation-admin .project-workspace-tabs button{flex:0 0 auto;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#6b7280;padding:15px 0 13px;font-size:14px;font-weight:500}
+#reservation-admin .project-workspace-tabs button[aria-current="page"]{background:transparent;color:#1a73e8;border-bottom-color:#1a73e8;font-weight:600}
+#reservation-admin .project-workspace-tabs button:hover{background:none;color:#202124}
+#reservation-admin input:not([type=checkbox]),#reservation-admin select,#reservation-admin textarea{border-color:#dadce0;border-radius:5px;box-shadow:none}
+#reservation-admin .reservation-table-scroll{margin-top:16px}
+#reservation-admin table{font-size:13px}
+#reservation-admin th{background:#fafafa;color:#5f6368;font-size:12px;font-weight:500;border-bottom:1px solid #dadce0;padding:12px 14px;white-space:nowrap}
+#reservation-admin td{padding:14px;vertical-align:middle;border-bottom:1px solid #eceef0}
+#reservation-admin tbody tr:hover{background:#fafbfc}
+#reservation-admin .project-title-link{padding:0;border:0;background:transparent;min-height:24px;text-align:left;font-size:15px;font-weight:600;color:#202124}
+#reservation-admin .project-location{display:block;margin-top:4px;font-size:12px;color:#80868b}
+#reservation-admin .project-state{font-size:12px;color:#80868b;white-space:nowrap}
+#reservation-admin .project-state.is-open{color:#188038}
+#reservation-admin .project-list td:first-child{width:52%}
+#reservation-admin .project-list a{white-space:nowrap;color:#1a73e8;text-decoration:none}
+#reservation-admin .project-casting{padding-top:24px}
+#reservation-admin .applicant-database,#reservation-admin .filters,#reservation-admin .workflow-box{background:none;border:0;border-radius:0;box-shadow:none}
+#reservation-admin .applicant-database-header{padding:0 0 16px}
+#reservation-admin .applicant-filters{padding:12px 0;border-top:1px solid #e8eaed;border-bottom:1px solid #e8eaed}
+#reservation-admin .applicant-status-tabs{padding:12px 0}
+#reservation-admin .workflow-stats{display:flex;gap:28px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid #e8eaed}
+#reservation-admin .workflow-stats>div{display:flex;align-items:baseline;gap:10px;padding:0;border:0;background:none;border-radius:0}
+#reservation-admin .workflow-stats strong{font-size:18px}
+#reservation-admin .workflow-box{padding:18px 0}
+#reservation-admin .project-sms-status summary{font-size:12px;color:#5f6368;cursor:pointer;margin-top:8px}
+#reservation-admin .project-sms-status li{font-size:13px;margin:8px 0}
+#reservation-admin .project-messages{padding-top:22px}
+#reservation-admin .sms-device{padding:0 0 15px;border:0;border-bottom:1px solid #e8eaed;border-radius:0;background:none;margin-bottom:16px}
+#reservation-admin .sms-steps{display:none}
+#reservation-admin .sms-workspace{grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr);gap:32px}
+#reservation-admin .sms-card{padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+#reservation-admin .sms-editor{padding-left:32px;border-left:1px solid #e8eaed}
+#reservation-admin .sms-card-heading{margin-bottom:16px}
+#reservation-admin .sms-card-heading h2{font-size:18px;font-weight:600}
+#reservation-admin .sms-count,#reservation-admin .sms-status-tag{background:none;padding:0;color:#5f6368;border-radius:0}
+#reservation-admin .sms-reservation-stages{gap:4px 14px;padding:0 0 16px}
+#reservation-admin .sms-reservation-stages h3{font-size:12px;color:#80868b;font-weight:500;margin:0 0 4px}
+#reservation-admin .sms-reservation-stages button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 0;color:#5f6368;font-size:12px}
+#reservation-admin .sms-reservation-stages button[aria-pressed=true]{color:#1a73e8;border-bottom-color:#1a73e8;background:none}
+#reservation-admin .sms-filters{gap:10px}
+#reservation-admin .sms-people{margin:0;padding:0;max-height:520px}
+#reservation-admin .sms-person{display:flex;margin:0;padding:14px 8px;gap:12px;min-height:70px;border-radius:0;border-bottom:1px solid #eceef0}
+#reservation-admin .sms-person.selected{background:#f4f8ff}
+#reservation-admin .sms-avatar{display:none}
+#reservation-admin .sms-person-info small{color:#70757a}
+#reservation-admin .sms-templates{display:flex;gap:20px;margin:0 0 16px;border-bottom:1px solid #e8eaed}
+#reservation-admin .sms-template{min-height:36px;border:0;border-bottom:2px solid transparent;padding:8px 0;border-radius:0;background:none;box-shadow:none;color:#6b7280}
+#reservation-admin .sms-template[aria-pressed=true]{border-bottom-color:#1a73e8;color:#1a73e8}
+#reservation-admin .sms-template small{display:none}
+#reservation-admin .sms-message-input{min-height:200px;font-size:14px!important;line-height:1.8}
+#reservation-admin .sms-preview{background:none;padding:16px 0 0;border:0;border-top:1px solid #e8eaed;border-radius:0}
+#reservation-admin .sms-bubble{padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;color:#3c4043;font-size:13px}
+#reservation-admin .sms-preview-heading{font-size:12px;color:#80868b}
+#reservation-admin .sms-insert{gap:4px}
+#reservation-admin .sms-token{background:none;border:0;padding:4px 6px;min-height:28px;font-size:11px;color:#5f6368}
+#reservation-admin .sms-caption{color:#80868b}
+#reservation-admin .sms-notice,#reservation-admin .sms-toast{border-radius:0;background:none;border-left:2px solid #dadce0;padding:6px 12px;color:#5f6368}
+@media(max-width:900px){#reservation-admin{padding:22px 20px 64px}#reservation-admin .project-workspace-tabs{gap:20px}#reservation-admin .sms-workspace{grid-template-columns:1fr}#reservation-admin .sms-editor{padding:24px 0 0;border-left:0;border-top:1px solid #e8eaed}#reservation-admin .project-header h2{font-size:24px}}
+@media(max-width:640px){#reservation-admin{padding:18px 16px 60px}#reservation-admin .project-header>.reservation-actions{gap:6px;margin-bottom:20px}#reservation-admin .reservation-stats{gap:10px 20px}#reservation-admin .project-workspace-tabs{gap:20px}#reservation-admin .project-workspace-tabs button{font-size:13px}#reservation-admin td,#reservation-admin th{padding:10px}#reservation-admin .project-list{min-width:620px}#reservation-admin .project-header h2{font-size:22px}#reservation-admin .sms-list-tools{flex-wrap:wrap;gap:6px}#reservation-admin .sms-send-bar{position:static}#reservation-admin .sms-people{max-height:340px}}
+body.reservation-page:has(#reservation-admin) .academy-admin-sidebar{background:#f8f9fa;color:#3c4043;border-right:1px solid #e8eaed}
+body.reservation-page:has(#reservation-admin) .academy-admin-brand{color:#202124!important}
+body.reservation-page:has(#reservation-admin) .academy-admin-brand small{color:#80868b}
+body.reservation-page:has(#reservation-admin) .academy-admin-group{border-bottom:0;padding:5px 0}
+body.reservation-page:has(#reservation-admin) .academy-admin-group summary{color:#5f6368;font-weight:500}
+body.reservation-page:has(#reservation-admin) .academy-admin-group summary:after{color:#9aa0a6}
+body.reservation-page:has(#reservation-admin) .academy-admin-group a{color:#5f6368!important;border-radius:4px;font-weight:400}
+body.reservation-page:has(#reservation-admin) .academy-admin-group a:hover{background:#edf0f2;color:#202124!important}
+body.reservation-page:has(#reservation-admin) .academy-admin-group a[aria-current=page]{background:#e8f0fe;color:#1967d2!important;font-weight:600}
+body.reservation-page:has(#reservation-admin) .academy-admin-bottom a,body.reservation-page:has(#reservation-admin) .academy-admin-bottom button{color:#80868b!important}
+body.reservation-page:has(#reservation-admin) .academy-admin-bar{height:64px;border-bottom:1px solid #e8eaed;color:#5f6368}
+
+/* Keep project context in one line; reserve the viewport for the work itself. */
+body.academy-admin.reservation-page:has(#reservation-admin){padding-top:40px!important}
+body.reservation-page:has(#reservation-admin) .academy-admin-bar{height:40px;padding:0 20px;font-size:12px}
+#reservation-admin{padding:10px 20px 40px}
+#reservation-admin .project-header.project-header-compact{display:flex;align-items:center;flex-wrap:nowrap;gap:12px;min-height:44px;margin:0;padding:0;border:0}
+#reservation-admin .project-header-compact h2{font-size:18px;line-height:1.3;margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;letter-spacing:-.4px}
+#reservation-admin .project-header-compact>.badge{flex-shrink:0;white-space:nowrap;font-size:11px;color:#70757a}
+#reservation-admin .project-back{border:0;background:none;padding:4px;min-width:28px;min-height:30px;color:#70757a}
+#reservation-admin .project-header-tools{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0;white-space:nowrap}
+#reservation-admin .project-header-tools>button{min-height:30px;padding:4px 10px;font-size:12px}
+#reservation-admin .project-more{position:relative;z-index:30;font-size:12px}
+#reservation-admin .project-more>summary{list-style:none;cursor:pointer;padding:5px 10px;border:1px solid #dadce0;border-radius:4px;line-height:19px}
+#reservation-admin .project-more>summary::-webkit-details-marker{display:none}
+#reservation-admin .project-more-menu{position:absolute;right:0;top:calc(100% + 4px);min-width:170px;display:grid;padding:4px;background:white;border:1px solid #dadce0;box-shadow:0 4px 12px #20212418;border-radius:4px}
+#reservation-admin .project-more-menu button,#reservation-admin .project-more-menu a{border:0;border-radius:0;text-align:left;padding:8px 10px;min-height:34px;text-decoration:none;color:#3c4043;font-size:12px}
+#reservation-admin .project-more:not([open])>.project-more-menu{display:none}
+#reservation-admin .project-workspace-tabs{margin:4px 0 0;top:40px;gap:24px}
+#reservation-admin .project-workspace-tabs button{padding:9px 0 8px;min-height:36px;font-size:13px}
+#reservation-admin .project-casting,#reservation-admin .project-messages{padding-top:12px}
+#reservation-admin .reservation-card{padding:12px 0}
+#reservation-admin .project-intake-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0 0;font-size:12px;color:#5f6368}
+#reservation-admin .project-intake-summary button{padding:3px 8px;min-height:28px;font-size:12px}
+#reservation-admin .reservation-actions{gap:8px}
+#reservation-admin .reservation-actions h2{font-size:16px;margin:0 auto 0 0}
+#reservation-admin .reservation-actions button{font-size:12px;min-height:32px;padding:5px 10px}
+#reservation-admin .applicant-database-header{padding:0 0 8px;min-height:36px;background:none;gap:12px;border:0}
+#reservation-admin .applicant-heading{gap:10px;align-items:baseline}
+#reservation-admin .applicant-heading h1{font-size:16px;line-height:1.4;margin:0}
+#reservation-admin .applicant-call-title{display:none}
+#reservation-admin .applicant-result-count{font-size:12px;margin:0}
+#reservation-admin .applicant-tools{gap:6px}
+#reservation-admin .applicant-tools button{font-size:12px;min-height:30px;padding:4px 9px}
+#reservation-admin .applicant-filters{padding:6px 0;gap:8px;margin:0;border-top:0}
+#reservation-admin .applicant-filters label{margin:0}
+#reservation-admin .applicant-filters input,#reservation-admin .applicant-filters select{height:32px;min-height:32px;padding:5px 9px;margin:0;font-size:13px}
+#reservation-admin .applicant-filters>button{height:32px;min-height:32px;padding:5px 12px}
+#reservation-admin .applicant-status-tabs{padding:6px 0;gap:5px}
+#reservation-admin .applicant-status-tabs>button{padding:3px 9px;min-height:28px;font-size:12px}
+#reservation-admin .casting-roster-table th{padding:8px 10px;height:34px}
+#reservation-admin .casting-roster-table td{padding:7px 10px;height:42px;font-size:13px}
+#reservation-admin .casting-roster-table td button{min-height:28px;padding:3px 9px}
+#reservation-admin .casting-roster-table .role-chips span{padding:2px 5px;font-size:11px}
+#reservation-admin .casting-roster-table .roster-name{font-size:13px}
+#reservation-admin .reservation-table-scroll{margin-top:8px}
+@media(min-width:801px){body.academy-admin.reservation-page:has(#reservation-admin){--academy-nav:200px}body.reservation-page:has(#reservation-admin) .academy-admin-brand{padding:18px 16px}body.reservation-page:has(#reservation-admin) .academy-admin-brand strong{font-size:16px}}
+@media(max-width:800px){body.reservation-page:has(#reservation-admin) .academy-admin-toggle{min-height:30px;padding:4px 8px}#reservation-admin{padding:8px 12px 36px}#reservation-admin .project-header-compact h2{font-size:16px}#reservation-admin .project-header-compact{gap:8px}#reservation-admin .project-header-tools>button{display:none}#reservation-admin .project-workspace-tabs{gap:20px}#reservation-admin .applicant-filters input,#reservation-admin .applicant-filters select{font-size:16px}}
+
+#reservation-admin .roster-trend{border-bottom:1px solid #dadce0;padding:6px 0 10px;font-size:13px}
+#reservation-admin .roster-trend p{margin:4px 0}
+#reservation-admin .roster-trend summary{cursor:pointer;color:#315b78;width:fit-content}
+
+.reservation-delay:empty { margin: 0; padding: 0; }
+.reservation-delay:not(:empty) {
+ margin: 12px 0;
+ padding: 10px 14px;
+ border-left: 3px solid var(--reservation-gold);
+ background: #f5efe3;
+ color: #574019;
+ font-size: 14px;
+ line-height: 1.6;
+}

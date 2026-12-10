@@ -1,61 +1,57 @@
-import { translate } from './translate';
+import {translate} from './translate';
+import {applyCurriculumLanguage} from './curriculum';
+import {languages, alternateCodes, textAttributes, excluded, metadata, splitPath, localizeLink} from './locale.cjs';
 
-const languages = [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['zh', '中文']];
-const key = 'kjt-academy-language';
-let language = 'ko';
-try { language = localStorage.getItem(key) || 'ko'; } catch {}
-if (!languages.some(([code]) => code === language)) language = 'ko';
-// Keep editing and private administrative screens in their source language.
-if (!location.pathname.startsWith('/admin') && !new URLSearchParams(location.search).has('admin')) {
-  const originals = new WeakMap();
-  const attributes = new WeakMap();
-  const excluded = 'script,style,textarea,[contenteditable],.language-picker,[data-no-translate]';
+const paths = new Set(__KJT_LOCALIZED_ROUTES__);
+const labels = {ko:'한국어', en:'English', ja:'日本語', zh:'简体中文'};
+const pickerLabels = {ko:'언어 선택', en:'Choose language', ja:'言語を選択', zh:'选择语言'};
+const {language:routeLanguage} = splitPath(location.pathname);
+const params = new URLSearchParams(location.search);
+const language = routeLanguage === 'ko' && languages.includes(params.get('lang')) ? params.get('lang') : routeLanguage;
+if (!location.pathname.startsWith('/admin') && !params.has('admin')) {
+  document.documentElement.lang = alternateCodes[language];
   const picker = document.createElement('label');
   picker.className = 'language-picker';
   picker.textContent = '🌐 ';
   const select = document.createElement('select');
-  select.setAttribute('aria-label', 'Language / 언어 선택');
-  for (const [code, label] of languages) select.add(new Option(label, code));
+  select.setAttribute('aria-label', pickerLabels[language]);
+  for (const [code, label] of Object.entries(labels)) select.add(new Option(label, code));
   select.value = language;
   picker.append(select);
-  const note = document.createElement('span');
-  note.className = 'language-note';
-  picker.append(note);
   document.body.append(picker);
+
   const observer = new MutationObserver(apply);
   function apply() {
     observer.disconnect();
-    document.documentElement.lang = language;
-    const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) {
-      const node = walker.currentNode;
-      if (!node.parentElement || node.parentElement.closest(excluded)) continue;
-      const previous = originals.get(node);
-      if (!previous || node.data !== previous.rendered) originals.set(node, { source: node.data });
-      const record = originals.get(node);
-      record.rendered = translate(language, record.source);
-      if (node.data !== record.rendered) node.data = record.rendered;
-    }
-    document.querySelectorAll('[placeholder],[title],[aria-label],img[alt]').forEach(element => {
-      if (element.closest(excluded)) return;
-      const records = attributes.get(element) || {};
-      for (const name of ['placeholder', 'title', 'aria-label', 'alt']) {
-        if (!element.hasAttribute(name)) continue;
-        const current = element.getAttribute(name);
-        if (!records[name] || current !== records[name].rendered) records[name] = { source: current };
-        const record = records[name];
-        record.rendered = translate(language, record.source);
-        if (current !== record.rendered) element.setAttribute(name, record.rendered);
+    applyCurriculumLanguage(document, language);
+    if (language !== 'ko') {
+      const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (!node.parentElement || node.parentElement.closest(excluded)) continue;
+        const result = translate(language, node.data);
+        if (result !== node.data) node.data = result;
       }
-      attributes.set(element, records);
-    });
-    note.textContent = ({ko:'', en:'Some details are available in Korean.', ja:'一部の詳細は韓国語で表示されます。', zh:'部分详细内容以韩语显示。'})[language];
-    observer.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder','title','aria-label','alt'] });
+      for (const name of textAttributes) {
+        for (const node of document.querySelectorAll('[' + name + ']')) {
+          if (node.closest(excluded)) continue;
+          const value = node.getAttribute(name);
+          const result = translate(language, value);
+          if (result !== value) node.setAttribute(name, result);
+        }
+      }
+      for (const node of document.querySelectorAll(metadata)) if (node.hasAttribute('content')) node.content = translate(language, node.content);
+      for (const anchor of document.querySelectorAll('a[href]')) {
+        const href = anchor.getAttribute('href');
+        const target = localizeLink(href, language, paths, location.origin);
+        if (target !== href) anchor.setAttribute('href', target);
+      }
+    }
+    observer.observe(document.documentElement, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:[...textAttributes,'href']});
   }
   select.addEventListener('change', () => {
-    language = select.value;
-    try { localStorage.setItem(key, language); } catch {}
-    apply();
+    try { localStorage.setItem('kjt-academy-language', select.value); } catch {}
+    location.assign(localizeLink(location.pathname + location.search + location.hash, select.value, paths, location.origin));
   });
   apply();
 }

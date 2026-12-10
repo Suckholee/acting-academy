@@ -1,6 +1,7 @@
 const auth=require('./_admin'),store=require('./_cms-store');
 const {koreaDay}=require('./admin-visitor-stats');
 const {SOURCES}=require('../src/analytics/attribution.cjs');
+const {auditionSources}=require('./_casting-analytics');
 function createHandler({authorize=auth.requireAdmin,database=store,now=()=>new Date()}={}){
  const cache=new Map(),pending=new Map();
  return async(req,res)=>{
@@ -15,9 +16,12 @@ function createHandler({authorize=auth.requireAdmin,database=store,now=()=>new D
     const since=new Date(new Date(through+'T00:00:00+09:00').getTime()-(days[period]-1)*86400000).toISOString();
     task={day:through};const current=task;
     task.promise=(async()=>{
-     const rows=await database.request('/rest/v1/rpc/academy_application_sources',{method:'POST',body:JSON.stringify({p_since:since,p_until:date.toISOString()})});
+     const [rows,auditions]=await Promise.all([
+      database.request('/rest/v1/rpc/academy_application_sources',{method:'POST',body:JSON.stringify({p_since:since,p_until:date.toISOString()})}),
+      auditionSources(database,since,date.toISOString()).catch(()=>null)
+     ]);
      if(!Array.isArray(rows)||rows.some(row=>![...SOURCES,'uncollected'].includes(row.source)||![row.consultations,row.events].every(n=>Number.isSafeInteger(n)&&n>=0))||new Set(rows.map(row=>row.source)).size!==rows.length)throw Error('invalid_counts');
-     const data={period,from:koreaDay(new Date(since)),through,updatedAt:date.toISOString(),sources:rows.filter(row=>row.consultations||row.events)};
+     const data={period,from:koreaDay(new Date(since)),through,updatedAt:date.toISOString(),sources:rows.filter(row=>row.consultations||row.events),auditionSources:auditions};
      cache.set(period,{day:through,at:date,data});return data;
     })().finally(()=>{if(pending.get(period)===current)pending.delete(period);});pending.set(period,task);
    }

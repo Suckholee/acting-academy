@@ -69,31 +69,96 @@ test('database count uses a HEAD request and never downloads applicant records',
   total='*/0';assert.equal(await count('/rest/v1/academy_inquiries?select=id&limit=1'),0);
   total=null;await assert.rejects(count('/rest/v1/academy_inquiries?select=id&limit=1'));
 });
-test('engagement API requires authentication, fixes the project and range, caches reads and reports an empty period honestly',async()=>{
+test('engagement API isolates the two lecture editions and caches the selected Korean date range',async()=>{
   const res=()=>({code:200,headers:{},setHeader(k,v){this.headers[k]=v;},status(code){this.code=code;return this;},json(data){this.data=data;return this;}});
-  let allowed=true,calls=0;
-  const applicationRoutes=[];
-  const handler=createHandler({authorize:async(req,r)=>{if(allowed)return true;r.status(401).json({error:'로그인 필요'});return false;},token:()=> 'private-test-token',now:()=>new Date('2026-10-29T04:30:00Z'),countApplications:async route=>{applicationRoutes.push(route);return new URL(route,'https://database.test').searchParams.get('purposes')==='cs.["수강 신청"]'?3:12;},fetcher:async url=>{calls++;const q=new URL(url).searchParams;assert.equal(q.get('since'),'2026-10-28T15:00:00.000Z');if(q.get('by')==='environment'){const form=q.get('filter').includes('requestPath'),consult=q.get('filter').includes("'/apply'");return{ok:true,json:async()=>({query:{since:q.get('since')},data:[{environment:'production',visitors:form?(consult?3:2):url.includes('/visits/')?80:8,...(form?{pageviews:consult?6:3}:{})}]})};}assert.deepEqual(q.getAll('by'),['eventName','eventData/section']);assert.equal(q.get('limit'),'100');return{ok:true,json:async()=>({query:{since:q.get('since')},data:[]})};}});
-  const req={method:'GET',url:'/api/admin-engagement?period=today'},first=res();await handler(req,first);assert.equal(first.code,200);assert.deepEqual(first.data.sections,[]);assert.equal(first.headers['Cache-Control'],'private, no-store');assert.doesNotMatch(JSON.stringify(first),/private-test-token/);
-  assert.deepEqual(first.data.coverage,{visitors:80,trackedVisitors:8});assert.equal(first.data.applications,3);assert.equal(first.data.eventApplications,12);assert.deepEqual(first.data.formPages.map(p=>[p.id,p.pageVisitors,p.measuredVisitors]),[['application',3,0],['event_application',2,0]]);
-  assert.equal(applicationRoutes.length,2);
-  const [consultation,event]=applicationRoutes.map(route=>new URL(route,'https://database.test').searchParams);
-  for(const query of [consultation,event]){assert.equal(query.get('select'),'id');assert.deepEqual(query.getAll('created_at'),['gte.2026-10-28T15:00:00.000Z','lt.2026-10-29T04:30:00.000Z']);}
-  assert.deepEqual(consultation.getAll('purposes'),['cs.["수강 신청"]','not.cs.["무료특강 신청"]']);assert.equal(consultation.has('courses'),false);
-  assert.equal(event.get('purposes'),'cs.["무료특강 신청"]');assert.equal(event.get('courses'),'cs.["11/7 김정태 무료특강"]');
-  await handler(req,res());assert.equal(calls,5);assert.equal(applicationRoutes.length,2);allowed=false;const denied=res();await handler(req,denied);assert.equal(denied.code,401);assert.equal(calls,5);assert.equal(applicationRoutes.length,2);
+  let allowed=true;
+  const analyticsRequests=[],applicationRoutes=[];
+  const since='2026-11-26T15:00:00.000Z',until='2026-12-03T13:49:19.467Z';
+  const call='/auditions/11111111-1111-4111-8111-111111111111';
+  const handler=createHandler({
+    authorize:async(req,r)=>{if(allowed)return true;r.status(401).json({error:'로그인 필요'});return false;},
+    getAuditionPaths:async()=>[call],
+    token:()=> 'private-test-token',
+    now:()=>new Date(until),
+    countApplications:async route=>{
+      const query=new URL(route,'https://database.test').searchParams;
+      applicationRoutes.push(query);
+      if(query.get('purposes')==='cs.["수강 신청"]')return 3;
+      return query.get('courses')==='cs.["12/11·12 김정태 무료특강"]'?10:0;
+    },
+    fetcher:async url=>{
+      const {pathname,searchParams:q}=new URL(url);
+      const filter=q.get('filter');
+      analyticsRequests.push(q);
+      assert.equal(q.get('since'),since);
+      assert.equal(q.get('until'),until);
+      const consult=filter.includes("'/apply'"),november=filter.includes('/events/kim-jung-tae-20261107');
+      const december=filter.includes('/events/kim-jung-tae-20261211'),audition=filter.includes(call);
+      assert.ok(!(november&&december));
+      let data=[];
+      if(q.get('by')==='environment'){
+        if(pathname.includes('/visits/')){
+          const visitors=consult?43:november?0:december?29:audition?204:649;
+          data=[{environment:'production',visitors,pageviews:visitors}];
+        }else data=[{environment:'production',visitors:629}];
+      }else if(q.getAll('by').length===1&&q.get('by')==='eventName'){
+        const visitors=consult?43:december?27:audition?194:0;
+        if(december){
+          assert.ok(filter.includes("'/ja/events/kim-jung-tae-20261211'"));
+          assert.ok(filter.includes("eventData/section eq 'event_application'"));
+        }
+        if(visitors)data=[{eventName:'section_seen',count:visitors,visitors},{eventName:'section_time_10s',count:visitors*2,visitors}];
+      }
+      return {ok:true,json:async()=>({query:{since},data})};
+    }
+  });
+  const req={method:'GET',url:'/api/admin-engagement?period=7d'},first=res();
+  await handler(req,first);
+  assert.equal(first.code,200);
+  assert.deepEqual(first.data.sections,[]);
+  assert.equal(first.headers['Cache-Control'],'private, no-store');
+  assert.doesNotMatch(JSON.stringify(first),/private-test-token/);
+  assert.deepEqual(first.data.coverage,{visitors:649,trackedVisitors:629});
+  assert.equal(first.data.applications,3);
+  assert.equal(first.data.eventApplications,0);
+  assert.deepEqual(first.data.eventApplicationCounts.map(({id,count})=>[id,count]),[
+    ['kim-jung-tae-20261107',0],['kim-jung-tae-20261211',10]
+  ]);
+  assert.deepEqual(first.data.formPages.map(p=>[p.id,p.pageVisitors,p.measuredVisitors,p.averageSeconds]),[
+    ['application',43,43,20],['event_application',0,0,null],
+    ['december_event_application',29,27,20],['audition_application',204,194,20]
+  ]);
+  assert.equal(applicationRoutes.length,4);
+  for(const query of applicationRoutes){
+    assert.equal(query.get('select'),'id');
+    assert.deepEqual(query.getAll('created_at'),['gte.'+since,'lt.'+until]);
+  }
+  const [consultation,november,december]=applicationRoutes;
+  assert.deepEqual(consultation.getAll('purposes'),['cs.["수강 신청"]','not.cs.["무료특강 신청"]']);
+  assert.equal(consultation.has('courses'),false);
+  assert.equal(november.get('purposes'),'cs.["무료특강 신청"]');
+  assert.equal(november.get('courses'),'cs.["11/7 김정태 무료특강"]');
+  assert.equal(december.get('courses'),'cs.["12/11·12 김정태 무료특강"]');
+  const callCount=analyticsRequests.length;
+  await handler(req,res());
+  allowed=false;
+  const denied=res();
+  await handler(req,denied);
+  assert.equal(denied.code,401);
+  assert.equal(analyticsRequests.length,callCount);
+  assert.equal(applicationRoutes.length,4);
 });
 test('report keeps consultation and free lecture counts, links and dwell rows distinct',async()=>{
   const {document}=require('linkedom').parseHTML('<html><body></body></html>');const vm=require('node:vm'),fs=require('node:fs');let calls=0;
-  const context={module:{exports:{}},require:()=>require('../src/analytics/section-destinations.cjs'),document,AbortSignal,Date,Number,Intl,setTimeout:()=>1,clearTimeout(){}};
+  const context={module:{exports:{}},require:p=>require('../src/analytics/'+p.replace('./','')),document,AbortSignal,Date,Number,Intl,setTimeout:()=>1,clearTimeout(){}};
   vm.runInNewContext(fs.readFileSync('src/analytics/engagement-panel.cjs','utf8'),context);
-  const widget=context.module.exports.createEngagementPanel({fetcher:async()=>{calls++;return{ok:true,json:async()=>({period:'today',from:'2026-10-29',through:'2026-10-29',updatedAt:'2026-10-29T04:30:00Z',collectionEnabledAt:'2026-10-29T06:06:55.354Z',coverage:{visitors:80,trackedVisitors:8},applications:3,eventApplications:12,formPages:[{id:'application',label:'수강 상담',enabledAt:'2026-10-29T06:26:06.165Z',pageVisitors:3,measuredVisitors:2},{id:'event_application',label:'11/7 무료 특강',enabledAt:'2026-10-29T06:31:58.006Z',pageVisitors:5,measuredVisitors:4}],sections:[{label:'수강 상담 신청 페이지',visitors:2,seconds:40,averageSeconds:20},{label:'무료 특강 신청 페이지',visitors:4,seconds:120,averageSeconds:30}]})};}});
+  const widget=context.module.exports.createEngagementPanel({fetcher:async()=>{calls++;return{ok:true,json:async()=>({period:'today',from:'2026-10-29',through:'2026-10-29',updatedAt:'2026-10-29T04:30:00Z',collectionEnabledAt:'2026-10-29T06:06:55.354Z',coverage:{visitors:80,trackedVisitors:8},applications:3,eventApplications:12,eventApplicationCounts:[{id:'kim-jung-tae-20261107',label:'11/7 무료 특강',count:12},{id:'kim-jung-tae-20261211',label:'12/11·12 무료 특강',count:10}],formPages:[{id:'application',label:'수강 상담',enabledAt:'2026-10-29T06:26:06.165Z',pageVisitors:3,measuredVisitors:2},{id:'event_application',label:'11/7 무료 특강',enabledAt:'2026-10-29T06:31:58.006Z',pageVisitors:5,measuredVisitors:4}],homeSections:[{id:'hero',label:'첫 화면',visitors:2,seconds:40,averageSeconds:20},{id:'programs',label:'교육과정',visitors:4,seconds:120,averageSeconds:30}],sections:[{label:'수강 상담 신청 페이지',visitors:2,seconds:40,averageSeconds:20},{label:'무료 특강 신청 페이지',visitors:4,seconds:120,averageSeconds:30}]})};}});
   assert.equal(calls,0);widget.setActive(true);await new Promise(resolve=>setImmediate(resolve));
-  const cards=[...widget.element.querySelectorAll('.kjt-application-count')];assert.equal(cards.length,2);assert.match(cards[0].textContent,/수강 상담 신청3건/);assert.match(cards[1].textContent,/11\/7 무료 특강 신청12건/);
-  assert.equal(cards[0].querySelector('a').getAttribute('href'),'/admin/admissions');assert.equal(cards[1].querySelector('a').getAttribute('href'),'/admin/event-applications');
+  const cards=[...widget.element.querySelectorAll('.kjt-application-count')];assert.equal(cards.length,4);assert.match(cards[2].textContent,/12\/11·12 무료 특강 신청10건/);assert.match(cards[0].textContent,/수강 상담 신청3건/);assert.match(cards[1].textContent,/11\/7 무료 특강 신청12건/);
+  assert.equal(cards[0].querySelector('a').getAttribute('href'),'/admin/admissions');assert.equal(cards[1].querySelector('a').getAttribute('href'),'/admin/event-applications?eventId=kim-jung-tae-20261107');assert.equal(cards[2].querySelector('a').getAttribute('href'),'/admin/event-applications?eventId=kim-jung-tae-20261211');
   const comparison=widget.element.querySelector('[aria-label="신청 페이지 방문과 체류 측정 비교"]');assert.match(comparison.textContent,/페이지 방문체류 측정/);const comparisonRows=comparison.querySelectorAll('tbody tr');assert.match(comparisonRows[0].textContent,/3명2명/);assert.match(comparisonRows[1].textContent,/5명4명/);
   const tables=widget.element.querySelectorAll('table'),rows=[...tables[tables.length-1].querySelectorAll('tbody tr')];assert.equal(rows.length,2);
-  for(const [i,label,href,values]of [[0,'수강 상담 신청 페이지','/apply',['2명','20초','40초']],[1,'무료 특강 신청 페이지','/events/kim-jung-tae-20261107',['4명','30초','2분 0초']]]){
+  for(const [i,label,href,values]of [[0,'첫 화면','/#hero',['2명','20초','40초']],[1,'교육과정','/#programs',['4명','30초','2분 0초']]]){
     assert.match(rows[i].querySelector('strong').textContent,new RegExp(label));assert.equal(rows[i].querySelector('.kjt-section-destination').getAttribute('href'),href);assert.deepEqual([...rows[i].querySelectorAll('td')].slice(1).map(td=>td.textContent),values);
   }
   assert.match(widget.element.textContent,/부분 수집일/);assert.match(widget.element.textContent,/선택 기간 전체 방문 80명 · 체류 기록 8명/);assert.match(widget.element.textContent,/체류 기록이 없는 방문 72명/);
@@ -108,8 +173,8 @@ test('covers a public detail page with one fallback surface instead of dropping 
  assert.equal(seconds(events),11);assert.ok(events.every(([,data])=>data.section==='other_public'));
 });
 test('unavailable page traffic stays unavailable instead of being set to the measured count',async()=>{
- const handler=createHandler({authorize:async()=>true,token:()=> 'test-token',now:()=>new Date('2026-10-29T07:00:00Z'),countApplications:async()=>0,fetcher:async url=>{
-  const q=new URL(url).searchParams;if(q.get('filter').includes('requestPath'))return{ok:false};
+ const handler=createHandler({authorize:async()=>true,getAuditionPaths:async()=>['/auditions/11111111-1111-4111-8111-111111111111'],token:()=> 'test-token',now:()=>new Date('2026-10-29T07:00:00Z'),countApplications:async()=>0,fetcher:async url=>{
+  const {pathname,searchParams:q}=new URL(url);if(pathname.includes('/visits/')&&q.get('filter').includes('requestPath'))return{ok:false};
   return{ok:true,json:async()=>({query:{since:q.get('since')},data:[]})};
  }});
  const res={setHeader(){},status(code){this.code=code;return this;},json(data){this.data=data;return this;}};

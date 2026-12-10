@@ -10,7 +10,7 @@ function validPhoto(f){const ext=typeof f?.name==='string'&&f.name.split('.').po
 const STATUSES = ['접수', '검토 중', '연락 예정', '심사 완료'];
 const SEED = {
  title: '《악인의 방식》(가제) 공개 오디션', status: 'draft', actingVideoSeconds: 60,
- description: '김정태 배우아카데미 × 스토리나인 제작 숏폼드라마 《악인의 방식》(가제)의 배우를 모집합니다.\n성인 지원자 대상이며 연기 경력은 무관합니다.\n배우 프로필, 자기소개 영상 약 30초, 자유연기 영상 1분 이내를 제출해 주세요. 영상은 담당자가 열람 가능한 링크로 제출해 주세요.\n1차 오디션: 2026년 11월 28일~12월 2일 / 촬영: 2027년 3월 예정',
+ description: '김정태 배우아카데미 × 스토리나인 제작 숏폼드라마 《악인의 방식》(가제)의 배우를 모집합니다.\n성인 지원자 대상이며 연기 경력은 무관합니다.\n배우 프로필을 제출해 주세요. 자기소개 영상 약 30초, 자유연기 영상 1분 이내는 선택사항입니다. 영상 제출을 원하시면 담당자가 열람 가능한 링크를 입력해 주세요.\n1차 오디션: 2026년 11월 28일~12월 2일 / 촬영: 2027년 3월 예정',
  location: '김정태 배우아카데미 · 서울 강서구 마곡동',
  opensAt: '2026-11-12T00:00:00+09:00', closesAt: '2026-11-23T18:00:00+09:00',
  roles: ['현옥 (40대 여성)', '독사 (40~50대 남성)', '여주 (30대 여성)', '희나 (40대 여성)', '가희 (30대 후반 여성)', '휴대폰 대리점 사장 (30대 남성)', '불량 청소년 (성인 지원자)', '스미모토 (50~60대 남성)', '여성 유도선수 (20대 여성)', '배역 미지정'],
@@ -51,7 +51,7 @@ function validateApplication(a, c, now = Date.now()) {
  if (!list(a.roles, 30) || a.roles.some(r => !c.roles.includes(r))) return '지원 배역을 선택해주세요.';
  if (!['있음','없음'].includes(a.otherRoles)) return '다른 배역 제안 의향을 선택해주세요.';
  if (!text(a.agency || '',0,500) || !text(a.experience,1,4000) || !text(a.skills || '',0,2000) || !text(a.notes || '',0,2000)) return '경력을 입력하고 각 항목의 글자 수를 확인해주세요.';
- if (!safeUrl(a.introUrl) || !safeUrl(a.actingUrl)) return '자기소개·자유연기 영상의 전체 링크를 입력해주세요.';
+ if ([a.introUrl,a.actingUrl].some(url => url != null && url !== '' && !safeUrl(url))) return '영상 링크를 입력하는 경우 http:// 또는 https://로 시작하는 전체 주소를 입력해주세요.';
  if (!list(a.dates,32) || a.dates.some(d => ![...c.dates,'전 일정 가능','별도 협의 필요'].includes(d))) return '오디션 참석 가능일을 선택해주세요.';
  if (a.dates.length > 1 && a.dates.some(d => ['전 일정 가능','별도 협의 필요'].includes(d))) return '전 일정 가능·별도 협의는 다른 날짜와 함께 선택할 수 없습니다.';
  if (!['가능','일정 협의 필요','어려움'].includes(a.filmingAvailability)) return '촬영 참여 가능 여부를 선택해주세요.';

@@ -1,0 +1,324 @@
+/* Shared admin density. Preview content and public pages keep their own styling. */
+body.academy-admin:not(.academy-inline){--academy-nav:200px;padding-top:40px!important;min-height:100vh;box-sizing:border-box;background:#fff;color:#202124;color-scheme:light}
+.academy-admin:not(.academy-inline) .academy-admin-bar{height:40px;padding:0 20px;font-size:12px;border-bottom:1px solid #e8eaed}
+.academy-admin:not(.academy-inline) .academy-admin-sidebar{background:#f8f9fa;color:#3c4043;border-right:1px solid #e8eaed}
+.academy-admin:not(.academy-inline) .academy-admin-brand{padding:18px 16px;color:#202124!important}
+.academy-admin:not(.academy-inline) .academy-admin-brand strong{font-size:16px}
+.academy-admin:not(.academy-inline) .academy-admin-brand small{color:#80868b}
+.academy-admin:not(.academy-inline) .academy-admin-group{border:0;padding:5px 0}
+.academy-admin:not(.academy-inline) .academy-admin-group summary{color:#5f6368;font-weight:500}
+.academy-admin:not(.academy-inline) .academy-admin-group summary:after{color:#9aa0a6}
+.academy-admin:not(.academy-inline) .academy-admin-group a{color:#5f6368!important;font-weight:400;border-radius:4px}
+.academy-admin:not(.academy-inline) .academy-admin-group a:hover{background:#edf0f2;color:#202124!important}
+.academy-admin:not(.academy-inline) .academy-admin-group a[aria-current=page]{background:#e8f0fe;color:#1967d2!important;font-weight:600}
+.academy-admin:not(.academy-inline) .academy-admin-bottom a,.academy-admin:not(.academy-inline) .academy-admin-bottom button{color:#80868b!important}
+.academy-admin:not(.academy-inline) :is(.academy-admin-root,#casting-root[data-admin],.editorial-admin,#article-stats-root,.kjt-sources-page-main,.member-admin-layout,.instagram-admin,.audition-main){max-width:none;margin:0!important;padding:14px 20px 40px!important}
+.academy-admin:not(.academy-inline) :is(.academy-admin-root,.editorial-admin,#article-stats-root,.kjt-sources-page-main,.member-admin-layout,.instagram-admin,.audition-main)>h1{font-size:20px;line-height:1.4;margin:0 0 12px;letter-spacing:-.4px;font-weight:600}
+.academy-admin:not(.academy-inline) :is(.academy-eyebrow,.academy-description,.editorial-subtitle,.editorial-admin>.journal-label,.article-eyebrow){display:none}
+.academy-admin:not(.academy-inline) .academy-task-grid{display:block;margin:12px 0}
+.academy-admin:not(.academy-inline) .academy-task{display:flex;flex-direction:row;align-items:center;gap:16px;background:none!important;color:#202124!important;border:0;border-bottom:1px solid #e8eaed;border-radius:0;padding:12px 0;box-shadow:none;min-height:44px}
+.academy-admin:not(.academy-inline) .academy-task h2{font-size:14px;margin:0;font-weight:500}
+.academy-admin:not(.academy-inline) .academy-task>span{margin:0 0 0 auto;color:#1a73e8!important;font-size:12px}
+.academy-admin:not(.academy-inline) .academy-quick{display:flex;gap:20px;flex-wrap:wrap;border-bottom:1px solid #e8eaed;padding-bottom:12px}
+.academy-admin:not(.academy-inline) .academy-quick .academy-task{min-height:28px;padding:4px 0;border:0;gap:8px}
+.academy-admin:not(.academy-inline) .academy-quick .academy-task>span{display:none}
+.academy-admin:not(.academy-inline) .academy-stats{display:flex;gap:24px;flex-wrap:wrap;margin:16px 0}
+.academy-admin:not(.academy-inline) .academy-stats a{display:flex;gap:8px;align-items:baseline;padding:0;border:0;border-radius:0;background:none}
+.academy-admin:not(.academy-inline) .academy-stats strong{font-size:16px;font-weight:600}
+.academy-admin:not(.academy-inline) .academy-panel{border:0;border-top:1px solid #e8eaed;border-radius:0;background:none;padding:14px 0;margin:16px 0}
+.academy-admin:not(.academy-inline) .academy-panel>h2{font-size:16px;margin-bottom:10px}
+.academy-admin:not(.academy-inline) .academy-panel>p{font-size:13px;margin:6px 0}
+.academy-admin:not(.academy-inline) .academy-call-row{padding:10px 0;gap:12px}
+.academy-admin:not(.academy-inline) .academy-call-row h3{font-size:14px;margin-bottom:3px}
+.academy-admin:not(.academy-inline) .academy-call-row>a{padding:5px 10px;border-radius:4px;font-size:12px}
+.academy-admin:not(.academy-inline) .academy-refresh{padding:6px 10px;border-radius:4px;font-size:12px}
+/* Admissions: status counts are filters, not metric tiles. */
+.academy-admin #admissions-root>header{display:none}
+.academy-admin #admissions-root .workspace{max-width:none;margin:0;padding:14px 20px 40px}
+.academy-admin #admissions-root .page-title{margin:0 0 8px;padding:0;min-height:0}
+.academy-admin #admissions-root .page-title h1{font-size:20px;margin:0;line-height:1.4}
+.academy-admin #admissions-root .stats{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.academy-admin #admissions-root .stats button{display:flex;align-items:center;gap:8px;min-height:32px;padding:5px 10px;border:0;border-bottom:2px solid transparent;background:none;border-radius:0;box-shadow:none;font-size:12px;color:#5f6368}
+.academy-admin #admissions-root .stats button[aria-pressed=true]{color:#1a73e8;border-bottom-color:#1a73e8;background:none}
+.academy-admin #admissions-root .stats b{font-size:14px;font-weight:600;margin:0}
+.academy-admin #admissions-root .tools{padding:0;margin:8px 0;gap:8px;min-height:0;background:none;border:0}
+.academy-admin #admissions-root .tools :is(button,input,select){min-height:32px;height:32px;padding:5px 10px;border-radius:4px;font-size:13px}
+.academy-admin #admissions-root .data-grid :is(td,th){padding:7px 10px}
+.academy-admin #admissions-root .table-scroll{border-radius:0;box-shadow:none}
+/* Casting listings and summaries. */
+.academy-admin #casting-root .casting-hero{margin:0 0 12px;padding:0}
+.academy-admin #casting-root .casting-hero h1{font-size:20px;margin:0;line-height:1.4}
+.academy-admin #casting-root .casting-hero>p{display:none}
+.academy-admin #casting-root .dashboard-actions{float:none;margin:8px 0!important}
+.academy-admin #casting-root .filters{border:0;border-bottom:1px solid #e8eaed;border-radius:0;box-shadow:none;padding:8px 0;margin:0}
+.academy-admin #casting-root .reference-toolbar{margin:8px 0}
+.academy-admin #casting-root .reference-grid{display:block}
+.academy-admin #casting-root .reference-card{display:flex;align-items:center;gap:16px;border:0;border-bottom:1px solid #e8eaed;border-radius:0;box-shadow:none;background:none;padding:12px 0;margin:0}
+.academy-admin #casting-root .reference-card>.reference-card-image{width:64px;min-width:64px;height:80px;min-height:0;flex-shrink:0}
+.academy-admin #casting-root .reference-card-content{padding:0;flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.academy-admin #casting-root .reference-card-content h2{width:100%;font-size:16px;margin:0}
+.academy-admin #casting-root .reference-card-content p{margin:0;font-size:12px}
+.academy-admin #casting-root :is(.dashboard-stats,.workflow-stats){display:flex;gap:24px;flex-wrap:wrap;margin:12px 0}
+.academy-admin #casting-root :is(.dashboard-stats,.workflow-stats)>div{padding:0;border:0;border-radius:0;background:none;display:flex;gap:8px;align-items:baseline}
+.academy-admin #casting-root :is(.dashboard-stats dd,.workflow-stats strong){font-size:16px;margin:0}
+.academy-admin #casting-root .role-grid{display:block}
+.academy-admin #casting-root .role-card{display:flex;align-items:center;gap:20px;min-height:52px;padding:10px 0;border:0;border-bottom:1px solid #e8eaed;border-radius:0;background:none;box-shadow:none}
+.academy-admin #casting-root .role-card h3{font-size:15px;margin:0;min-width:100px}
+.academy-admin #casting-root .role-card p{margin:0;font-size:12px;flex:1}
+.academy-admin #casting-root .role-kicker{display:none}
+.academy-admin #casting-root .role-number{margin:0;display:flex;gap:5px;align-items:baseline}
+.academy-admin #casting-root .role-number strong{font-size:16px}
+.academy-admin #casting-root .role-action{margin:0;font-size:12px}
+/* Content library and editors; rendered publication previews stay intact. */
+.academy-admin .editorial-workspace{gap:20px;margin-top:10px;grid-template-columns:230px minmax(0,1fr)}
+.academy-admin .editorial-library{padding:0 16px 0 0;border:0;border-right:1px solid #e8eaed;border-radius:0;background:none;box-shadow:none}
+.academy-admin .editorial-library-top{margin:0 0 8px;padding:0}
+.academy-admin .editorial-library-top h2{font-size:14px;margin:0}
+.academy-admin .editorial-record{padding:10px 8px;margin:0;border:0;border-bottom:1px solid #e8eaed;border-radius:0;background:none;box-shadow:none;font-size:13px}
+.academy-admin .editorial-record[aria-pressed=true]{background:#eef4ff;color:#1967d2}
+.academy-admin .editorial-main{padding:0;border:0;border-radius:0;box-shadow:none;background:none;min-width:0}
+.academy-admin .editorial-status:empty{display:none}
+/* Stats: inline metrics, full width tables, optional methodology. */
+.academy-admin .article-stats-heading{margin:0 0 10px}
+.academy-admin .article-stats-heading h1{font-size:20px;line-height:1.4;margin:0}
+.academy-admin .article-stats-controls{margin:0 0 10px;gap:10px}
+.academy-admin .article-stats-controls :is(button,select){min-height:32px;padding:5px 10px;border-radius:4px}
+.academy-admin .article-stats-panel{border:0;border-top:1px solid #e8eaed;border-radius:0;background:none;box-shadow:none;padding:14px 0;margin:12px 0}
+.academy-admin .article-stats-panel h2{font-size:16px;margin:0 0 10px}
+.academy-admin .article-stats-panel .article-muted{font-size:12px;margin:6px 0}
+.academy-admin .article-metrics{display:flex;gap:12px 28px;flex-wrap:wrap;margin:12px 0}
+.academy-admin .article-metric{display:flex;align-items:baseline;gap:8px;padding:0;border:0;border-radius:0;background:none}
+.academy-admin .article-metric h3{font-size:12px;font-weight:400;color:#70757a;margin:0}
+.academy-admin .article-metric strong{font-size:16px;margin:0}
+.academy-admin .article-stats-notice{border:0;border-radius:0;background:none;padding:4px 0;margin:8px 0;font-size:12px;color:#70757a}
+.academy-admin .article-stats-notice summary{cursor:pointer}
+.academy-admin .kjt-sources-page-main>h1{font-size:20px;margin:0 0 10px}
+.academy-admin .kjt-sources-page-main>p{display:none}
+.academy-admin .kjt-visitor-summary{border:0;border-radius:0;padding:6px 0;margin:8px 0;background:none;gap:12px;box-shadow:none}
+.academy-admin .kjt-sources-panel{border:0;border-top:1px solid #e8eaed;border-radius:0;background:none;padding:14px 0;margin:10px 0;box-shadow:none}
+.academy-admin .kjt-sources-panel h2{font-size:16px;margin:0 0 8px}
+.academy-admin .kjt-application-counts{display:flex;flex-wrap:wrap;gap:24px;margin:12px 0}
+.academy-admin .kjt-application-count{display:flex;flex-direction:row;align-items:baseline;gap:8px;padding:0;border:0;background:none;border-radius:0}
+/* Members: each account is a row. */
+body[data-admin-page="/admin/members"] .member-admin-layout{background:none;border:0;border-radius:0;box-shadow:none}
+body[data-admin-page="/admin/members"] #member-app>h1{font-size:20px;margin:0 0 10px}
+body[data-admin-page="/admin/members"] #member-app>h1+p{display:none}
+body[data-admin-page="/admin/members"] .member-search{padding:0;margin:10px 0;display:flex;gap:10px;align-items:end;border:0;border-radius:0;background:none}
+body[data-admin-page="/admin/members"] .member-search label{margin:0;flex:1}
+body[data-admin-page="/admin/members"] .member-record{display:grid;grid-template-columns:minmax(100px,1fr) minmax(180px,1.5fr) 120px 145px 120px auto;gap:12px;align-items:center;padding:12px 0;margin:0;border:0;border-bottom:1px solid #e8eaed;border-radius:0;background:none;box-shadow:none}
+body[data-admin-page="/admin/members"] .member-record :is(h2,p,label){margin:0;font-size:13px;min-width:0;overflow-wrap:anywhere}
+body[data-admin-page="/admin/members"] .member-record h2{font-weight:600}
+body[data-admin-page="/admin/members"] .member-record .member-message{grid-column:1/-1}
+body[data-admin-page="/admin/members"] .member-record .member-message:empty{display:none}
+/* Consultation room list only; presentation, handwriting and materials retain their canvas. */
+.academy-admin .room-list{max-width:none;margin:0;padding:14px 20px 40px;color:#202124}
+.academy-admin .room-list-heading{margin:0 0 10px;gap:12px}
+.academy-admin .room-list h1{font-family:inherit;font-size:20px;font-weight:600;margin:0;line-height:1.4}
+.academy-admin .room-list-tools{gap:12px;margin:0 0 10px}
+.academy-admin .room-list-tools input{min-height:34px;padding:6px 10px;font-size:13px;background:white;border:1px solid #dadce0;border-radius:4px;color:#202124}
+.academy-admin .room-list-tools a{color:#1a73e8;font-size:12px}
+.academy-admin .room-list :is(button,.room-enter){font-size:12px;min-height:32px;padding:5px 10px;border-radius:4px}
+.academy-admin .room-cards{display:block}
+.academy-admin .empty-rooms{border:0;border-radius:0;padding:28px 0;text-align:left;color:#70757a;background:none}
+.academy-admin .room-card{display:grid;grid-template-columns:minmax(160px,1.2fr) 125px minmax(110px,1fr) minmax(180px,1.4fr) 85px auto;gap:12px;align-items:center;background:none;border:0;border-bottom:1px solid #e8eaed;border-radius:0;padding:12px 0;box-shadow:none}
+.academy-admin .room-card h2{font-size:15px;margin:0}
+.academy-admin .room-card p,.academy-admin .room-card .room-phone{font-size:13px;color:#5f6368;margin:0}
+.academy-admin .room-card-head{gap:8px}
+.academy-admin .room-badge{padding:0;background:none;color:#5f6368;border-radius:0;font-size:11px}
+.academy-admin .room-enter{margin:0;background:none;color:#1a73e8;white-space:nowrap;text-decoration:none}
+/* Event roster, AI tools and integrations. */
+body[data-admin-page="/admin/event-applications"]>main{max-width:none;margin:0;padding:14px 20px 40px}
+body[data-admin-page="/admin/event-applications"] main>h1{font-size:20px;margin:0 0 6px}
+body[data-admin-page="/admin/event-applications"] main>.eyebrow,body[data-admin-page="/admin/event-applications"] main>h1+p+p{display:none}
+body[data-admin-page="/admin/event-applications"] .tools{gap:10px;margin:10px 0;padding:0}
+body[data-admin-page="/admin/event-applications"] :is(td,th){padding:8px 10px}
+body[data-admin-page="/admin/ai"] #ai-workspace{padding:14px 20px 40px}
+body[data-admin-page="/admin/ai"] .ai-workspace{max-width:none;margin:0;border:0;border-radius:0;background:none}
+body[data-admin-page="/admin/ai"] .ai-workspace .ai-header{padding:0 0 10px;background:none;color:#202124}
+body[data-admin-page="/admin/ai"] .ai-header h2{font-size:20px;margin:0;line-height:1.4;font-weight:600}
+body[data-admin-page="/admin/ai"] .ai-header .ai-eyebrow{display:none}
+body[data-admin-page="/admin/ai"] .ai-header .ai-mode{margin:4px 0;color:#70757a}
+body[data-admin-page="/admin/ai"] .ai-workspace .ai-tools{padding:0}
+body[data-admin-page="/admin/ai"] .ai-tabs{border-bottom:1px solid #e8eaed;gap:16px}
+body[data-admin-page="/admin/ai"] .ai-tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 0;color:#5f6368}
+body[data-admin-page="/admin/ai"] .ai-tabs button[aria-pressed=true]{border-bottom-color:#1a73e8;color:#1a73e8}
+body[data-admin-page="/admin/ai"] .ai-description{margin:8px 0;font-size:12px}
+body[data-admin-page="/admin/ai"] :is(textarea,input){border-radius:4px}
+.academy-admin .audition-admin-layout{gap:20px}
+.academy-admin .audition-admin-list,.academy-admin .audition-admin-editor{border:0;border-radius:0;background:none;box-shadow:none;padding:0}
+.academy-admin .audition-admin-list{border-right:1px solid #e8eaed;padding-right:16px}
+.academy-admin .audition-admin-list button{border:0;border-bottom:1px solid #e8eaed;border-radius:0;background:none;padding:10px 6px}
+.academy-admin .instagram-admin{border:0;border-radius:0;box-shadow:none;background:none}
+.academy-admin .instagram-admin>h1+p{display:none}
+@media(max-width:1100px){.academy-admin .room-card{grid-template-columns:minmax(150px,1fr) 120px 1fr auto}.academy-admin .room-date{grid-column:1/3}.academy-admin .room-card>.room-enter{grid-column:4;grid-row:1/3}body[data-admin-page="/admin/members"] .member-record{grid-template-columns:1fr 1.5fr 120px}.academy-admin .editorial-workspace{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:800px){body.academy-admin:not(.academy-inline){--academy-nav:0px}.academy-admin:not(.academy-inline) .academy-admin-toggle{min-height:30px;padding:4px 8px}.academy-admin:not(.academy-inline) :is(.academy-admin-root,#casting-root[data-admin],.editorial-admin,#article-stats-root,.kjt-sources-page-main,.member-admin-layout,.instagram-admin,.audition-main){padding:12px 14px 32px!important}.academy-admin #admissions-root .workspace,.academy-admin .room-list{padding:12px 14px 32px}.academy-admin .editorial-workspace{grid-template-columns:1fr}.academy-admin .editorial-library{border-right:0;border-bottom:1px solid #e8eaed;padding:0 0 12px}.academy-admin #casting-root .role-card{gap:10px;flex-wrap:wrap}.academy-admin #casting-root .role-card p{min-width:40%}.academy-admin .room-card{grid-template-columns:1fr 1fr}.academy-admin .room-card>.room-enter{grid-column:auto;grid-row:auto}.academy-admin .room-date{grid-column:auto}body[data-admin-page="/admin/members"] .member-record{grid-template-columns:1fr 1fr}.academy-admin #admissions-root .tools :is(input,select){font-size:16px}.academy-admin .room-list-tools input{font-size:16px}.academy-admin .academy-quick{gap:12px}.academy-admin .academy-stats{gap:12px 20px}}
+
+body[data-admin-page="/admin/messages"] .sms-root{padding-top:22px}
+body[data-admin-page="/admin/messages"] .sms-device{padding:0 0 15px;border:0;border-bottom:1px solid #e8eaed;border-radius:0;background:none;margin-bottom:16px}
+body[data-admin-page="/admin/messages"] .sms-steps{display:none}
+body[data-admin-page="/admin/messages"] .sms-workspace{grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr);gap:32px}
+body[data-admin-page="/admin/messages"] .sms-card{padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+body[data-admin-page="/admin/messages"] .sms-editor{padding-left:32px;border-left:1px solid #e8eaed}
+body[data-admin-page="/admin/messages"] .sms-card-heading{margin-bottom:16px}
+body[data-admin-page="/admin/messages"] .sms-card-heading h2{font-size:18px;font-weight:600}
+body[data-admin-page="/admin/messages"] .sms-count,body[data-admin-page="/admin/messages"] .sms-status-tag{background:none;padding:0;color:#5f6368;border-radius:0}
+body[data-admin-page="/admin/messages"] .sms-reservation-stages{gap:4px 14px;padding:0 0 16px}
+body[data-admin-page="/admin/messages"] .sms-reservation-stages h3{font-size:12px;color:#80868b;font-weight:500;margin:0 0 4px}
+body[data-admin-page="/admin/messages"] .sms-reservation-stages button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 0;color:#5f6368;font-size:12px}
+body[data-admin-page="/admin/messages"] .sms-reservation-stages button[aria-pressed=true]{color:#1a73e8;border-bottom-color:#1a73e8;background:none}
+body[data-admin-page="/admin/messages"] .sms-filters{gap:10px}
+body[data-admin-page="/admin/messages"] .sms-people{margin:0;padding:0;max-height:520px}
+body[data-admin-page="/admin/messages"] .sms-person{display:flex;margin:0;padding:14px 8px;gap:12px;min-height:70px;border-radius:0;border-bottom:1px solid #eceef0}
+body[data-admin-page="/admin/messages"] .sms-person.selected{background:#f4f8ff}
+body[data-admin-page="/admin/messages"] .sms-avatar{display:none}
+body[data-admin-page="/admin/messages"] .sms-person-info small{color:#70757a}
+body[data-admin-page="/admin/messages"] .sms-templates{display:flex;gap:20px;margin:0 0 16px;border-bottom:1px solid #e8eaed}
+body[data-admin-page="/admin/messages"] .sms-template{min-height:36px;border:0;border-bottom:2px solid transparent;padding:8px 0;border-radius:0;background:none;box-shadow:none;color:#6b7280}
+body[data-admin-page="/admin/messages"] .sms-template[aria-pressed=true]{border-bottom-color:#1a73e8;color:#1a73e8}
+body[data-admin-page="/admin/messages"] .sms-template small{display:none}
+body[data-admin-page="/admin/messages"] .sms-message-input{min-height:200px;font-size:14px!important;line-height:1.8}
+body[data-admin-page="/admin/messages"] .sms-preview{background:none;padding:16px 0 0;border:0;border-top:1px solid #e8eaed;border-radius:0}
+body[data-admin-page="/admin/messages"] .sms-bubble{padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;color:#3c4043;font-size:13px}
+body[data-admin-page="/admin/messages"] .sms-preview-heading{font-size:12px;color:#80868b}
+body[data-admin-page="/admin/messages"] .sms-insert{gap:4px}
+body[data-admin-page="/admin/messages"] .sms-token{background:none;border:0;padding:4px 6px;min-height:28px;font-size:11px;color:#5f6368}
+body[data-admin-page="/admin/messages"] .sms-caption{color:#80868b}
+body[data-admin-page="/admin/messages"] .sms-notice,body[data-admin-page="/admin/messages"] .sms-toast{border-radius:0;background:none;border-left:2px solid #dadce0;padding:6px 12px;color:#5f6368}
+body[data-admin-page="/admin/messages"] #messages-root{max-width:none;margin:0;padding:14px 20px 40px}
+body[data-admin-page="/admin/messages"] .sms-heading{margin:0 0 12px;align-items:center;gap:12px}
+body[data-admin-page="/admin/messages"] .sms-heading h1{font-size:20px;margin:0;line-height:1.4;white-space:normal;font-weight:600}
+body[data-admin-page="/admin/messages"] .sms-heading-actions{padding:0}
+body[data-admin-page="/admin/messages"] .sms-tabs{margin:0 0 12px}
+body[data-admin-page="/admin/messages"] .sms-heading-actions button{min-height:30px;padding:5px 10px;font-size:12px}
+body[data-admin-page="/admin/messages"] .sms-history-card{padding:12px 0;border-bottom:1px solid #e8eaed}
+@media(max-width:900px){body[data-admin-page="/admin/messages"] .sms-workspace{grid-template-columns:1fr}body[data-admin-page="/admin/messages"] .sms-editor{padding:16px 0 0;border-left:0;border-top:1px solid #e8eaed}}
+
+/* Keep legacy component rules from restoring card borders inside workspaces. */
+body.academy-admin .editorial-admin button.editorial-record{border:0;border-bottom:1px solid #e8eaed;border-radius:0;padding:10px 8px;background:none;box-shadow:none}
+body.academy-admin .editorial-admin button.editorial-record[aria-pressed=true]{background:#eef4ff!important;border-color:#e8eaed!important;color:#1967d2}
+body.academy-admin .editorial-library-top{background:white}
+body.academy-admin .editorial-publication-preview,body.academy-admin .editorial-generator,body.academy-admin .editorial-editor{border:0;border-radius:0;padding:0;background:none;box-shadow:none}
+body.academy-admin .editorial-publication-preview>.editorial-muted{display:none}
+body.academy-admin .editorial-preview-toolbar{margin:10px 0;gap:10px}
+body.academy-admin .editorial-preview-toolbar button{padding:6px 10px;min-height:32px;border-radius:4px}
+body.academy-admin .editorial-publication-stage{padding:0;border:1px solid #e8eaed;border-radius:0;background:#f8f9fa}
+body.academy-admin .editorial-publication-preview .editorial-editor-heading h2{font-size:15px}
+body[data-admin-page="/admin/members"] .member-main{padding:0}
+body[data-admin-page="/admin/members"] .member-main>.member-button{display:none}
+body[data-admin-page="/admin/members"] .member-record .member-button,body[data-admin-page="/admin/members"] .member-search .member-button{min-height:32px;width:auto;padding:5px 10px;margin:0;border-radius:4px;font-size:12px}
+body[data-admin-page="/admin/members"] .member-record select,body[data-admin-page="/admin/members"] .member-search input{padding:6px 10px;margin:4px 0 0;border-radius:4px;font-size:13px}
+body.academy-admin:not(.academy-inline) main.ops-page{max-width:none;margin:0;padding:14px 20px 40px}
+body.academy-admin>nav.ops-page{display:none}
+body.academy-admin .ops-page h1{font-size:20px;margin:0 0 12px}
+body.academy-admin .ops-page h2{font-size:16px;margin:14px 0 8px}
+body.academy-admin .ops-page section{margin:14px 0}
+body.academy-admin .ops-page .ops-card{border:0;border-bottom:1px solid #e8eaed;border-radius:0;padding:12px 0;margin:0;background:none;box-shadow:none}
+body.academy-admin #portfolio-root[data-admin] section>.ops-card{display:flex;align-items:center;gap:16px}
+body.academy-admin #portfolio-root[data-admin] .ops-card>strong{flex:1}
+body.academy-admin #portfolio-root[data-admin] .ops-card>small{margin:0}
+body.academy-admin .ops-page [role=status]:empty{display:none}
+body.academy-admin .ops-page form{border:0;border-top:1px solid #e8eaed;border-radius:0;padding:12px 0;margin:12px 0;background:none}
+body.academy-admin .ops-page button,body.academy-admin .ops-page .ops-button{min-height:32px;padding:5px 10px;border-radius:4px;font-size:13px}
+@media(max-width:800px){body.academy-admin:not(.academy-inline) main.ops-page{padding:12px 14px 32px}body.academy-admin #portfolio-root[data-admin] section>.ops-card{flex-wrap:wrap;gap:8px}}
+
+body.academy-admin .article-search-details{font-size:12px;margin:6px 0;padding:0;color:#5f6368}
+body.academy-admin .article-search-details>summary{cursor:pointer}
+body.academy-admin .article-search-details .article-connection{padding:8px 0;margin:8px 0;border:0;background:none}
+body.academy-admin .article-stats-status{margin:6px 0;font-size:12px}
+body.academy-admin .article-table-wrap{border-radius:0}
+
+/* One page title; filters and actions share one working toolbar. */
+body.academy-admin:not(.academy-inline) .academy-admin-bar>span,body.academy-admin:not(.academy-inline) .academy-admin-bar>a{display:none}
+@media(min-width:801px){body.academy-admin:not(.academy-inline),body.academy-admin.reservation-page:has(#reservation-admin){padding-top:0!important}body.academy-admin:not(.academy-inline) .academy-admin-bar{display:none}}
+body[data-admin-page="/admin/members"] #member-app>.member-links{display:none}
+body[data-admin-page="/admin/members"] .member-search{align-items:center;margin:6px 0}
+body[data-admin-page="/admin/members"] .member-search label{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:13px}
+body[data-admin-page="/admin/members"] .member-search input{flex:1;min-width:0;margin:0;height:32px}
+body[data-admin-page="/admin/members"] #member-app>div>p{margin:8px 0;font-size:12px;color:#70757a}
+.academy-admin #casting-root .casting-list-tools{display:flex;align-items:center;gap:12px;margin:8px 0}
+.academy-admin #casting-root .casting-list-tools .filters{flex:1;min-width:0;padding:0;border:0;display:grid;grid-template-columns:minmax(160px,2fr) minmax(110px,1fr) minmax(110px,1fr);gap:8px}
+.academy-admin #casting-root .casting-list-tools .filters label{margin:0;font-size:0}
+.academy-admin #casting-root .casting-list-tools .filters :is(input,select){margin:0;height:32px;min-height:32px;padding:5px 9px;font-size:13px}
+.academy-admin #casting-root .casting-list-tools .dashboard-actions{margin:0!important;flex-wrap:nowrap}
+.academy-admin #casting-root .casting-list-tools button{min-height:32px;padding:5px 10px;font-size:12px;white-space:nowrap}
+.academy-admin #casting-root .reference-toolbar p{margin:0;font-size:12px}
+.academy-admin .article-stats-controls{flex-wrap:nowrap;gap:8px;margin:6px 0}
+.academy-admin .article-stats-controls .article-filter{margin:0;flex:1;font-size:0;gap:0}
+.academy-admin .article-stats-controls .article-filter input{width:100%;min-width:140px;height:32px;padding:5px 10px;font-size:13px;border-radius:4px}
+.academy-admin .article-stats-controls a{white-space:nowrap;font-size:12px}
+.academy-admin .article-stats-notice:not([open]),.academy-admin .article-search-details:not([open]){display:inline-block;margin:4px 18px 4px 0}
+.academy-admin .article-stats-panel{padding:10px 0;margin:8px 0}
+.academy-admin .article-stats-panel>h2{margin:0 0 4px;font-size:14px}
+.academy-admin .article-stats-panel>.article-muted{margin:4px 0 8px}
+.academy-admin .room-list-heading{margin:0 0 8px}
+.academy-admin .room-list-tools{display:flex;align-items:center;gap:8px}
+.academy-admin .room-list-tools input{flex:1;min-width:0}
+.academy-admin .room-list-tools :is(button,a){flex-shrink:0;white-space:nowrap}
+/* Review and invitation lists share dense rows and a bounded, keyboard-accessible scroll area. */
+#reservation-admin .applicant-heading h1{display:none}
+#reservation-admin .applicant-database-header{min-height:20px;padding:0 0 4px}
+#reservation-admin .applicant-list-tools{display:flex;gap:8px;align-items:center}
+#reservation-admin .applicant-list-tools .applicant-filters{flex:1;min-width:0;grid-template-columns:minmax(140px,1.6fr) repeat(3,minmax(100px,1fr)) auto;border:0;padding:0}
+#reservation-admin .applicant-list-tools .applicant-tools{flex-wrap:nowrap;margin:0;flex-shrink:0}
+#reservation-admin .applicant-list-tools button{white-space:nowrap}
+#reservation-admin .applicant-grid,#reservation-admin .applicant-database{overflow:visible}
+#reservation-admin .casting-roster-scroll,#reservation-admin .reservation-table-scroll{max-height:var(--admin-table-space,calc(100dvh - 240px));overflow:auto;scrollbar-gutter:stable;scrollbar-width:auto;border:1px solid #dce2e9;box-sizing:border-box;min-width:0}
+#reservation-admin :is(.casting-roster-scroll,.reservation-table-scroll)::-webkit-scrollbar{width:12px;height:12px}
+#reservation-admin :is(.casting-roster-scroll,.reservation-table-scroll)::-webkit-scrollbar-track{background:#eef1f5}
+#reservation-admin :is(.casting-roster-scroll,.reservation-table-scroll)::-webkit-scrollbar-thumb{background:#a9b3c0;border:3px solid #eef1f5;border-radius:8px}
+#reservation-admin :is(.casting-roster-scroll,.reservation-table-scroll)::-webkit-scrollbar-corner{background:#eef1f5}
+#reservation-admin :is(.casting-roster-table,.guest-roster-table) thead th{position:sticky;top:0;z-index:2;background:#f7f8fa}
+#reservation-admin .project-intake-summary{padding:8px 0 4px;gap:10px}
+#reservation-admin .guest-database{padding:4px 0 0}
+#reservation-admin .guest-list-tools{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+#reservation-admin .guest-list-tools>label{flex:1;min-width:0;font-size:0;margin:0}
+#reservation-admin .guest-list-tools input{height:32px;min-height:32px;margin:0;padding:5px 10px;font-size:13px}
+#reservation-admin .guest-list-tools>button,#reservation-admin .guest-import-menu>summary{height:32px;min-height:32px;padding:5px 10px;font-size:12px;white-space:nowrap;box-sizing:border-box}
+#reservation-admin .guest-import-menu{flex-shrink:0}
+#reservation-admin .guest-database .reservation-table-scroll{margin:0}
+#reservation-admin .guest-roster-table{width:100%;min-width:980px;border-collapse:separate;border-spacing:0;table-layout:auto;font-size:13px;color:#263954}
+#reservation-admin .guest-roster-table th{height:34px;padding:8px 10px;font-size:12px;font-weight:600;color:#5f6368;border-bottom:1px solid #dce2e9;border-right:1px solid #e3e8ef;text-align:left;white-space:nowrap}
+#reservation-admin .guest-roster-table td{height:44px;padding:7px 10px;border-right:1px solid #e3e8ef;border-bottom:1px solid #e3e8ef;white-space:nowrap;font-size:13px;line-height:1.5}
+#reservation-admin .guest-roster-table tr:nth-child(even){background:#f8fbff}
+#reservation-admin .guest-roster-table td:first-child{width:40px;text-align:center;color:#8da0b8}
+#reservation-admin .guest-roster-table .guest-name{font-weight:600;min-width:95px}
+#reservation-admin .guest-roster-table .guest-age{font-size:12px;color:#576271}
+#reservation-admin .guest-roster-table .guest-email{max-width:200px;overflow:hidden;text-overflow:ellipsis}
+#reservation-admin .guest-roster-table td button{min-height:28px;margin:0 4px 0 0;padding:3px 9px;font-size:12px;border-radius:4px}
+#reservation-admin .guest-status{display:inline-block;padding:2px 6px;border:1px solid #c9dcfa;border-radius:4px;background:#f2f7ff;color:#1967d2;font-size:12px}
+#reservation-admin .guest-status.is-held{color:#866422;background:#fff8e7;border-color:#e8d9ab}
+#reservation-admin .guest-list-footer{font-size:12px;color:#70757a;margin:8px 0}
+@media(max-width:1200px){#reservation-admin .applicant-list-tools{flex-wrap:wrap}#reservation-admin .applicant-list-tools .applicant-filters{flex-basis:100%}.academy-admin #casting-root .casting-list-tools{flex-wrap:wrap}.academy-admin #casting-root .casting-list-tools .filters{flex-basis:100%}}
+@media(max-width:800px){.academy-admin .article-stats-controls{flex-wrap:wrap}.academy-admin .article-stats-controls .article-filter{min-width:160px}.academy-admin .room-list-tools{flex-wrap:wrap}.academy-admin .room-list-tools input{flex-basis:100%}#reservation-admin .guest-list-tools{flex-wrap:wrap}#reservation-admin .guest-list-tools>label{flex-basis:100%}#reservation-admin .guest-list-tools input{font-size:16px}#reservation-admin .applicant-list-tools .applicant-filters{grid-template-columns:1fr 1fr}#reservation-admin .applicant-list-tools .applicant-tools{flex-wrap:wrap}}
+
+body.academy-admin [data-admin-scroll]{max-height:var(--admin-table-space,480px);overflow:auto;scrollbar-gutter:stable;scrollbar-width:auto;box-sizing:border-box}
+body.academy-admin [data-admin-scroll]::-webkit-scrollbar{width:12px;height:12px}
+body.academy-admin [data-admin-scroll]::-webkit-scrollbar-track{background:#eef1f5}
+body.academy-admin [data-admin-scroll]::-webkit-scrollbar-thumb{background:#a9b3c0;border:3px solid #eef1f5;border-radius:8px}
+body.academy-admin [data-admin-scroll]::-webkit-scrollbar-corner{background:#eef1f5}
+body.academy-admin .article-table-wrap th{position:sticky;top:0;z-index:1}
+
+@media(max-width:800px){
+.academy-admin #casting-root .casting-list-tools .filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.academy-admin #casting-root .casting-list-tools .filters>label:first-child{grid-column:1/-1}
+.academy-admin #casting-root .casting-list-tools .dashboard-actions{flex-wrap:wrap}
+.academy-admin #casting-root .reference-card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px 14px;align-items:start}
+.academy-admin #casting-root .reference-card-content{min-width:0;display:block}
+.academy-admin #casting-root .reference-card-content h2{font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.academy-admin #casting-root .reference-card-content p{margin-top:4px;line-height:1.6}
+.academy-admin #casting-root .reference-card-footer{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:0;border:0}
+}
+
+/* Applicant videos stay within the review drawer, without card chrome. */
+.applicant-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0}
+.applicant-video{min-width:0}
+.applicant-video-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.applicant-video-heading h3{font-size:15px;margin:0}
+.applicant-video-heading a{font-size:13px;white-space:nowrap}
+.applicant-video iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;background:#111}
+@media(max-width:700px){.applicant-videos{grid-template-columns:minmax(0,1fr)}}
+
+#reservation-admin .guest-roster-table .guest-progress-heading,
+#reservation-admin .guest-roster-table .guest-progress-cell{text-align:center;padding-inline:6px}
+#reservation-admin .guest-status.is-done{color:#176247;border-color:#bedccc;background:#ecf7f0}
+#reservation-admin .guest-status.is-inactive{color:#626c78;border-color:#dfe4e9;background:#f5f7f9}

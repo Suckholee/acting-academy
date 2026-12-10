@@ -250,3 +250,14 @@ body .skip-link:focus{top:12px;outline:2px solid #17181c;outline-offset:3px}
 /* Korean introduction copy: consistent tracking and natural phrase wrapping. */
 .intro-copy>p,.intro-copy .principles{letter-spacing:-.02em;word-spacing:0;word-break:keep-all;overflow-wrap:break-word;text-align:left;text-wrap:pretty}
 .intro-copy>p{line-height:1.85}
+
+/* Full curriculum posters stay visible, with course copy below the artwork. */
+.programs .course-link{height:100%;min-height:0;padding:0;flex-direction:column;justify-content:flex-start;gap:0;background:#18181e}
+.programs .course-link::after{display:none}
+.programs .course-card-media{display:block;position:relative;flex:none;width:100%;aspect-ratio:2/3;overflow:hidden;background:#101112}
+.programs .course-link img{position:static;display:block;width:100%;height:100%;object-fit:cover;transform:none}
+.programs .course-card-poster img{object-fit:contain}
+.programs .course:hover .course-art img{transform:none}
+.programs .course-content{width:100%;margin:0;padding:22px}
+.programs .course-link .art-label{display:block;color:#f4d481;margin-bottom:12px}
+.programs .course-index{top:22px;right:22px}

@@ -5,3 +5,5 @@
 .leadership-photo.representative-photo img{height:auto;object-position:center;border-radius:20px}
 
 .leadership-photo.director-photo img{height:auto;object-position:center;border-radius:20px}
+
+.leadership-video{grid-column:1/-1;min-width:0;width:min(100%,960px);margin:0 auto}.leadership-video h3{font-size:clamp(20px,2.3vw,28px);line-height:1.5;margin:0 0 20px;color:#222}.leadership-video .video-slot-frame{aspect-ratio:16/9;width:100%;background:#101010}.leadership-video .kjt-video-player{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0}.leadership-video [hidden]{display:none!important}

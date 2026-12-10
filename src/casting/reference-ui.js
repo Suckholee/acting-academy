@@ -13,7 +13,7 @@ export function screen(name,call=null){
  }
 
  document.querySelector('.casting-nav')?.remove();
- if(call&&['applicants','schedule','messages','report','settings','security','roles'].includes(name)){const params=new URLSearchParams(location.search);params.set('callId',call.id);params.set('view',name);params.delete('section');history.replaceState(null,'',location.pathname+'?'+params);document.dispatchEvent(new Event('academy-admin-navigation'));}
+ if(call&&['applicants','schedule','messages','sms','report','settings','security','roles'].includes(name)){const params=new URLSearchParams(location.search);params.set('callId',call.id);params.set('view',name);params.delete('section');history.replaceState(null,'',location.pathname+'?'+params);document.dispatchEvent(new Event('academy-admin-navigation'));}
 
 }
 export function dialog(title,{drawer=false,onClose}={}){

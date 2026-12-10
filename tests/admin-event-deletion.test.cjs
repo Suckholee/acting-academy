@@ -46,13 +46,28 @@ test('unsupported methods advertise only roster reading and deletion',async()=>{
 
 function setup({count=2,confirm=()=>true,remove=async()=>({ok:true,json:async()=>({id})})}={}){
  const {document,Event}=parseHTML(fs.readFileSync('published-source/admin/event-applications.html','utf8'));
+ const edition=document.querySelector('#event-edition');
+ Object.defineProperty(edition,'value',{value:'kim-jung-tae-20261107'});
  const records=Array.from({length:count},(_,i)=>({id:i?'12345678-1234-4234-8234-'+String(i).padStart(12,'0'):id,name:'신청자'+i,phone:'010'+String(i).padStart(8,'0'),created_at:'2026-10-22T00:00:00Z'}));
  let calls=0,csv='';
- vm.runInNewContext(fs.readFileSync('published-source/admin-event-applications.js','utf8'),{document,Intl,Date,window:{confirm},fetch:async(url,options)=>{
-  assert.equal(url,'/api/admin-event-applications');if(options.method==='DELETE'){calls++;assert.equal(options.credentials,'same-origin');assert.equal(JSON.parse(options.body).id,id);return remove();}return {ok:true,json:async()=>({records})};
+ vm.runInNewContext(fs.readFileSync('published-source/admin-event-applications.js','utf8'),{document,Intl,Date,URLSearchParams,window:{confirm,location:{search:''}},fetch:async(url,options)=>{
+  assert.equal(url,'/api/admin-event-applications?eventId=kim-jung-tae-20261107');if(options.method==='DELETE'){calls++;assert.equal(options.credentials,'same-origin');assert.equal(JSON.parse(options.body).id,id);return remove();}return {ok:true,json:async()=>({records,capacity:40})};
  },Blob:class {constructor(parts){csv=parts.join('');}},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL:()=>{}},setTimeout:()=>{}});
  return {document,Event,calls:()=>calls,csv:()=>csv};
 }
+test('a roster link selects its requested event and invalid event IDs fall back to December',async()=>{
+ for(const [requested,expected]of [['kim-jung-tae-20261107','kim-jung-tae-20261107'],['invalid','kim-jung-tae-20261211']]){
+  const {document}=parseHTML(fs.readFileSync('published-source/admin/event-applications.html','utf8'));
+  const requests=[];
+  vm.runInNewContext(fs.readFileSync('published-source/admin-event-applications.js','utf8'),{
+   document,Intl,Date,URLSearchParams,window:{location:{search:'?eventId='+requested}},
+   fetch:async url=>{requests.push(url);return {ok:true,json:async()=>({records:[],capacity:null})};}
+  });
+  await tick();
+  assert.deepEqual(requests,['/api/admin-event-applications?eventId='+expected]);
+  assert.equal(document.querySelector('#public-event-link').getAttribute('href'),'/events/'+expected);
+ }
+});
 test('canceling confirmation preserves the roster without sending a deletion',async()=>{
  let prompt='';const ctx=setup({confirm:message=>{prompt=message;return false;}});await tick();ctx.document.querySelector('.delete-record').click();await tick();assert.equal(ctx.calls(),0);assert.equal(ctx.document.querySelectorAll('#event-records tr').length,2);assert(prompt.includes('신청자0 (01000000000)'));assert(prompt.includes('복구할 수 없습니다'));
 });

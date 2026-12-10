@@ -134,6 +134,147 @@
           "value": "no-referrer"
         }
       ]
+    },
+    {
+      "source": "/admin/article-stats",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/admin/article-stats.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/admin/messages",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/admin/messages.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/messages.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/audition-reservation",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/audition-reservation.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/admin/audition-reservations",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/admin/audition-reservations.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
     }
   ],
   "functions": {
@@ -142,6 +283,9 @@
     },
     "api/admin-consultation-notes.js": {
       "maxDuration": 120
+    },
+    "api/member-inquiries.js": {
+      "maxDuration": 60
     },
     "api/admin-editorial.js": {
       "maxDuration": 60
@@ -157,6 +301,34 @@
     },
     "api/casting-maintenance.js": {
       "maxDuration": 120
+    },
+    "api/instagram.js": {
+      "maxDuration": 180
+    },
+    "api/admin-instagram.js": {
+      "maxDuration": 180
+    },
+    "api/instagram-maintenance.js": {
+      "maxDuration": 180
+    },
+    "api/admin-article-stats.js": {
+      "maxDuration": 60
+    },
+    "api/admin-audition-gmail.js": {
+      "maxDuration": 300
+    },
+    "api/audition-gmail-sync.js": {
+      "maxDuration": 300
+    },
+    "api/audition-reservations.js": {
+      "maxDuration": 20
+    },
+    "api/admin-audition-reservations.js": {
+      "maxDuration": 300,
+      "regions": ["icn1"]
+    },
+    "api/admin-casting.js": {
+      "regions": ["icn1"]
     }
   },
   "rewrites": [
@@ -183,6 +355,14 @@
     {
       "source": "/journal/:id",
       "destination": "/api/journal?id=:id"
+    },
+    {
+      "source": "/student-profiles/:id",
+      "destination": "/api/portfolio-page?type=profile&id=:id"
+    },
+    {
+      "source": "/student-works/:id",
+      "destination": "/api/portfolio-page?type=work&id=:id"
     }
   ],
   "redirects": [
@@ -196,6 +376,14 @@
     {
       "path": "/api/casting-maintenance",
       "schedule": "0 15 * * *"
+    },
+    {
+      "path": "/api/instagram-maintenance",
+      "schedule": "15 15 * * *"
+    },
+    {
+      "path": "/api/audition-gmail-sync",
+      "schedule": "*/15 * * * *"
     }
   ]
 }

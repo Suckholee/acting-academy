@@ -1,5 +1,8 @@
 const auth=require('../api/_admin');
 const {valid}=require('../api/site-content');
+const {publicPages}=require('../src/published-editor/collection-model.cjs');
+const {nextNoticeChange}=require('../src/published-editor/notice-schedule.cjs');
+const registry=require('../content/editor-registry.json');
 const copy=value=>JSON.parse(JSON.stringify(value));
 function createDemo(initial={pages:{},revision:0}){
  if(!valid(initial.pages)||!Number.isSafeInteger(initial.revision)||initial.revision<0)throw Error('Invalid demo seed');
@@ -9,7 +12,7 @@ function createDemo(initial={pages:{},revision:0}){
  const publish=(value,action,from=null)=>{pages=copy(value);revision++;records.unshift({revision,value:copy(value),created_at:new Date().toISOString(),action,restored_from:from});return revision;};
  return {
   async content(req,res){
-   if(req.method==='GET')return res.json({ready:true,demo:true,pages:copy(pages),revision});
+   if(req.method==='GET'){const admin=new URL(req.url,'http://localhost').searchParams.get('public')!=='1'&&await auth.authenticated(req);return res.json({ready:true,demo:true,pages:admin?copy(pages):publicPages(pages,registry.modules),revision,nextNoticeChange:nextNoticeChange(pages)});}
    if(!await auth.requireAdmin(req,res))return;
    if(req.method!=='PUT')return res.status(405).json({error:'지원하지 않는 요청입니다.'});
    const data=auth.body(req);if(!valid(data?.pages)||!Number.isSafeInteger(data.revision))return res.status(400).json({error:'입력 내용을 확인해주세요.'});

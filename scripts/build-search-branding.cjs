@@ -4,10 +4,10 @@ const path = require('node:path');
 const BRAND = '김정태 배우아카데미';
 const ORIGIN = 'https://www.kactstar.com';
 const HOME_SHARE_TITLE = '당신의 다음 장면을 함께합니다 · 김정태 배우아카데미';
-const HOME_SHARE_DESCRIPTION = '처음 시작하는 연기부터 카메라·무대 연기까지. 나만의 목소리와 표정을 찾아가는 시간, 김정태 배우아카데미에서 함께하세요.';
+const HOME_SHARE_DESCRIPTION = require('../content/course-copy.json').searchDescription;
 function homeSharing(html) {
-  const image = ORIGIN + '/assets/academy-home-share-v1.png';
-  const values = {'og:type':'website','og:site_name':BRAND,'og:locale':'ko_KR','og:title':HOME_SHARE_TITLE,'og:description':HOME_SHARE_DESCRIPTION,'og:url':ORIGIN+'/','og:image':image,'og:image:secure_url':image,'og:image:type':'image/png','og:image:width':'1734','og:image:height':'907','og:image:alt':'당신의 다음 장면을 함께합니다. 따뜻한 햇살 아래 대본을 함께 읽는 모습을 담은 김정태 배우아카데미 홍보 포스터.'};
+  const image = ORIGIN + '/assets/academy-home-share-v2.png';
+  const values = {'og:type':'website','og:site_name':BRAND,'og:locale':'ko_KR','og:title':HOME_SHARE_TITLE,'og:description':HOME_SHARE_DESCRIPTION,'og:url':ORIGIN+'/','og:image':image,'og:image:secure_url':image,'og:image:type':'image/png','og:image:width':'1734','og:image:height':'907','og:image:alt':'당신의 다음 장면을 함께합니다. 연습실을 배경으로 김정태 원장의 프로필 사진을 합성한 홍보 이미지.'};
   html = html.replace(/<meta\b(?=[^>]*\bproperty=["']og:[^"']*["'])[^>]*>/gi,'')
     .replace(/<meta\b(?=[^>]*\bname=["']twitter:[^"']*["'])[^>]*>/gi,'');
   const tags=Object.entries(values).map(([key,value])=>`<meta property="${key}" content="${value}">`).join('')
@@ -38,7 +38,7 @@ function normalizeSearchBranding(html, home = false) {
         {'@type': 'WebSite', '@id': `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: BRAND,
           publisher: {'@id': `${ORIGIN}/#academy`}},
         {'@type': 'EducationalOrganization', '@id': `${ORIGIN}/#academy`, url: `${ORIGIN}/`, name: BRAND,
-          description: '서울 강서구 마곡역 인근의 배우아카데미. 성인·시니어 카메라 연기와 무대 연기, 뮤지컬·연기·보컬 취미반을 안내합니다.',
+          description: require('../content/course-copy.json').searchDescription,
           telephone: '+82-2-2666-4528',
           address: {'@type': 'PostalAddress', addressCountry: 'KR', addressRegion: '서울특별시',
             addressLocality: '강서구', streetAddress: '공항대로 186, 로뎀타워 3층'}}

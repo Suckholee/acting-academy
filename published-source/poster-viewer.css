@@ -1,0 +1,17 @@
+.programs .course-card-media>a{display:block;width:100%;height:100%;position:relative}
+.programs .course-content{display:block}
+.programs .poster-open-hint{position:absolute;bottom:12px;right:12px;padding:9px 13px;border:1px solid #e0b764;border-radius:24px;background:#111e;color:#fff;font-size:12px;line-height:1.5;box-shadow:0 2px 12px #0008}
+.programs .course-detail-cta{display:block;margin-top:18px;font-size:13px;color:#f4d481}
+.programs .course-card-media a:focus-visible,.programs .course-detail-link:focus-visible{outline:3px solid #ecc04c;outline-offset:-4px}
+html body dialog.poster-viewer{position:fixed;inset:0;box-sizing:border-box;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#101112;color:#fff;overflow:hidden;animation:none;transform:none}
+html body dialog.poster-viewer[open]{display:flex;flex-direction:column}
+.poster-viewer::backdrop{background:#000d}
+.poster-viewer-toolbar{flex:none;padding:16px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));padding-top:max(16px,env(safe-area-inset-top));display:grid;grid-template-columns:1fr auto;gap:10px;background:#1b1b20;border-bottom:1px solid #424248}
+.poster-viewer-toolbar h2{font:600 17px/1.5 sans-serif;margin:0;align-self:center;letter-spacing:normal}
+.poster-viewer-toolbar button,.poster-viewer-toolbar a{font:500 14px/1.4 sans-serif;color:#fff;background:#303036;border:1px solid #606068;border-radius:8px;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.poster-viewer-toolbar button:disabled{opacity:.4;cursor:default}
+.poster-viewer-toolbar button:focus-visible,.poster-viewer-toolbar a:focus-visible{outline:3px solid #ecc04c;outline-offset:2px}
+.poster-viewer-controls{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.poster-viewer-toolbar p{grid-column:1/-1;margin:0;color:#c3c3cb;font-size:12px;line-height:1.5}
+.poster-viewer-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+html body .poster-viewer-scroll img{display:block;position:static;max-width:none;max-height:none;height:auto;margin:0;object-fit:contain;transform:none;transition:none}

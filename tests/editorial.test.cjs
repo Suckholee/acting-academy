@@ -73,7 +73,11 @@ test('published questions, answers and sources are server-rendered and JSON-LD m
  assert.equal(document.querySelector('#answer-question').textContent,article.question);assert.equal(document.querySelector('.journal-direct-answer p:last-child').textContent,article.answer);assert.equal(a.dateModified,modified);assert.equal(a.datePublished,record.published_at);assert.deepEqual(a.citation,['https://example.com/guide']);assert.equal(faq.mainEntity.length,article.faq.length);
  for(const q of faq.mainEntity){assert.ok(document.querySelector('.journal-related').textContent.includes(q.name));assert.ok(document.querySelector('.journal-related').textContent.includes(q.acceptedAnswer.text));}
  for(const link of document.querySelectorAll('.journal-toc a'))assert.ok(document.querySelector(link.getAttribute('href')));
- assert.equal(document.querySelectorAll('.journal-answer-section h2').length,article.sections.length);assert.equal(document.querySelectorAll('script').length,1);
+ assert.equal(document.querySelectorAll('.journal-answer-section h2').length,article.sections.length);// Public pages also load the approved member, analytics and language helpers.
+ assert.equal(document.querySelectorAll('script[type="application/ld+json"]').length,1);
+ const helpers=[...document.querySelectorAll('script:not([type="application/ld+json"])')];
+ assert.deepEqual(helpers.map(node=>node.getAttribute('src')).sort(),['/languages.js','/member-header.js','/visitor-analytics.js']);
+ for(const helper of helpers)assert.equal(helper.textContent,'');
 });
 test('legacy drafts remain editable but publishing needs a primary answer and supporting questions',async()=>{
  const repo=memoryRepository(),admin=createHandler({repo,authorize:allow}),legacy=draft();delete legacy.question;delete legacy.answer;delete legacy.sections;delete legacy.faq;

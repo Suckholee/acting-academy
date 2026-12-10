@@ -21,7 +21,7 @@ function repository(db=store){
   async saveWorkflow(call,roster,revision,document){try{return await db.request('/rest/v1/rpc/save_casting_workflow',{method:'POST',body:JSON.stringify({p_call:call.id,p_call_revision:call.revision,p_roster:roster,p_revision:revision,p_document:document})});}catch{throw fail(409,'공고·지원서·시간표가 변경되었습니다. 새로 불러온 후 다시 확인해주세요.');}},
   async updateApplication(id,revision,status,note){const rows=await db.request(apps+'?id=eq.'+id+'&revision=eq.'+revision,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({status,note,revision:revision+1})});if(!rows?.[0])throw fail(409,'다른 관리자가 수정했습니다. 목록을 다시 열어주세요.');return rows[0];},
   async removeApplication(id){await db.request(apps+'?id=eq.'+id,{method:'DELETE'});},
-  async submit(call,answers,profile){return db.request('/rest/v1/rpc/submit_casting_application',{method:'POST',body:JSON.stringify({p_id:crypto.randomUUID(),p_call:call.id,p_revision:call.revision,p_answers:answers,p_profile:profile})});}
+  async submit(call,answers,profile){const result=await db.request('/rest/v1/rpc/submit_casting_application',{method:'POST',body:JSON.stringify({p_id:crypto.randomUUID(),p_call:call.id,p_revision:call.revision,p_answers:answers,p_profile:profile})});if(result?.id){try{await require('./_audition-intake').syncApplication(call.id,result.id,{store:db});}catch{console.warn(JSON.stringify({event:'audition_intake_retry_needed'}));}}return result;}
  };
 }
 function bucket(){if(!store.ready())throw fail(503,'접수 저장소를 준비 중입니다. 아직 접수되지 않았습니다.');return require('@supabase/supabase-js').createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}}).storage.from(BUCKET);}
