@@ -6,8 +6,8 @@ const ORIGIN = 'https://www.kactstar.com';
 const HOME_SHARE_TITLE = '당신의 다음 장면을 함께합니다 · 김정태 배우아카데미';
 const HOME_SHARE_DESCRIPTION = require('../content/course-copy.json').searchDescription;
 function homeSharing(html) {
-  const image = ORIGIN + '/assets/academy-home-share-v2.png';
-  const values = {'og:type':'website','og:site_name':BRAND,'og:locale':'ko_KR','og:title':HOME_SHARE_TITLE,'og:description':HOME_SHARE_DESCRIPTION,'og:url':ORIGIN+'/','og:image':image,'og:image:secure_url':image,'og:image:type':'image/png','og:image:width':'1734','og:image:height':'907','og:image:alt':'당신의 다음 장면을 함께합니다. 연습실을 배경으로 김정태 원장의 프로필 사진을 합성한 홍보 이미지.'};
+  const image = ORIGIN + '/assets/academy-home-share-real-20261211.png';
+  const values = {'og:type':'website','og:site_name':BRAND,'og:locale':'ko_KR','og:title':HOME_SHARE_TITLE,'og:description':HOME_SHARE_DESCRIPTION,'og:url':ORIGIN+'/','og:image':image,'og:image:secure_url':image,'og:image:type':'image/png','og:image:width':'1672','og:image:height':'941','og:image:alt':'김정태 원장 실제 사진 — 배우 김정태와 함께하는 씨네토크'};
   html = html.replace(/<meta\b(?=[^>]*\bproperty=["']og:[^"']*["'])[^>]*>/gi,'')
     .replace(/<meta\b(?=[^>]*\bname=["']twitter:[^"']*["'])[^>]*>/gi,'');
   const tags=Object.entries(values).map(([key,value])=>`<meta property="${key}" content="${value}">`).join('')
