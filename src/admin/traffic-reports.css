@@ -1,0 +1,67 @@
+.tr-report{max-width:1090px;margin:12px auto 40px;color:#172c3e;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+.tr-report h1,.tr-report h2,.tr-report h3,.tr-report p{margin:0;line-height:1.5}
+.tr-report h1{font-size:23px;letter-spacing:-.6px}
+.tr-report h2{font-size:19px}
+.tr-report h3{font-size:16px;margin-bottom:10px}
+.tr-report a{color:#1464b3;text-decoration:none;font-weight:600}
+.tr-title,.tr-tools,.tr-toolbar,.tr-head,.tr-dates,.tr-metrics,.tr-metric{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tr-title,.tr-tools,.tr-metrics,.tr-metric{justify-content:space-between}
+.tr-report .tr-intro{margin:6px 0 20px;color:#536578}
+.tr-report :is(button,input,select){appearance:auto;border:1px solid #cfdae2;background:white;color:#253d52;padding:7px 12px;border-radius:7px;font:inherit;min-height:38px;max-width:100%;min-width:0;cursor:pointer}
+.tr-report :is(button,input,select):focus-visible{outline:3px solid #4795d9;outline-offset:2px}
+.tr-report button:disabled{opacity:.55}
+.tr-report button[aria-pressed=true],.tr-report button[aria-current=date]{background:#153850;color:white;border-color:#153850}
+.tr-report .tr-dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:12px 0 22px}
+.tr-report .tr-dates button{border:0;background-color:#eff4f7;color:#38546a;padding:6px 2px}
+.tr-report .tr-dates button[aria-current=date]{background-color:#d6eee9;color:#075e57;font-weight:bold;box-shadow:inset 0 -3px #08796c}
+.tr-head{margin:6px 0 12px;gap:14px}
+.tr-head span{color:#086a5a;font-weight:600;font-size:13px}
+.tr-cards,.tr-panels{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tr-card{display:grid;background:#f2f6fa;border-radius:10px;padding:16px 18px}
+.tr-card:first-child{background:#153850;color:white}
+.tr-card strong{font-size:25px;letter-spacing:-.6px;line-height:1.6}
+.tr-card small{font-size:13px;color:#52677a}
+.tr-card:first-child small{color:#c7e9e2}
+.tr-report .tr-note{font-size:12px;color:#5d6e7e;margin:10px 0}
+.tr-metrics{padding:14px 0;border-block:1px solid #dce5ea;gap:12px;margin:17px 0 22px}
+.tr-metric b{color:#08756a}
+.tr-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.tr-rank,.tr-row{display:grid;grid-template-columns:minmax(0,1fr) 55px 58px;gap:6px;align-items:center;position:relative;min-height:47px;border-bottom:1px solid #e1e9ee;padding:6px 0}
+.tr-rank small{display:block;color:#66798a;line-height:1.2}
+.tr-rank i{height:2px;background:#40a899;position:absolute;bottom:-1px;left:0}
+.tr-rank b,.tr-rank>span:last-of-type,.tr-row span{text-align:right}
+.tr-row{grid-template-columns:1fr 1fr 1fr 1.5fr;min-height:32px}
+.tr-report [role=alert]{color:#97510c;background:#fff6e7;padding:12px;margin:12px 0}
+@media(max-width:950px){
+ .tr-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .tr-panels{grid-template-columns:1fr}
+ .tr-metrics{display:grid;grid-template-columns:1fr 1fr;font-size:13px}
+}
+@media(max-width:560px){
+ .tr-report{font-size:13px;margin-top:0}
+ .tr-report h1{font-size:19px}
+ .tr-report h2{font-size:16px}
+ .tr-report .tr-dates{gap:3px}
+ .tr-report .tr-dates button{font-size:12px;line-height:1.4;padding:6px 3px}
+ .tr-card{padding:12px}
+ .tr-card strong{font-size:21px}
+ .tr-toolbar{gap:6px}
+ .tr-report :is(button,select,input){padding:7px 9px}
+ .tr-report select{width:100%}
+ .tr-metric{gap:4px}
+}
+@media print{
+ @page{size:A4;margin:13mm}
+ body.academy-admin[data-admin-page="/admin/traffic-reports"]:not(.academy-inline){margin:0!important;padding:0!important;min-height:0!important}
+ body[data-admin-page="/admin/traffic-reports"] :is(.academy-admin-sidebar,.academy-admin-bar,.academy-admin-status,.tr-tools,.tr-dates,.tr-intro,.tr-title a){display:none!important}
+ body[data-admin-page="/admin/traffic-reports"] #academy-admin-root{padding:0!important}
+ .tr-report{margin:0;font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .tr-report:before{content:'김정태 배우아카데미   /   KACTSTAR.COM';font-size:9pt;color:#086a5a}
+ .tr-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .tr-panels{grid-template-columns:1fr 1fr}
+ .tr-card{padding:8px;border:1px solid #d5e1ea}
+ .tr-card strong{font-size:18px}
+ .tr-metrics{display:flex}
+ .tr-rank,.tr-metric,.tr-card,.tr-row{break-inside:avoid}
+ .tr-rank{min-height:34px;padding:4px 0}
+}

@@ -5,6 +5,13 @@
   "installCommand": "npm ci",
   "headers": [
     {
+      "source": "/admin/traffic-reports",
+      "headers": [
+        {"key":"Cache-Control","value":"private, no-store"},
+        {"key":"X-Robots-Tag","value":"noindex, nofollow, noarchive"}
+      ]
+    },
+    {
       "source": "/admin/editorial",
       "headers": [
         {
@@ -278,6 +285,7 @@
     }
   ],
   "functions": {
+    "api/admin-traffic-reports.js": {"maxDuration": 120},
     "api/admin-consultation.js": {
       "includeFiles": "private-assets/consultation/**"
     },
@@ -373,6 +381,7 @@
     }
   ],
   "crons": [
+    {"path": "/api/admin-traffic-reports", "schedule": "0 22 * * *"},
     {
       "path": "/api/casting-maintenance",
       "schedule": "0 15 * * *"
