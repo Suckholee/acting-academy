@@ -1,5 +1,5 @@
 const groups=[
- {id:'home',label:'대시보드',items:[['/admin','업무 대시보드']]},
+ {id:'home',label:'대시보드',items:[['/admin','업무 대시보드'],['/admin/traffic-reports','홈페이지 유입 보고서']]},
  {id:'casting',label:'오디션 관리',items:[['/admin/audition-reservations','오디션 프로젝트'],['/admin/casting','공고 · 배역']]},
  {id:'messages',label:'문자 발송',items:[['/admin/messages?source=consultation','상담 문자 · 발송 내역']]},
  {id:'website',label:'홈페이지 관리',items:[['/admin/website','페이지 편집'],['/admin/members','회원 관리']]},
