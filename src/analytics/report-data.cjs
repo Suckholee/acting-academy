@@ -18,13 +18,23 @@ function analytics({fetcher=fetch,token=()=>process.env.VERCEL_ANALYTICS_TOKEN,c
  async function aggregate(range,by,kind='visits',extra=''){
   const key=token();
   if(!key)throw Error('not_configured');
-  const q=new URLSearchParams({projectId,teamId,by,...range,limit:'100',filter:"environment eq 'production'"+extra});
+  // Closed KST days end just before midnight. The provider may expand an
+  // inclusive 'until' to the end of the containing hour.
+  const end=Date.parse(range.until);
+  const until=new Date(end-1).toISOString();
+  const q=new URLSearchParams({projectId,teamId,by,filter:"environment eq 'production'"+extra,since:range.since,until,limit:'100'});
   const response=await get('https://api.vercel.com/v1/query/web-analytics/'+kind+'/aggregate?'+q,
    {headers:{Authorization:'Bearer '+key},signal:AbortSignal.timeout(12000)});
   const {data,query}=await response.json();
-  if(!Array.isArray(data)||query?.since!==range.since||
-    (query.until&&Date.parse(query.until)!==Date.parse(range.until))||
-    data.some(r=>![r.visitors,kind==='events'?r.count:r.pageviews].every(v=>Number.isSafeInteger(v)&&v>=0)))throw Error('invalid_analytics_range');
+  if(!Array.isArray(data)||Date.parse(query?.since)!==Date.parse(range.since))throw Error('invalid_analytics_start');
+  if(query.until){
+   const drift=Date.parse(query.until)-end;
+   if(!Number.isFinite(drift)||drift < -1000||drift>=(3600000-end%3600000)||drift>0&&end%3600000===0){
+    console.warn('traffic_range_mismatch',{by,drift});
+    throw Error('invalid_analytics_end');
+   }
+  }
+  if(data.some(r=>![r.visitors,kind==='events'?r.count:r.pageviews].every(v=>Number.isSafeInteger(v)&&v>=0)))throw Error('invalid_analytics_counts');
   return data;
  }
  async function total(range){
@@ -72,6 +82,7 @@ function analytics({fetcher=fetch,token=()=>process.env.VERCEL_ANALYTICS_TOKEN,c
   const values=await Promise.allSettled(Object.values(parts));
   Object.keys(parts).forEach((name,i)=>{report[name]=values[i].status==='fulfilled'?values[i].value:null;});
   report.partial=daily.some(row=>row.visitors===null)||values.some(v=>v.status==='rejected');
+  if(report.partial)console.warn('traffic_incomplete',{missing:Object.keys(parts).filter(k=>report[k]===null),days});
   return report;
  }
  return build;

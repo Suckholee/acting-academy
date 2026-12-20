@@ -48,7 +48,7 @@ test('archive completed days only, align live comparison cutoff and exclude admi
  const live=(await get(handler,'?date=2027-01-01&days=3')).data.report;
  assert.equal(live.live,true);assert.equal(live.saved,false);assert.equal(live.daily.length,3);
  assert.equal(storage.items.size,1);assert.equal(live.visitors,8);
- assert.ok(calls.some(q=>q.get('since')==='2026-12-26T15:00:00.000Z'&&q.get('until')==='2026-12-29T01:00:00.000Z'));
+ assert.ok(calls.some(q=>q.get('since')==='2026-12-26T15:00:00.000Z'&&q.get('until')==='2026-12-29T00:59:59.999Z'));
 });
 test('scheduled job writes a daily and rolling report only once',async()=>{
  const calls=[],storage=fakeStorage(),fn=createHandler({storage,build:buildMock(calls),now,secret:()=> 'fixture'});
@@ -86,4 +86,14 @@ test('dashboard loads only after login, switches dates, and prints the selected 
   await click('오늘');assert.match(document.body.textContent,/집계 중/);
   await click('인쇄 · PDF 저장');assert.equal(printed,true);
  }
+});
+
+test('complete reports stop in the last hour and accept second-resolution closing timestamps',async()=>{
+ const build=analytics({token:()=> 'fixture',count:async()=>0,fetcher:async url=>{
+  const q=new URL(url).searchParams;
+  assert.match(q.get('until'),/T14:59:59.999Z$/);
+  return {ok:true,json:async()=>({data:[],query:{since:q.get('since'),until:q.get('until').replace('.999Z','.000Z')}})};
+ }});
+ const report=await build('2026-12-31',3,now());
+ assert.equal(report.partial,false);
 });

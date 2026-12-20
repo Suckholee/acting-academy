@@ -16,6 +16,7 @@ function createHandler({authorize=auth.requireAdmin,secret=()=>process.env.CRON_
   if(jobs.has(key))return jobs.get(key);
   const task=build(day,days,date).then(async data=>{
    const saved=!data.live&&!data.partial&&await storage.save(data).catch(()=>false);
+   if(!data.live&&!data.partial&&!saved)console.warn('traffic_private_archive_failed',{days});
    const result={...data,saved};
    if(data.live&&!data.partial){
     if(cache.size>=4)cache.clear();
@@ -52,6 +53,8 @@ function createHandler({authorize=auth.requireAdmin,secret=()=>process.env.CRON_
    return res.json({today,dates,report:value});
   }catch(error){
    if(error.message==='archive_only')return res.status(404).json({error:'해당 기간에 보관된 보고서가 없습니다. 최근 30일 내에서 선택해 주세요.'});
+   const reason=['invalid_analytics_start','invalid_analytics_end','invalid_analytics_counts','invalid_production','not_configured','analytics_upstream_failed'].includes(error.message)?error.message:error.name;
+   console.warn('traffic_report_unavailable',{reason,status:error.status,code:error.cause?.code});
    return res.status(503).json(failurePayload(error,'방문 통계를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.'));
   }
  };
