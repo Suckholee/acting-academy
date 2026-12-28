@@ -20,14 +20,18 @@ async function verify(){
   const {document:front}=parseHTML(home);
   assert.ok(front.querySelector('.hero--act-audition .hero-actions'));
   const script=front.querySelector('script[src*="event-popup.js"]').getAttribute('src');
-  const [js,css,popup]=await Promise.all([read('/january-lecture.js'),read('/january-lecture.css'),read(script)]);
+  const [js,css,popup]=await Promise.all([read(document.querySelector('script[src^="/january-lecture.js"]').getAttribute('src')),read(document.querySelector('link[href^="/january-lecture.css"]').getAttribute('href')),read(script)]);
   assert.ok(popup.includes(path) && css.includes('.session') && js.includes('/api/event-application'));
+  assert.doesNotMatch(page+notices+js+popup,/잔여|[0-9]+석|remaining/);
+  assert.equal(document.querySelector('#refresh'),null);
+  assert.equal(document.querySelectorAll('input[name="sessionId"][type="checkbox"]').length,2);
+  assert.ok(document.querySelector('#both-dates'));
+  assert.ok(notices.includes('무료특강 신청하기'));
   const {sessions}=JSON.parse(counts);
   assert.deepEqual(sessions.map(row=>row.id),Object.keys(januaryEvent.sessions));
   for(const s of sessions){
-    assert.equal(s.capacity,50);
-    assert.ok(Number.isInteger(s.remaining)&&s.remaining>=0&&s.remaining<=50);
-    assert.equal(s.remaining>0,s.state==='open');
+    assert.deepEqual(Object.keys(s).sort(),['id','state']);
+    assert.ok(['open','full','closed'].includes(s.state));
   }
   assert.ok(document.querySelector('#person').textContent.includes('안내 문자'));
   const {document:board}=parseHTML(notices);
@@ -55,6 +59,7 @@ async function verify(){
   ]);
   assert.ok(bundle.includes('KjtRoster')&&bundle.includes('inlineStr'));
   assert.ok(controller.includes('KjtRoster.recipients')&&controller.includes('clipboard.writeText'));
+  assert.ok(controller.includes('잔여 '));
   assert.ok(style.includes('#sms-tools')&&style.includes('@media'));
   console.log('Verified live notice and registration, aggregate availability, admin assets and anonymous denial.');
 }
