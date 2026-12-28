@@ -150,7 +150,7 @@ test('choosing both checkboxes sends one request and shows a separate result for
   };
   require('node:vm').runInNewContext(fs.readFileSync('published-source/january-lecture.js','utf8'),{document,fetch,window:{addEventListener(){}},setInterval(){}});
   await tick();
-  assert.doesNotMatch(form.textContent,/잔여|[0-9]+석/);
+  assert.doesNotMatch(form.textContent,/잔여|[0-9]+석|50명/);
   assert.ok(!q('#refresh'));
   assert.ok(q('#retry-status').hidden);
   assert.ok(inputs.every(input=>input.closest('label').querySelector('.session-status').hidden));

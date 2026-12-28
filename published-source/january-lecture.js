@@ -55,7 +55,7 @@
       if (lost.length) feedback.textContent=lost.join(' · ')+' 접수가 마감되었습니다. 선택한 날짜를 다시 확인해 주세요.';
       retryStatus.hidden=true;
       const count=openDates().length;
-      availability.textContent=count===2?'회차별 선착순 50명입니다. 두 날짜를 선택해도 신청자 정보는 한 번만 입력합니다.':
+      availability.textContent=count===2?'두 날짜를 선택해도 신청자 정보는 한 번만 입력합니다.':
         count?'접수 가능한 날짜만 선택할 수 있습니다.':'두 회차 모두 접수가 마감되었습니다.';
       info.hidden=count===0;
       selection();
