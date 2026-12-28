@@ -84,6 +84,7 @@ test('engagement API isolates the two lecture editions and caches the selected K
       const query=new URL(route,'https://database.test').searchParams;
       applicationRoutes.push(query);
       if(query.get('purposes')==='cs.["수강 신청"]')return 3;
+      if(query.get('courses')==='cs.["1/11·12 김정태 무료특강"]')return 7;
       return query.get('courses')==='cs.["12/11·12 김정태 무료특강"]'?10:0;
     },
     fetcher:async url=>{
@@ -94,15 +95,16 @@ test('engagement API isolates the two lecture editions and caches the selected K
       assert.equal(q.get('until'),until);
       const consult=filter.includes("'/apply'"),november=filter.includes('/events/kim-jung-tae-20261107');
       const december=filter.includes('/events/kim-jung-tae-20261211'),audition=filter.includes(call);
-      assert.ok(!(november&&december));
+      const january=filter.includes('/events/kim-jung-tae-20270111');
+      assert.ok([november,december,january].filter(Boolean).length<=1);
       let data=[];
       if(q.get('by')==='environment'){
         if(pathname.includes('/visits/')){
-          const visitors=consult?43:november?0:december?29:audition?204:649;
+          const visitors=consult?43:november?0:january?11:december?29:audition?204:649;
           data=[{environment:'production',visitors,pageviews:visitors}];
         }else data=[{environment:'production',visitors:629}];
       }else if(q.getAll('by').length===1&&q.get('by')==='eventName'){
-        const visitors=consult?43:december?27:audition?194:0;
+        const visitors=consult?43:january?8:december?27:audition?194:0;
         if(december){
           assert.ok(filter.includes("'/ja/events/kim-jung-tae-20261211'"));
           assert.ok(filter.includes("eventData/section eq 'event_application'"));
@@ -122,23 +124,24 @@ test('engagement API isolates the two lecture editions and caches the selected K
   assert.equal(first.data.applications,3);
   assert.equal(first.data.eventApplications,0);
   assert.deepEqual(first.data.eventApplicationCounts.map(({id,count})=>[id,count]),[
-    ['kim-jung-tae-20261107',0],['kim-jung-tae-20261211',10]
+    ['kim-jung-tae-20261107',0],['kim-jung-tae-20261211',10],['kim-jung-tae-20270111',7]
   ]);
   assert.deepEqual(first.data.formPages.map(p=>[p.id,p.pageVisitors,p.measuredVisitors,p.averageSeconds]),[
     ['application',43,43,20],['event_application',0,0,null],
-    ['december_event_application',29,27,20],['audition_application',204,194,20]
+    ['december_event_application',29,27,20],['january_event_application',11,8,20],['audition_application',204,194,20]
   ]);
-  assert.equal(applicationRoutes.length,4);
+  assert.equal(applicationRoutes.length,5);
   for(const query of applicationRoutes){
     assert.equal(query.get('select'),'id');
     assert.deepEqual(query.getAll('created_at'),['gte.'+since,'lt.'+until]);
   }
-  const [consultation,november,december]=applicationRoutes;
+  const [consultation,november,december,january]=applicationRoutes;
   assert.deepEqual(consultation.getAll('purposes'),['cs.["수강 신청"]','not.cs.["무료특강 신청"]']);
   assert.equal(consultation.has('courses'),false);
   assert.equal(november.get('purposes'),'cs.["무료특강 신청"]');
   assert.equal(november.get('courses'),'cs.["11/7 김정태 무료특강"]');
   assert.equal(december.get('courses'),'cs.["12/11·12 김정태 무료특강"]');
+  assert.equal(january.get('courses'),'cs.["1/11·12 김정태 무료특강"]');
   const callCount=analyticsRequests.length;
   await handler(req,res());
   allowed=false;
@@ -146,7 +149,7 @@ test('engagement API isolates the two lecture editions and caches the selected K
   await handler(req,denied);
   assert.equal(denied.code,401);
   assert.equal(analyticsRequests.length,callCount);
-  assert.equal(applicationRoutes.length,4);
+  assert.equal(applicationRoutes.length,5);
 });
 test('report keeps consultation and free lecture counts, links and dwell rows distinct',async()=>{
   const {document}=require('linkedom').parseHTML('<html><body></body></html>');const vm=require('node:vm'),fs=require('node:fs');let calls=0;

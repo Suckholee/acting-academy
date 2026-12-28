@@ -46,12 +46,12 @@ function createHandler({database = store, requireAdmin = (...args) => auth.requi
       } catch { return res.status(503).json({error: '신청자를 삭제하지 못했습니다. 잠시 후 다시 시도해주세요.'}); }
     }
     try {
-      const records = await database.request('/rest/v1/academy_inquiries?select=id,name,phone,created_at,memo&' + eventFilter + '&order=created_at.asc,id.asc&limit=1000');
-      const sessions = event.sessionCapacity ? Object.values(event.sessions).map(s=>({label:s.label,topic:s.topic,capacity:event.sessionCapacity})) : undefined;
+      const records = await database.request('/rest/v1/academy_inquiries?select=id,name,phone,created_at,memo,consent&' + eventFilter + '&order=created_at.asc,id.asc&limit=1000');
+      const sessions = event.sessionCapacity ? Object.entries(event.sessions).map(([id,s])=>({id,label:s.label,topic:s.topic,capacity:event.sessionCapacity})) : undefined;
       return res.json({event: event.title, capacity: event.capacity, sessions, records: records.map(record => {
         let survey = {};
         let adminNote = '';
-        let session = '';
+        let session = '', sessionId = '';
         try {
           const parsed = JSON.parse(record.memo || '{}');
           adminNote = typeof parsed.adminNote === 'string' ? parsed.adminNote : '';
@@ -62,10 +62,11 @@ function createHandler({database = store, requireAdmin = (...args) => auth.requi
               experience: parsed.experience || '', question: parsed.question || ''
             };
             session = getSession(event, parsed.sessionId)?.label || '';
+            if (session) sessionId = parsed.sessionId;
           }
         } catch {}
-        const {memo, ...basic} = record;
-        return {...basic, survey, adminNote, ...(event.sessions ? {session} : {})};
+        const {memo, consent, ...basic} = record;
+        return {...basic, survey, adminNote, ...(event.sessions ? {session} : {}), ...(event.sessionCapacity ? {sessionId, consent: consent === true} : {})};
       })});
     } catch { return res.status(503).json({error: '특강 신청 명단을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.'}); }
   };
