@@ -38,9 +38,9 @@
           <p class="schedule-notice-date"><time datetime="2026-12-28">12월 28일<span>(월)</span></time></p>
           <p>1차 오디션 합격을 진심으로 축하드립니다!</p>
           <p>2차 오디션 일정과 준비 사항은 합격하신 분들께 개별 문자로 안내드리겠습니다.</p>
-          <a href="/notices#first-round">1차 합격자 명단 보기 <span aria-hidden="true">↗</span></a>
         </section>
       </div>
+      <a class="audition-results-link" href="/notices#first-round">1차 합격자 명단 보기 <span aria-hidden="true">→</span></a>
       <div class="event-popup-footer"><button type="button" data-hide>오늘 하루 보지 않기</button><button type="button" data-close>닫기</button></div>`;
     document.body.append(dialog);
     const priorFocus = document.activeElement;

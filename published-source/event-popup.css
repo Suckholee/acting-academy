@@ -66,10 +66,10 @@ dialog.event-image-viewer[open] { display: flex; flex-direction: column; }
 .event-image-scroll img { display: block; width: 1080px; max-width: none; height: auto; margin: 0 auto; }
 .home-lecture-link { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; padding: 14px; color: #ffb383; background: #211810; text-align: center; text-decoration: none; font-size: .95rem; }
 .home-lecture-link span { text-decoration: underline; text-underline-offset: 3px; }
-dialog.schedule-popup { width: min(600px, calc(100vw - 24px)); height: auto; max-height: calc(100dvh - 24px); background: #171719; border-color: #b99b68; }
+dialog.schedule-popup { --popup-gutter: 32px; width: min(600px, calc(100vw - 24px)); height: fit-content; max-height: calc(100dvh - 24px); background: #171719; border-color: #b99b68; }
 dialog.schedule-popup[open] { display: flex; flex-direction: column; }
 .schedule-popup .event-popup-header { flex: none; min-height: 52px; color: #dfc695; border-bottom: 1px solid #ffffff20; }
-.schedule-popup-content { overflow-y: auto; padding: 25px 32px 30px; }
+.schedule-popup-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 25px var(--popup-gutter) 4px; }
 .schedule-popup-eyebrow { margin: 0 0 10px; font-size: 11px; letter-spacing: .16em; color: #dfc695; }
 .schedule-popup-content h2 { margin: 0 0 24px; font-size: clamp(28px, 6vw, 38px); line-height: 1.25; font-weight: 700; color: #faf6ee; letter-spacing: -.04em; }
 .schedule-notice { padding: 20px 0; border-top: 1px solid #ffffff26; }
@@ -80,11 +80,48 @@ dialog.schedule-popup[open] { display: flex; flex-direction: column; }
 .schedule-notice a { display: inline-flex; align-items: center; gap: 20px; min-height: 44px; margin-top: 8px; color: #dfc695; font-size: 14px; text-underline-offset: 4px; }
 .schedule-notice-date { margin: 0 0 12px; font-size: 36px; font-weight: 700; line-height: 1.2; letter-spacing: -.04em; color: #dfc695; }
 .schedule-notice-date span { padding-left: 8px; font-size: 20px; font-weight: 400; }
+.schedule-popup .audition-results-link {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 64px;
+  margin: 16px var(--popup-gutter) 24px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--gold, #ecc04c);
+  color: #19160e;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+}
+.audition-results-link span { font-size: 1.2em; line-height: 1; }
+.schedule-popup .audition-results-link:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (hover: hover) {
+  .schedule-popup .audition-results-link:hover { background: #f8d579; }
+}
+.schedule-popup .audition-results-link:active { background: #ddb043; }
 .schedule-popup .event-popup-footer { flex: none; min-height: 48px; }
 .schedule-popup .event-popup-footer button:first-child { color: #dfc695; }
 .home-announcement-link { display: block; padding: 16px; background: #211e18; color: #dfc695; text-align: center; font-size: 15px; text-underline-offset: 4px; }
 @media (max-width: 600px) {
   dialog.academy-event-popup { width: calc(100vw - 16px); height: min(640px, calc(100dvh - 16px)); border-radius: 10px; }
-  dialog.schedule-popup { height: auto; max-height: calc(100dvh - 16px); }
-  .schedule-popup-content { padding: 20px 22px 24px; }
+  dialog.schedule-popup { --popup-gutter: clamp(16px, 5.5vw, 22px); height: fit-content; max-height: calc(100dvh - 16px); }
+  .schedule-popup-content { padding-top: 20px; }
+  .schedule-popup .audition-results-link { min-height: 58px; margin-block: 14px 18px; padding-inline: 10px; gap: 10px; font-size: 18px; }
+}
+@media (max-height: 680px) {
+  .schedule-popup .event-popup-header, .schedule-popup .event-popup-footer { min-height: 44px; }
+  .schedule-popup-content { padding-top: 12px; }
+  .schedule-popup-eyebrow { display: none; }
+  .schedule-popup-content h2 { margin-bottom: 12px; font-size: 24px; }
+  .schedule-notice { padding-top: 12px; }
+  .schedule-notice h3, .schedule-notice-date { margin-bottom: 6px; }
+  .schedule-notice-date { font-size: 30px; }
+  .schedule-popup .audition-results-link { margin-block: 10px 12px; min-height: 56px; }
 }
