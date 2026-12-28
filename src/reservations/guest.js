@@ -105,6 +105,8 @@ function render() {
   body.append(el('h1', project.title), el('p', guest.name + (guest.phone ? ' · ' + guest.phone : '') + ' 님, 오디션 시간을 선택해주세요.'));
   if (project.location) body.append(el('p', '장소 · ' + project.location, {class:'reservation-location'}));
  }
+ if (/악인의\s*방식/.test(project.title) && !project.is_open)
+  body.append(el('a', '1차 오디션 합격자 명단 보기 ↗', {href:'/notices#first-round',class:'reservation-notice'}));
  if (project.instructions) body.append(el('p', project.instructions, {class:'reservation-instructions'}));
  if (!booked && project.opens_at) body.append(el('p', '예약 시작 · ' + day(project.opens_at) + ' ' + time(project.opens_at) + ' (한국 시간)', {class:'reservation-notice'}));
  if (project.closes_at) body.append(el('p', '예약 종료 · ' + day(project.closes_at) + ' ' + time(project.closes_at) + ' (한국 시간)', {class:'muted'}));

@@ -9,7 +9,7 @@
   function openAnnouncement() {
     const now = Date.now();
     document.querySelector('.home-lecture-link')?.remove();
-    if (now >= cutoff) { document.querySelector('.home-announcement-link')?.remove(); return; }
+    if (now >= cutoff) return;
     const requested = location.hash === '#announcement';
     const home = ['/', '/index', '/index.html'].includes(location.pathname);
     const params = new URLSearchParams(location.search);
@@ -20,7 +20,7 @@
     const dialog = document.createElement('dialog');
     dialog.id = 'announcement';
     dialog.className = 'academy-event-popup schedule-popup';
-    dialog.setAttribute('aria-label', '특강 마감 및 오디션 발표 안내');
+    dialog.setAttribute('aria-label', '오디션 발표 안내');
     dialog.innerHTML = `
       <div class="event-popup-header"><span>김정태 배우아카데미</span><button type="button" data-close aria-label="팝업 닫기">✕</button></div>
       <div class="schedule-popup-content">
@@ -36,7 +36,8 @@
           <p class="schedule-notice-label">〈악인의 방식〉 오디션</p>
           <h3 id="audition-notice-title">1차 합격자 발표</h3>
           <p class="schedule-notice-date"><time datetime="2026-12-28">12월 28일<span>(월)</span></time></p>
-          <p>1차 합격자는 개별 문자로 안내드립니다.<br>2차 오디션 일정은 1차 합격자에게 개별 안내드립니다.</p>
+          <p>2차 오디션 일정은 1차 합격자에게 개별 안내드립니다.</p>
+          <a href="/notices#first-round">1차 합격자 명단 보기 <span aria-hidden="true">↗</span></a>
         </section>
       </div>
       <div class="event-popup-footer"><button type="button" data-hide>오늘 하루 보지 않기</button><button type="button" data-close>닫기</button></div>`;

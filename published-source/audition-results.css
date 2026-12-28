@@ -1,0 +1,33 @@
+/* One searchable roster, shared by notices and the public casting pages. */
+#first-round {scroll-margin-top:112px;word-break:keep-all}
+.round-call,.round-fallback {display:block;margin:0 0 24px;background:#201e1a;border:1px solid #61543b;border-radius:14px;color:#fff8eb}
+.round-call[hidden],.round-results [hidden],.round-call:not([open]) summary span:last-child,.round-call[open] summary span:first-of-type {display:none!important}
+.round-call summary,.round-tools {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.round-call summary {padding:20px clamp(16px,3vw,28px);cursor:pointer;list-style:none}
+.round-call summary::-webkit-details-marker {display:none}
+.round-call summary strong {font-size:clamp(17px,2vw,21px);letter-spacing:-.035em;line-height:1.5;color:#fff8eb}
+.round-call summary span {font-size:14px;font-weight:700;background:#eed8aa;color:#292116;padding:10px 16px;border-radius:30px}
+.round-call summary span:after {content:" ＋"}
+.round-call[open] summary span:after {content:" −"}
+.round-call .round-results {margin:0 clamp(16px,3vw,28px)}
+.round-call>a,.round-fallback {padding:16px clamp(16px,3vw,28px);color:#eed8aa;display:block;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.round-results {--border:#e1ded6;--fg:#251f1c;--muted:#625c52;--bg:#fff;margin-top:20px;background:var(--bg);border-radius:10px;color:var(--fg);font-family:inherit}
+.round-tools {padding:16px;background:#f6f3ed;border-radius:10px;gap:10px}
+.round-results .round-tools input[type=search] {display:block;box-sizing:border-box;min-width:0;width:min(320px,100%);border:1px solid #b9b3a8;border-radius:8px;padding:10px 14px;background:#fff;color:var(--fg);font:inherit;font-size:16px;line-height:1.4;min-height:46px;margin:0}
+.round-results .round-tools input::placeholder {color:#69635a}
+.round-tools span {font-size:14px;color:var(--muted);font-weight:600}
+.round-call summary:focus-visible,.round-results input:focus-visible {outline:3px solid #bb9129;outline-offset:3px}
+.round-results .round-names {display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:1px;padding:1px;margin:16px 0 0;list-style:none;background:var(--border);border-radius:8px;overflow:hidden}
+.round-results .round-names li {display:block;background:var(--bg);text-align:center;font-size:16px;font-weight:500;letter-spacing:.01em;line-height:1.5;color:var(--fg);padding:13px 2px;margin:0}
+.round-call .round-names {max-height:min(52vh,520px);overflow:auto;overscroll-behavior:contain}
+.round-results .round-empty {padding:20px;text-align:center;font-size:15px;line-height:1.6;color:var(--muted);margin:0}
+@media(max-width:600px){
+  .round-call summary {gap:10px;padding:16px}
+  .round-call summary strong {flex:1 1 160px}
+  .round-call summary span {padding:10px 12px;font-size:13px}
+  .round-tools {padding:12px}
+  .round-results .round-tools input[type=search] {width:100%}
+  .round-results .round-names {grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
+  .round-results .round-names li {font-size:15px;padding:11px 1px}
+}
+@media print {.round-call .round-names {max-height:none;overflow:visible}.round-tools input {display:none!important}}
