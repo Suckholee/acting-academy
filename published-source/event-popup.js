@@ -36,7 +36,8 @@
           <p class="schedule-notice-label">〈악인의 방식〉 오디션</p>
           <h3 id="audition-notice-title">1차 합격자 발표</h3>
           <p class="schedule-notice-date"><time datetime="2026-12-28">12월 28일<span>(월)</span></time></p>
-          <p>2차 오디션 일정은 1차 합격자에게 개별 안내드립니다.</p>
+          <p>1차 오디션 합격을 진심으로 축하드립니다!</p>
+          <p>2차 오디션 일정과 준비 사항은 합격하신 분들께 개별 문자로 안내드리겠습니다.</p>
           <a href="/notices#first-round">1차 합격자 명단 보기 <span aria-hidden="true">↗</span></a>
         </section>
       </div>

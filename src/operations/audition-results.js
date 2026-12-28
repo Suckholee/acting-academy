@@ -27,6 +27,14 @@ export function resultNames(record) {
 
 function nameList(names) {
   const panel = el('div', null, {class:'round-results', 'data-nosnippet':'', translate:'no'});
+  const greeting = el('div', null, {class:'round-greeting', translate:'yes'});
+  greeting.append(
+    el('h3', '1차 오디션 합격을 진심으로 축하드립니다!'),
+    el('p', '한 장면을 위해 수없이 대사를 되뇌며 오디션을 준비해 주신 모든 배우분께 감사드립니다.'),
+    el('p', '2차 오디션에서 여러분을 다시 뵙기를 기대합니다.'),
+    el('p', '김정태 배우아카데미 드림', {class:'round-signature'}),
+    el('p', '2차 오디션 일정과 준비 사항은 합격하신 분들께 개별 문자로 안내드리겠습니다.', {class:'round-next'})
+  );
   const bar = el('div', null, {class:'round-tools'});
   const search = el('input', null, {
     type:'search', placeholder:'이름 검색', 'aria-label':'1차 합격자 이름 검색',
@@ -51,7 +59,7 @@ function nameList(names) {
   search.addEventListener('input', filter);
   filter();
   bar.append(search, count);
-  panel.append(bar,list,empty);
+  panel.append(greeting,bar,list,empty);
   return panel;
 }
 

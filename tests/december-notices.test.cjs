@@ -10,7 +10,9 @@ function popup(at,{hash='',hidden=false}={}){
 }
 test('December popup replaces recruitment with closure and individual audition notice',()=>{
  const {document,state}=popup('2026-12-10T12:00:00+09:00');const d=document.querySelector('dialog');
- assert.match(d.textContent,/두 회차 모두 접수 마감/);assert.match(d.textContent,/12월 28일/);assert.match(d.textContent,/2차 오디션 일정은 1차 합격자에게 개별 안내/);
+ assert.match(d.textContent,/두 회차 모두 접수 마감/);assert.match(d.textContent,/12월 28일/);
+ assert.match(d.textContent,/1차 오디션 합격을 진심으로 축하드립니다/);
+ assert.match(d.textContent,/2차 오디션 일정과 준비 사항은 합격하신 분들께 개별 문자로 안내/);
  assert.equal(d.querySelector('img'),null);assert.doesNotMatch(d.textContent,/신청하기/);
  d.querySelector('[data-hide]').click();assert.equal(document.querySelector('dialog'),null);assert.ok(state.has('kjt-notices-20261210-hidden'));
 });

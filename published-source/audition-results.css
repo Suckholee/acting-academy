@@ -12,6 +12,11 @@
 .round-call .round-results {margin:0 clamp(16px,3vw,28px)}
 .round-call>a,.round-fallback {padding:16px clamp(16px,3vw,28px);color:#eed8aa;display:block;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .round-results {--border:#e1ded6;--fg:#251f1c;--muted:#625c52;--bg:#fff;margin-top:20px;background:var(--bg);border-radius:10px;color:var(--fg);font-family:inherit}
+.round-results .round-greeting {padding:clamp(16px,2.5vw,26px);margin:0 0 16px;background:linear-gradient(105deg,#fcf7ea,#fcfbf8);border-left:3px solid #bc8c37;border-radius:0 10px 10px 0;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
+.round-greeting h3 {margin:0 0 10px;font-size:clamp(19px,2vw,23px);font-weight:750;line-height:1.45;letter-spacing:-.035em;color:#593e11;text-wrap:balance}
+.round-results .round-greeting p {margin:0;color:#3d372e;font-size:clamp(14px,1.6vw,16px);line-height:1.75;letter-spacing:-.015em;text-wrap:pretty}
+.round-results .round-greeting .round-signature {margin-top:10px;font-size:14px;font-weight:650;color:#705120}
+.round-results .round-greeting .round-next {margin-top:14px;padding-top:12px;border-top:1px solid #e5d9bf;font-size:15px;font-weight:550}
 .round-tools {padding:16px;background:#f6f3ed;border-radius:10px;gap:10px}
 .round-results .round-tools input[type=search] {display:block;box-sizing:border-box;min-width:0;width:min(320px,100%);border:1px solid #b9b3a8;border-radius:8px;padding:10px 14px;background:#fff;color:var(--fg);font:inherit;font-size:16px;line-height:1.4;min-height:46px;margin:0}
 .round-results .round-tools input::placeholder {color:#69635a}

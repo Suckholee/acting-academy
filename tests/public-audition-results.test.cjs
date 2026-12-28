@@ -1,5 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
 const {parseHTML}=require('linkedom');
 const {buildSync}=require('esbuild');
 const vm=require('node:vm');
@@ -17,6 +18,13 @@ function setup(items, fail=false) {
  vm.runInNewContext(code,{document,module,fetch,location:{hash:''}});
  return {document,Event,...module.exports};
 }
+test('each page highlights only its own entry in the main navigation',()=>{
+ for (const slug of ['notices','faq']) {
+   const {document}=parseHTML(readFileSync('published-source/'+slug+'.html','utf8'));
+   const current=document.querySelectorAll('#navigation a[aria-current="page"]');
+   assert.deepEqual(Array.from(current,a=>a.getAttribute('href')),['/'+slug]);
+ }
+});
 test('the notice and public casting view keep all rows and filter only within each list',async()=>{
  const {document,Event,mountResults,enhanceNotice}=setup([record]);
  await mountResults(document.querySelector('h1'));
@@ -24,6 +32,10 @@ test('the notice and public casting view keep all rows and filter only within ea
  assert.equal(document.querySelector('details a').getAttribute('href'),'/notices#first-round');
  assert.equal(document.querySelectorAll('.round-results[data-nosnippet]').length,2);
  for(const card of document.querySelectorAll('.round-results')){
+   const greeting=card.firstElementChild;
+   assert.match(greeting.querySelector('h3').textContent,/1차 오디션 합격을 진심으로 축하드립니다/);
+   assert.match(greeting.textContent,/모든 배우분께 감사드립니다/);
+   assert.match(greeting.textContent,/2차 오디션 일정과 준비 사항은 합격하신 분들께 개별 문자/);
    const search=card.querySelector('input');
    assert.equal(card.querySelectorAll('li').length,3);
    for (const [term,expected] of [['나 가상',2],['무응답',0],['',3]]) {
