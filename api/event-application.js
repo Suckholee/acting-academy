@@ -2,7 +2,8 @@ const crypto = require('node:crypto');
 const {isIP} = require('node:net');
 const auth = require('./_admin');
 const database = require('./_cms-store');
-const {novemberEvent, getEvent, getSession} = require('../src/events/schedule.cjs');
+const seats = require('../src/events/session-seats.cjs');
+const {novemberEvent, januaryEvent, getEvent, getSession} = require('../src/events/schedule.cjs');
 const EVENT = novemberEvent.title;
 const TAG = '무료특강 신청';
 const {normalizeSource}=require('../src/analytics/attribution.cjs');
@@ -25,7 +26,15 @@ function applicationId(eventId, sessionId, phone) {
 function createHandler({store = database, limit, now = () => Date.now()} = {}) {
   return async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
-    if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({error: '지원하지 않는 요청입니다.'}); }
+    if (req.method === 'GET') {
+      if (new URL(req.url || '/', 'https://localhost').searchParams.get('eventId') !== januaryEvent.id)
+        return res.status(400).json({error:'특강을 확인해주세요.'});
+      try {
+        if (!store.ready() || !process.env.ADMIN_SESSION_SECRET) throw Error('unavailable');
+        return res.status(200).json({sessions:await seats.availability(store,januaryEvent,now)});
+      } catch { return res.status(503).json({error:'잔여석을 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.'}); }
+    }
+    if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({error: '지원하지 않는 요청입니다.'}); }
     if (!auth.sameOrigin(req)) return res.status(403).json({error: '허용되지 않은 요청입니다.'});
     let body; try { body = auth.body(req); } catch { return res.status(400).json({error: '입력 내용을 확인해주세요.'}); }
     if (Buffer.byteLength(JSON.stringify(body) || '') > 4096) return res.status(413).json({error: '입력 내용이 너무 깁니다.'});
@@ -48,6 +57,18 @@ function createHandler({store = database, limit, now = () => Date.now()} = {}) {
       if (!Number.isInteger(retry) || retry < 0) throw Error('limit_unavailable');
       if (retry) { res.setHeader('Retry-After', String(retry)); return res.status(429).json({error: '잠시 후 다시 신청해주세요.'}); }
       const phone = body.phone.replace(/[ -]/g, '');
+      if (event === januaryEvent) {
+        const state=await seats.book(store,event,body.sessionId,{
+          name:body.name.trim(),phone,purposes:[TAG],courses:[event.title],consent:true,
+          status:'신규',memo:JSON.stringify({eventId:event.id,sessionId:body.sessionId}),
+          attribution_source:normalizeSource(body.attributionSource)
+        },now);
+        if (state==='booked') return res.status(201).json({message:'선착순 접수가 완료되었습니다.'});
+        if (state==='duplicate') return res.status(200).json({message:'이 연락처로 이미 신청한 회차입니다. 추가로 접수되지 않았습니다.'});
+        if (state==='full') return res.status(409).json({error:'선택하신 회차는 정원 50명이 모두 찼습니다.'});
+        if (state==='closed') return res.status(410).json({error:'선택하신 회차의 접수가 종료되었습니다.'});
+        throw Error('unconfirmed');
+      }
       const duplicate = session
         ? '해당 연락처로 이 회차의 신청이 접수되어 있습니다. 참석 여부는 개별 안내드립니다.'
         : '해당 연락처로 신청이 접수되어 있습니다. 참석 확정은 접수순으로 개별 안내드립니다.';

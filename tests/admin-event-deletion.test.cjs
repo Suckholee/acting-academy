@@ -55,8 +55,8 @@ function setup({count=2,confirm=()=>true,remove=async()=>({ok:true,json:async()=
  },Blob:class {constructor(parts){csv=parts.join('');}},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL:()=>{}},setTimeout:()=>{}});
  return {document,Event,calls:()=>calls,csv:()=>csv};
 }
-test('a roster link selects its requested event and invalid event IDs fall back to December',async()=>{
- for(const [requested,expected]of [['kim-jung-tae-20261107','kim-jung-tae-20261107'],['invalid','kim-jung-tae-20261211']]){
+test('a roster link selects its requested event and invalid event IDs fall back to January',async()=>{
+ for(const [requested,expected]of [['kim-jung-tae-20261107','kim-jung-tae-20261107'],['kim-jung-tae-20261211','kim-jung-tae-20261211'],['invalid','kim-jung-tae-20270111']]){
   const {document}=parseHTML(fs.readFileSync('published-source/admin/event-applications.html','utf8'));
   const requests=[];
   vm.runInNewContext(fs.readFileSync('published-source/admin-event-applications.js','utf8'),{

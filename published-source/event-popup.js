@@ -9,6 +9,16 @@
   function openAnnouncement() {
     const now = Date.now();
     document.querySelector('.home-lecture-link')?.remove();
+    const actions = document.querySelector('.hero--act-audition .hero-actions');
+    if (now >= Date.parse('2027-01-12T18:00:00+09:00')) {
+      actions?.querySelector('.january-cta')?.remove();
+    } else if (actions && !actions.querySelector('.january-cta') && !new URLSearchParams(location.search).has('admin')) {
+      const link = document.createElement('a');
+      link.className = 'january-cta';
+      link.href = '/events/kim-jung-tae-20270111';
+      link.textContent = '1월 무료특강 신청 ↗';
+      actions.prepend(link);
+    }
     if (now >= cutoff) return;
     const requested = location.hash === '#announcement';
     const home = ['/', '/index', '/index.html'].includes(location.pathname);
@@ -40,6 +50,7 @@
           <p>2차 오디션 일정과 준비 사항은 합격하신 분들께 개별 문자로 안내드리겠습니다.</p>
         </section>
       </div>
+      <a class="jan-popup-link" href="/events/kim-jung-tae-20270111">1월 11일·12일 김정태 무료특강 신청 <span aria-hidden="true">↗</span></a>
       <a class="audition-results-link" href="/notices#first-round">1차 합격자 명단 보기 <span aria-hidden="true">→</span></a>
       <div class="event-popup-footer"><button type="button" data-hide>오늘 하루 보지 않기</button><button type="button" data-close>닫기</button></div>`;
     document.body.append(dialog);

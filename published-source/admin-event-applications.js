@@ -2,7 +2,9 @@
   const status=document.querySelector('#admin-event-status'),tbody=document.querySelector('#event-records'),search=document.querySelector('#search'),exportButton=document.querySelector('#export'),login=document.querySelector('#login');
   const refreshButton=document.querySelector('#refresh');
   const edition = document.querySelector('#event-edition');
-  const initialEdition = 'kim-jung-tae-20261211';
+  const initialEdition = 'kim-jung-tae-20270111';
+  const sessionTotals=document.querySelector('#session-totals');
+  let sessions=[];
   const requestedEdition = new URLSearchParams(window.location.search).get('eventId');
   const selectedEdition = Array.from(edition.options).find(option => option.value === requestedEdition);
   if (selectedEdition) selectedEdition.selected = true;
@@ -16,6 +18,8 @@
   const when=value=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'medium',timeStyle:'short'}).format(new Date(value));
   function render(){
     tbody.replaceChildren();
+    sessionTotals.hidden=!sessions.length;
+    sessionTotals.textContent=sessions.map(s=>s.label+' · '+s.topic+' ('+records.filter(r=>r.session===s.label).length+'/'+s.capacity+'명)').join('　/　');
     document.querySelector('#event-session-heading').textContent = hasCapacity() ? '정원 기준' : '신청 회차';
     const term=search.value.trim().replace(/[ -]/g,'');
     const filtered=records.map((record,index)=>({...record,order:index+1})).filter(r=>r.name.includes(term)||r.phone.includes(term));
@@ -35,7 +39,7 @@
       save.addEventListener('click',async()=>{
         if(busy)return;setBusy(true);feedback.textContent='저장 중…';
         try{
-          const response=await fetch(endpoint(),{method:'PATCH',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:r.id,note:input.value,previousNote:r.adminNote||''})}),data=await response.json();
+          const response=await fetch(endpoint(),{method:'PATCH',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:r.id,createdAt:r.created_at,note:input.value,previousNote:r.adminNote||''})}),data=await response.json();
           if(!response.ok)throw Error(data.error||'메모를 저장하지 못했습니다.');
           const record=records.find(item=>item.id===r.id);if(record)record.adminNote=data.adminNote;r.adminNote=data.adminNote;drafts.delete(r.id);input.value=data.adminNote;heading.textContent=data.adminNote?'관리자 메모 있음':'관리자 메모';feedback.textContent='저장했습니다.';
         }catch(error){feedback.textContent=error.message;}finally{setBusy(false);}
@@ -43,7 +47,7 @@
       notes.append(heading,input,save,feedback);actions.append(notes,remove);tr.append(actions);tbody.append(tr);
     }
     if(!filtered.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=10;td.textContent=records.length?'검색 결과가 없습니다.':'아직 접수된 신청이 없습니다.';tr.append(td);tbody.append(tr);}
-    status.textContent = `총 ${records.length}명 접수`
+    status.textContent = `총 ${records.length}${sessions.length?'건':'명'} 접수`
       + (hasCapacity() ? ` · 정원 내 ${Math.min(records.length, capacity)}명 · 대기 ${Math.max(0, records.length - capacity)}명` : '')
       + (term ? ` · 검색 ${filtered.length}명` : '');
     exportButton.disabled=busy||!records.length;
@@ -52,7 +56,7 @@
     if(busy||!window.confirm(`${record.name} (${record.phone}) 님의 특강 신청을 삭제하시겠습니까?\n삭제한 신청 정보와 사전조사 답변은 복구할 수 없습니다.`))return;
     setBusy(true);status.textContent='신청자를 삭제하고 있습니다…';
     try{
-      const r=await fetch(endpoint(),{method:'DELETE',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:record.id})}),data=await r.json();
+      const r=await fetch(endpoint(),{method:'DELETE',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:record.id,createdAt:record.created_at})}),data=await r.json();
       if(r.status===401){records=[];tbody.replaceChildren();login.hidden=false;throw Error('관리자 로그인이 필요합니다.');}
       if(!r.ok)throw Error(data.error||'신청자를 삭제하지 못했습니다.');
       records=records.filter(item=>item.id!==record.id);render();status.textContent='신청자를 삭제했습니다. '+status.textContent;
@@ -62,9 +66,11 @@
   async function load(){
     if(busy)return;
     setBusy(true);
+    sessionTotals.hidden=true;
+    sessions=[];
     document.querySelector('#public-event-link').href = '/events/' + eventId();
     status.textContent='명단을 불러오고 있습니다…';
-    try{const r=await fetch(endpoint(),{credentials:'same-origin',cache:'no-store'}),data=await r.json();if(r.status===401){records=[];tbody.replaceChildren();login.hidden=false;throw Error('관리자 로그인이 필요합니다.');}if(!r.ok)throw Error(data.error||'명단을 불러오지 못했습니다.');records=data.records;capacity=data.capacity;login.hidden=true;render();}
+    try{const r=await fetch(endpoint(),{credentials:'same-origin',cache:'no-store'}),data=await r.json();if(r.status===401){records=[];tbody.replaceChildren();login.hidden=false;throw Error('관리자 로그인이 필요합니다.');}if(!r.ok)throw Error(data.error||'명단을 불러오지 못했습니다.');records=data.records;capacity=data.capacity;sessions=data.sessions||[];login.hidden=true;render();}
     catch(error){records=[];tbody.replaceChildren();status.textContent=error.message;}
     finally{setBusy(false);}
   }

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>김정태 배우 무료특강 신청 | 1월 11일·12일 오후 6시</title>
+  <meta name="description" content="김정태 배우가 직접 들려주는 캐릭터 구축과 감정 표현의 기술. 2027년 1월 11일과 12일 오후 6시, 회차별 선착순 50명 무료 신청.">
+  <link rel="canonical" href="https://www.kactstar.com/events/kim-jung-tae-20270111">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="김정태 배우아카데미">
+  <meta property="og:title" content="김정태 배우 무료특강 신청 | 회차별 선착순 50명">
+  <meta property="og:description" content="1월 11일(월) 배우의 이해 · 1월 12일(화) 배우의 표현과 기술. 두 강의 모두 오후 6시에 시작합니다.">
+  <meta property="og:url" content="https://www.kactstar.com/events/kim-jung-tae-20270111">
+  <meta property="og:image" content="https://www.kactstar.com/assets/kim-jung-tae-profile-kakao-20261024.jpg">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/january-lecture.css">
+  <script defer src="/january-lecture.js"></script>
+</head>
+<body>
+<header data-guest-header><div><a href="/" class="brand">김정태 배우아카데미</a><a href="tel:0226664528">문의 02-2666-4528</a></div></header>
+<main class="event-layout">
+  <section class="poster" aria-labelledby="title">
+    <img src="/assets/kim-jung-tae-profile-kakao-20261024.jpg" alt="김정태 배우" width="1066" height="1600" fetchpriority="high">
+    <div><p class="eyebrow">2027. 01. 11 — 01. 12</p>
+      <h1 id="title">김정태 배우<br>무료특강</h1>
+      <p>오후 6시 시작 · 회차별 선착순 50명</p>
+    </div>
+  </section>
+  <section class="pane" aria-labelledby="apply-heading">
+    <div class="heading"><h2 id="apply-heading">수강 신청</h2><button type="button" id="refresh">잔여석 새로고침</button></div>
+    <form id="event-form" data-event-id="kim-jung-tae-20270111" method="post" action="/api/event-application">
+      <fieldset id="dates">
+        <legend>참석할 날짜를 선택해 주세요.</legend>
+        <label class="session">
+          <input type="radio" name="sessionId" value="2027-01-11" required disabled>
+          <span class="info"><span class="top"><time datetime="2027-01-11T18:00:00+09:00">1월 11일(월) 오후 6시</time><span class="seats">확인 중</span></span>
+            <strong>배우의 이해</strong>
+            <span class="copy">배역이 바뀌어도 왜 연기가 비슷해질까요? 김정태 배우가 실제 작품에서 캐릭터를 만들어 간 과정을 들려드립니다.</span>
+          </span>
+        </label>
+        <label class="session">
+          <input type="radio" name="sessionId" value="2027-01-12" required disabled>
+          <span class="info"><span class="top"><time datetime="2027-01-12T18:00:00+09:00">1월 12일(화) 오후 6시</time><span class="seats">확인 중</span></span>
+            <strong>배우의 표현과 기술</strong>
+            <span class="copy">왜 내 연기는 연기처럼 보일까요? 김정태 배우와 함께 힘을 빼고 감정을 자연스럽게 표현하는 방법을 배웁니다.</span>
+          </span>
+        </label>
+      </fieldset>
+      <p id="availability" role="status">회차별 잔여석을 확인하고 있습니다.</p>
+      <fieldset id="person" hidden>
+        <legend>신청자 정보</legend>
+        <div class="inputs"><label>이름<input name="name" autocomplete="name" minlength="2" maxlength="40" required placeholder="이름 입력"></label>
+        <label>휴대전화 번호<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="15" required placeholder="010-0000-0000"></label></div>
+        <label class="consent"><input name="consent" type="checkbox" required>개인정보 수집·이용에 동의합니다. (필수)</label>
+        <details><summary>개인정보 수집·이용 안내</summary><p>주식회사 스토리나인(김정태 배우아카데미)은 특강 접수와 참석 안내를 위해 신청 회차, 이름, 휴대전화 번호와 동의 기록을 처리합니다. 신청 경로는 접수 경로 확인에 사용합니다. 신청한 회차 종료 후 30일 이내 파기합니다. 동의를 거부할 수 있으며 온라인 신청에는 동의가 필요합니다. 문의 및 삭제 요청은 02-2666-4528로 연락해 주세요.</p></details>
+        <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+      </fieldset>
+      <p id="event-status" role="alert"></p>
+      <button class="primary" type="submit" disabled>잔여석 확인 중</button>
+      <noscript>온라인 신청은 자바스크립트를 켜고 이용해 주세요.</noscript>
+    </form>
+    <section id="event-success" hidden tabindex="-1" aria-live="polite">
+      <p class="eyebrow">김정태 배우 무료특강</p>
+      <h2 id="receipt-title"></h2>
+      <p id="receipt-session"></p>
+      <p id="receipt-message"></p>
+      <button id="again" type="button">다른 회차 신청하기</button>
+      <a href="/">홈으로</a>
+    </section>
+    <aside><strong>김정태 배우아카데미</strong><p>서울 강서구 공항대로 186, 로뎀타워 306·307호<br>마곡역 4번 출구 · <a href="tel:0226664528">02-2666-4528</a></p></aside>
+  </section>
+</main>
+<footer><a href="/privacy">개인정보 처리방침</a> · 주식회사 스토리나인</footer>
+</body>
+</html>

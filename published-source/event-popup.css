@@ -125,3 +125,21 @@ dialog.schedule-popup[open] { display: flex; flex-direction: column; }
   .schedule-notice-date { font-size: 30px; }
   .schedule-popup .audition-results-link { margin-block: 10px 12px; min-height: 56px; }
 }
+
+.hero--act-audition .january-cta,.schedule-popup .jan-popup-link {
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  border:1px solid #e5c88b;border-radius:10px;font-weight:700;
+  color:#f7dca8;background:#24211a;line-height:1.4;text-align:center;
+  text-decoration:none;min-height:50px;padding:12px 18px;
+}
+.hero--act-audition .january-cta {font-size:17px;border-radius:50px;min-height:54px;padding-inline:23px}
+.schedule-popup .jan-popup-link {margin:12px var(--popup-gutter) 0;flex:none;font-size:16px}
+.schedule-popup .jan-popup-link + .audition-results-link {margin-top:10px}
+.hero--act-audition .january-cta:hover,.schedule-popup .jan-popup-link:hover {color:#201a0e;background:#fae2ab}
+@media (max-width:480px) {
+  .schedule-popup .jan-popup-link {font-size:14px;padding:10px 6px;gap:5px;min-height:46px}
+}
+@media (max-height:460px) {
+  .schedule-popup .jan-popup-link {min-height:40px;padding-block:6px;margin-top:6px}
+  .schedule-popup-content h2 {display:none}
+}
