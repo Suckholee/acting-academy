@@ -41,7 +41,7 @@ function fixture(){
     assert.doesNotMatch(JSON.stringify(r.data),/phone|시험 신청|memo|contact/);
     return r.data.sessions;
   }
-  return {rows,apply,availability,advance:at=>time=Date.parse(at)};
+  return {rows,apply,availability,handle,advance:at=>time=Date.parse(at)};
 }
 test('exactly 50 per day, including overlapping applications and the last seat',async t=>{
   const old=process.env.ADMIN_SESSION_SECRET;
@@ -93,4 +93,64 @@ test('both January dates and public entry points use the same schedule',()=>{
   const popup=fs.readFileSync('published-source/event-popup.js','utf8');
   assert.ok(popup.includes('href="'+url+'"'));
   assert.ok(popup.includes("link.href = '"+url+"'"));
+});
+
+test('both dates share a submission but preserve individual seats, capacity and retries',async t=>{
+  const old=process.env.ADMIN_SESSION_SECRET;
+  process.env.ADMIN_SESSION_SECRET='test-only-january';
+  t.after(()=>{if(old===undefined) delete process.env.ADMIN_SESSION_SECRET;else process.env.ADMIN_SESSION_SECRET=old;});
+  const f=fixture(),both=[monday,tuesday];
+  async function send(ids,number=80,opts={}){
+    const r=response();
+    const body={eventId:event.id,sessionIds:ids,name:'테스트',phone:'010'+String(number).padStart(8,'0'),consent:true,...opts};
+    await f.handle({method:'POST',headers:{host:'test.invalid'},body},r);
+    return r;
+  }
+  for(const ids of [null,[],[monday,monday],[monday,'invalid'],[tuesday,monday,monday],monday])assert.equal((await send(ids)).code,400);
+  assert.equal((await send(both,0,{sessionId:tuesday})).code,400);
+  assert.equal((await send(both,0,{consent:false})).code,400);
+  assert.equal(f.rows.size,0);
+  const attempts=await Promise.all(Array.from({length:10},()=>send(both)));
+  assert.equal(f.rows.size,2);
+  assert.equal(attempts.flatMap(r=>r.data.results).filter(r=>r.state==='booked').length,2);
+  assert.deepEqual((await f.availability()).map(s=>s.remaining),[49,49]);
+  assert.deepEqual((await send(both)).data.results.map(r=>r.state),['duplicate','duplicate']);
+  assert.deepEqual((await send([monday],81)).data.results,[{id:monday,state:'booked'}]);
+  assert.deepEqual((await send(both,81)).data.results.map(r=>r.state),['duplicate','booked']);
+  for(let n=0;n<48;n++)assert.equal(await f.apply(monday,n),201);
+  assert.deepEqual((await send(both,82)).data.results.map(r=>r.state),['full','booked']);
+  f.advance(event.sessions[monday].startsAt);
+  assert.deepEqual((await send(both,83)).data.results.map(r=>r.state),['closed','booked']);
+  assert.deepEqual((await f.availability()).map(s=>s.remaining),[0,46]);
+});
+
+test('choosing both checkboxes sends one request and shows a separate result for each day',async()=>{
+  const {document,Event}=parseHTML(fs.readFileSync('published-source/events/'+event.id+'.html','utf8'));
+  const q=s=>document.querySelector(s),form=q('#event-form'),requests=[];
+  const inputs=Array.from(form.querySelectorAll('input[name=sessionId]'));
+  const tick=()=>new Promise(resolve=>setImmediate(resolve));
+  assert.equal(inputs.length,2);
+  assert.ok(inputs.every(x=>x.type==='checkbox'&&!x.hasAttribute('required')));
+  form.reset=()=>{};q('#event-success').focus=()=>{};
+  Object.defineProperty(form,'elements',{value:{namedItem:name=>q('input[name="'+name+'"]')}});
+  const fetch=async (path,options)=>{
+    if(options.method==='POST'){
+      requests.push(JSON.parse(options.body));
+      return {ok:true,status:201,json:async()=>({results:[{id:monday,state:'booked'},{id:tuesday,state:'full'}]})};
+    }
+    return {ok:true,json:async()=>({sessions:[monday,tuesday].map(id=>({id,state:'open',remaining:12}))})};
+  };
+  require('node:vm').runInNewContext(fs.readFileSync('published-source/january-lecture.js','utf8'),{document,fetch,window:{addEventListener(){}},setInterval(){}});
+  await tick();
+  assert.equal(q('button[type=submit]').disabled,true);
+  q('#both-dates').click();
+  assert.ok(inputs.every(input=>input.checked));
+  assert.match(q('button[type=submit]').textContent,/모두 신청/);
+  q('input[name=name]').value='테스트';q('input[name=phone]').value='01000000000';q('input[name=consent]').checked=true;
+  form.dispatchEvent(new Event('submit',{cancelable:true}));
+  form.dispatchEvent(new Event('submit',{cancelable:true}));
+  await tick();
+  assert.equal(requests.length,1);assert.deepEqual(requests[0].sessionIds,[monday,tuesday]);
+  assert.match(q('#receipt-title').textContent,/한 회차만/);
+  assert.match(q('#receipt-session').textContent,/11일.*신청 완료.*12일.*정원 마감/);
 });

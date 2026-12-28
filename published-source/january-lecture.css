@@ -79,3 +79,16 @@ footer{text-align:center;padding:22px 0 32px}
  .inputs{grid-template-columns:minmax(0,1fr);gap:10px}
  .top{font-size:13px}.seats{font-size:12px;padding:3px 6px}
 }
+
+.date-options{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-top:6px;color:var(--muted);font-size:14px}
+#both-dates{padding:8px 13px;border-radius:9px;border:1px solid #bb9752;color:#664809;background:#fffaf0;font-size:14px;font-weight:700}
+#both-dates[aria-pressed=true]{background:#28231a;color:#ffdf94;border-color:#28231a}
+#both-dates:disabled{opacity:.6}
+#person>p{font-size:14px;color:var(--muted);margin-bottom:6px}
+#receipt-session{padding:0;list-style:none;display:grid;gap:10px;margin-bottom:16px}
+#receipt-session li{border:1px solid var(--line);padding:16px;border-radius:12px}
+#receipt-session time{display:block;font-size:14px;color:var(--muted);font-weight:500}
+#receipt-session strong{display:block;margin-top:4px;font-size:16px;color:#236346}
+#receipt-session .pending strong{color:#963c1f}
+#receipt-message{color:#504a40;font-size:15px}
+@media(max-width:480px){#both-dates{width:100%}.date-options>span{font-size:13px}}

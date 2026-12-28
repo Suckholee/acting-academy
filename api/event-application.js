@@ -45,8 +45,15 @@ function createHandler({store = database, limit, now = () => Date.now()} = {}) {
       const surveyError = validateSurvey(body);
       if (surveyError) return res.status(400).json({error: surveyError});
     }
+    // Keep the single-date API available to older and cached forms.
+    const multiple = Object.hasOwn(body, 'sessionIds');
+    const ids = multiple ? body.sessionIds : [body.sessionId];
+    if (multiple && (event !== januaryEvent || Object.hasOwn(body,'sessionId') || !Array.isArray(ids)
+        || !ids.length || ids.length > Object.keys(event.sessions).length || new Set(ids).size !== ids.length)) {
+      return res.status(400).json({error:'신청할 날짜를 다시 선택해 주세요.'});
+    }
+    if (event.sessions && ids.some(id=>!getSession(event,id))) return res.status(400).json({error:'참석할 날짜를 선택해주세요.'});
     const session = getSession(event, body.sessionId);
-    if (event.sessions && !session) return res.status(400).json({error: '참석할 날짜를 선택해주세요.'});
     if ((event.closesAt && now() >= Date.parse(event.closesAt)) || now() >= Date.parse(session?.startsAt)) return res.status(410).json({error: '선택하신 무료특강 신청이 마감되었습니다.'});
     if (!store.ready() || !process.env.ADMIN_SESSION_SECRET) return res.status(503).json({error: '온라인 접수를 준비 중입니다. 아직 접수되지 않았습니다. 02-2666-4528로 문의해주세요.'});
     try {
@@ -58,11 +65,25 @@ function createHandler({store = database, limit, now = () => Date.now()} = {}) {
       if (retry) { res.setHeader('Retry-After', String(retry)); return res.status(429).json({error: '잠시 후 다시 신청해주세요.'}); }
       const phone = body.phone.replace(/[ -]/g, '');
       if (event === januaryEvent) {
-        const state=await seats.book(store,event,body.sessionId,{
+        const reserve=sessionId=>seats.book(store,event,sessionId,{
           name:body.name.trim(),phone,purposes:[TAG],courses:[event.title],consent:true,
-          status:'신규',memo:JSON.stringify({eventId:event.id,sessionId:body.sessionId}),
+          status:'신규',memo:JSON.stringify({eventId:event.id,sessionId}),
           attribution_source:normalizeSource(body.attributionSource)
         },now);
+        if (multiple) {
+          // Each day has a separate seat pool. A full or unavailable day must never
+          // undo another day's reservation or imply that both dates were booked.
+          const settled=await Promise.allSettled(ids.map(reserve));
+          const results=settled.map((result,index)=>({
+            id:ids[index],state:result.status==='fulfilled'?result.value:'unconfirmed'
+          }));
+          const status=results.some(r=>r.state==='booked')?201:
+            results.some(r=>r.state==='duplicate')?200:
+            results.some(r=>r.state==='unconfirmed')?503:
+            results.some(r=>r.state==='full')?409:410;
+          return res.status(status).json({results});
+        }
+        const state=await reserve(body.sessionId);
         if (state==='booked') return res.status(201).json({message:'선착순 접수가 완료되었습니다.'});
         if (state==='duplicate') return res.status(200).json({message:'이 연락처로 이미 신청한 회차입니다. 추가로 접수되지 않았습니다.'});
         if (state==='full') return res.status(409).json({error:'선택하신 회차는 정원 50명이 모두 찼습니다.'});

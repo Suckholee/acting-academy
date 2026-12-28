@@ -143,3 +143,59 @@ dialog.schedule-popup[open] { display: flex; flex-direction: column; }
   .schedule-popup .jan-popup-link {min-height:40px;padding-block:6px;margin-top:6px}
   .schedule-popup-content h2 {display:none}
 }
+
+/* Keep both notice titles and the current action accessible while the slides move. */
+dialog.schedule-popup [hidden]{display:none!important}
+.schedule-popup .notice-switch{display:grid;flex:none;grid-template-columns:1fr 1fr;gap:6px;margin:18px var(--popup-gutter) 0;padding:4px;background:#101013;border:1px solid #ffffff20;border-radius:12px}
+.schedule-popup .notice-switch button{min-height:46px;padding:6px 4px;font-size:16px;font-weight:650;letter-spacing:-.03em;color:#e4dfd4;border-radius:8px;background:#242428;white-space:nowrap}
+.notice-switch span{margin-right:6px;font-size:12px;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;opacity:.82}
+.schedule-popup .notice-switch button[aria-pressed=true]{background:#f7e4b8;color:#251b08}
+.schedule-popup .schedule-popup-content{overflow-x:hidden;padding:0;touch-action:pan-y pinch-zoom;word-break:keep-all;overflow-wrap:anywhere}
+.notice-strip{display:flex;transition:transform .45s cubic-bezier(.22,.7,.23,1)}
+.notice-slide{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:24px var(--popup-gutter) 6px}
+.notice-slide .schedule-notice{padding-block:16px 0}
+.notice-slide .schedule-notice-date{font-size:30px}
+.notice-slide h2{font-size:clamp(26px,5.5vw,34px);margin:0 0 18px;line-height:1.26}
+.notice-slide .schedule-popup-eyebrow{margin-bottom:10px}
+.notice-slide .class-line{display:flex;align-items:center;gap:10px 20px;padding:15px 0;border-top:1px solid #ffffff26;flex-wrap:wrap;line-height:1.4}
+.class-line time{color:#ebca8a;font-size:16px;font-weight:650}
+.class-line strong{color:#fff;font-size:19px;letter-spacing:-.035em}
+.notice-slide .class-meta{color:#f4d58f;font-size:17px;font-weight:700;margin:14px 0 6px}
+.notice-slide .class-hint{color:#d3d0ca;font-size:15px;line-height:1.6;margin:0}
+.notice-controls{display:flex;flex:none;align-items:center;gap:4px;margin:8px var(--popup-gutter);color:#e4d4b4}
+.schedule-popup .notice-controls button{display:grid;place-items:center;min-width:44px;padding:0;line-height:1;border:1px solid #ffffff30;border-radius:50%;font:26px/1 Arial,sans-serif;color:#fae8c6}
+.schedule-popup .notice-controls [data-play]{font-size:15px;border:0;background:#28282c}
+.notice-position{min-width:56px;text-align:center;letter-spacing:.04em;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
+.notice-progress{height:3px;flex:1;background:#ffffff30;margin:0 12px;border-radius:3px;overflow:hidden}
+.notice-progress span{display:block;background:#f1c76a;height:100%;transform:scaleX(0);transform-origin:left}
+@keyframes notice-time{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.schedule-popup a:is(.jan-popup-link,.audition-results-link){min-height:60px;margin:8px var(--popup-gutter) 20px;padding:10px 14px;color:#19160e;background:var(--gold,#ecc04c);font-size:20px;font-weight:800;line-height:1.3;gap:14px;border:0}
+.schedule-popup a:is(.jan-popup-link,.audition-results-link) span{font-size:1.2em}
+@media(hover:hover){
+  .schedule-popup a:is(.jan-popup-link,.audition-results-link):hover{background:#f8d579}
+  .schedule-popup .notice-switch button[aria-pressed=false]:hover,.schedule-popup .notice-controls button:hover{background:#39352b}
+}
+@media(max-width:500px),(max-height:750px){
+  .schedule-popup .notice-switch{margin-top:10px;gap:4px;padding:3px}
+  .schedule-popup .notice-switch button{font-size:14px;min-height:44px}
+  .notice-switch span{font-size:11px;margin-right:3px}
+  .notice-slide{padding-block:16px 4px}
+  .notice-slide h2{font-size:26px;margin-bottom:14px}
+  .notice-slide .schedule-notice{padding-top:12px}
+  .notice-slide .schedule-notice-date{font-size:25px;margin-bottom:8px}
+  .notice-slide .schedule-notice h3{font-size:20px;margin-bottom:8px}
+  .notice-slide .schedule-notice p:not(.schedule-notice-label):not(.schedule-notice-date),.notice-slide .class-hint{font-size:14px;line-height:1.65}
+  .notice-slide .class-line{gap:5px 12px;padding:12px 0}
+  .class-line time{font-size:14px}.class-line strong{font-size:17px}
+  .notice-slide .class-meta{font-size:16px;margin-top:10px}
+  .notice-controls{margin-block:6px}
+  .schedule-popup a:is(.jan-popup-link,.audition-results-link){min-height:54px;font-size:18px;margin-block:6px 14px}
+}
+@media(max-height:560px){
+  .schedule-popup .event-popup-header{min-height:40px}
+  .schedule-popup .notice-switch{margin-top:4px}
+  .notice-slide{padding-block:6px}
+  .notice-controls{margin-block:2px}
+  .schedule-popup a:is(.jan-popup-link,.audition-results-link){min-height:44px;margin-block:2px 6px}
+}
+@media(prefers-reduced-motion:reduce){.notice-strip{transition:none}}
