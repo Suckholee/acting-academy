@@ -12,11 +12,11 @@ function rosterPath(ids, fields) {
 async function availability(store,event,now) {
   return Promise.all(Object.entries(event.sessions).map(async ([id,session])=>{
     const ids=seatIds(event,id), capacity=ids.length;
-    if(now() >= Date.parse(session.startsAt)) return {id,state:'closed',remaining:0,capacity};
+    if(now() >= Date.parse(session.startsAt)) return {id,state:'closed'};
     const rows=await store.request(rosterPath(ids,'id'));
     if(!Array.isArray(rows) || rows.length>capacity) throw Error('availability');
-    const remaining=capacity-rows.length;
-    return {id,state:remaining?'open':'full',remaining,capacity};
+    // The public form only needs to know whether this date accepts applications.
+    return {id,state:rows.length<capacity?'open':'full'};
   }));
 }
 async function book(store,event,sessionId,record,now) {

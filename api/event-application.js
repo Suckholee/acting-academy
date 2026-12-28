@@ -32,7 +32,7 @@ function createHandler({store = database, limit, now = () => Date.now()} = {}) {
       try {
         if (!store.ready() || !process.env.ADMIN_SESSION_SECRET) throw Error('unavailable');
         return res.status(200).json({sessions:await seats.availability(store,januaryEvent,now)});
-      } catch { return res.status(503).json({error:'잔여석을 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.'}); }
+      } catch { return res.status(503).json({error:'접수 가능 여부를 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.'}); }
     }
     if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({error: '지원하지 않는 요청입니다.'}); }
     if (!auth.sameOrigin(req)) return res.status(403).json({error: '허용되지 않은 요청입니다.'});

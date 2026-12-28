@@ -39,9 +39,13 @@ function fixture(){
     assert.equal(r.code,200);
     assert.equal(r.headers['Cache-Control'],'no-store');
     assert.doesNotMatch(JSON.stringify(r.data),/phone|시험 신청|memo|contact/);
+    for(const session of r.data.sessions) assert.deepEqual(Object.keys(session).sort(),['id','state']);
     return r.data.sessions;
   }
-  return {rows,apply,availability,handle,advance:at=>time=Date.parse(at)};
+  function remaining(){
+    return [monday,tuesday].map(day=>seatIds(event,day).filter(id=>!rows.has(id)).length);
+  }
+  return {rows,apply,availability,remaining,handle,advance:at=>time=Date.parse(at)};
 }
 test('exactly 50 per day, including overlapping applications and the last seat',async t=>{
   const old=process.env.ADMIN_SESSION_SECRET;
@@ -54,7 +58,8 @@ test('exactly 50 per day, including overlapping applications and the last seat',
   const flood=await Promise.all(Array.from({length:80},(_,i)=>f.apply(monday,i)));
   assert.equal(flood.filter(n=>n===201).length,50);
   assert.equal(flood.filter(n=>n===409).length,30);
-  assert.deepEqual((await f.availability()).map(s=>s.remaining),[0,50]);
+  assert.deepEqual(f.remaining(),[0,50]);
+  assert.deepEqual((await f.availability()).map(s=>s.state),['full','open']);
   const repeats=await Promise.all(Array.from({length:12},()=>f.apply(tuesday,0)));
   assert.equal(repeats.filter(n=>n===201).length,1);
   assert.equal(repeats.filter(n=>n===200).length,11);
@@ -65,7 +70,8 @@ test('exactly 50 per day, including overlapping applications and the last seat',
   assert.equal(final.filter(n=>n===409).length,19);
   assert.equal(f.rows.size,100);
   f.rows.delete(seatIds(event,tuesday)[7]);
-  assert.deepEqual((await f.availability()).map(s=>s.remaining),[0,1]);
+  assert.deepEqual(f.remaining(),[0,1]);
+  assert.deepEqual((await f.availability()).map(s=>s.state),['full','open']);
   f.advance(event.sessions[monday].startsAt);
   assert.equal(await f.apply(monday,200),410);
   assert.equal(await f.apply(tuesday,200),201);
@@ -113,7 +119,8 @@ test('both dates share a submission but preserve individual seats, capacity and 
   const attempts=await Promise.all(Array.from({length:10},()=>send(both)));
   assert.equal(f.rows.size,2);
   assert.equal(attempts.flatMap(r=>r.data.results).filter(r=>r.state==='booked').length,2);
-  assert.deepEqual((await f.availability()).map(s=>s.remaining),[49,49]);
+  assert.deepEqual(f.remaining(),[49,49]);
+  assert.deepEqual((await f.availability()).map(s=>s.state),['open','open']);
   assert.deepEqual((await send(both)).data.results.map(r=>r.state),['duplicate','duplicate']);
   assert.deepEqual((await send([monday],81)).data.results,[{id:monday,state:'booked'}]);
   assert.deepEqual((await send(both,81)).data.results.map(r=>r.state),['duplicate','booked']);
@@ -121,7 +128,8 @@ test('both dates share a submission but preserve individual seats, capacity and 
   assert.deepEqual((await send(both,82)).data.results.map(r=>r.state),['full','booked']);
   f.advance(event.sessions[monday].startsAt);
   assert.deepEqual((await send(both,83)).data.results.map(r=>r.state),['closed','booked']);
-  assert.deepEqual((await f.availability()).map(s=>s.remaining),[0,46]);
+  assert.deepEqual(f.remaining(),[0,46]);
+  assert.deepEqual((await f.availability()).map(s=>s.state),['closed','open']);
 });
 
 test('choosing both checkboxes sends one request and shows a separate result for each day',async()=>{
@@ -138,10 +146,14 @@ test('choosing both checkboxes sends one request and shows a separate result for
       requests.push(JSON.parse(options.body));
       return {ok:true,status:201,json:async()=>({results:[{id:monday,state:'booked'},{id:tuesday,state:'full'}]})};
     }
-    return {ok:true,json:async()=>({sessions:[monday,tuesday].map(id=>({id,state:'open',remaining:12}))})};
+    return {ok:true,json:async()=>({sessions:[monday,tuesday].map(id=>({id,state:'open'}))})};
   };
   require('node:vm').runInNewContext(fs.readFileSync('published-source/january-lecture.js','utf8'),{document,fetch,window:{addEventListener(){}},setInterval(){}});
   await tick();
+  assert.doesNotMatch(form.textContent,/잔여|[0-9]+석/);
+  assert.ok(!q('#refresh'));
+  assert.ok(q('#retry-status').hidden);
+  assert.ok(inputs.every(input=>input.closest('label').querySelector('.session-status').hidden));
   assert.equal(q('button[type=submit]').disabled,true);
   q('#both-dates').click();
   assert.ok(inputs.every(input=>input.checked));
@@ -153,4 +165,31 @@ test('choosing both checkboxes sends one request and shows a separate result for
   assert.equal(requests.length,1);assert.deepEqual(requests[0].sessionIds,[monday,tuesday]);
   assert.match(q('#receipt-title').textContent,/한 회차만/);
   assert.match(q('#receipt-session').textContent,/11일.*신청 완료.*12일.*정원 마감/);
+});
+
+test('public form only marks unavailable dates and recovers from a failed status check',async()=>{
+  const {document}=parseHTML(fs.readFileSync('published-source/events/'+event.id+'.html','utf8'));
+  const q=s=>document.querySelector(s);
+  const tick=()=>new Promise(resolve=>setImmediate(resolve));
+  let fn,states=null;
+  const fetch=async()=>states?{ok:true,json:async()=>({sessions:[monday,tuesday].map((id,i)=>({id,state:states[i]}))})}:{ok:false};
+  require('node:vm').runInNewContext(fs.readFileSync('published-source/january-lecture.js','utf8'),{document,fetch,window:{addEventListener(){}},setInterval(callback){fn=callback}});
+  await tick();
+  assert.equal(q('#retry-status').hidden,false);
+  assert.ok(q('button[type=submit]').disabled);
+  states=['full','open'];
+  q('#retry-status').click();await tick();
+  assert.ok(q('#retry-status').hidden);
+  const [first,second]=document.querySelectorAll('input[name=sessionId]');
+  const label=input=>input.closest('label').querySelector('.session-status');
+  assert.ok(first.disabled);assert.equal(label(first).textContent,'정원 마감');
+  assert.ok(!second.disabled&&label(second).hidden);
+  assert.ok(q('#both-dates').hidden);
+  states=['open','open'];fn();await tick();
+  assert.ok(!first.disabled&&label(first).hidden&&!q('#both-dates').hidden);
+  states=['closed','closed'];fn();await tick();
+  assert.ok(first.disabled&&second.disabled&&q('button[type=submit]').disabled);
+  assert.equal(label(second).textContent,'접수 종료');
+  assert.doesNotMatch(document.body.textContent,/잔여|[0-9]+석/);
+  assert.doesNotMatch(fs.readFileSync('published-source/notices.html','utf8'),/잔여석/);
 });
