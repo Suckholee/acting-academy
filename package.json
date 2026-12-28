@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "vite",
     "build:react": "vite build",
-    "build": "node scripts/build-published.cjs",
+    "build": "node scripts/build-published.cjs && node scripts/verify-january-public.cjs && node --test tests/january-lecture.test.cjs",
     "test": "node --test tests/*.test.cjs",
     "build:legacy": "esbuild src/materials/app.js --bundle --format=esm --minify --outfile=dist/materials-app.js && node scripts/build-real-trainers.cjs && node scripts/build-head-trainer.cjs && node scripts/build-kim-hyung-min.cjs && node scripts/build-pyeon-bo-seung.cjs && node scripts/build-atmosphere.cjs && node scripts/build-instructor-group.cjs && node scripts/build-instructor-scenes.cjs && node scripts/build-real-imagery.cjs && node scripts/build-tuition.cjs && node scripts/build-real-facilities.cjs && node scripts/build-operation-info.cjs && node scripts/build-student-scenarios.cjs && node scripts/build-sharing.cjs && node scripts/build-branding.cjs && node scripts/build-profile-overview.cjs",
     "preview:published": "node scripts/preview-published.cjs"
