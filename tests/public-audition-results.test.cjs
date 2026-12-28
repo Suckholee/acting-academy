@@ -60,3 +60,26 @@ test('notice lookup errors leave a direct link without disabling casting',async(
  assert.equal(document.querySelector('main a').getAttribute('href'),'/notices#first-round');
  assert.ok(document.querySelector('h1'));
 });
+
+test('the listing retains its results anchor when filters render before the notice loads', async()=>{
+ const {document,window}=parseHTML('<html><body><main id="casting-root"></main></body></html>');
+ const root=document.querySelector('main'),location=new URL('https://example.test/auditions?q=drama#first-round');
+ const history={replaceState(_state,_title,path){location.href=new URL(path,location).href;}};
+ let release;
+ const delayed=new Promise(resolve=>{release=resolve;});
+ const fetch=async url=>url==='/api/casting'?{ok:true,json:async()=>({calls:[]})}:delayed;
+ const build=buildSync({entryPoints:['src/casting/app.js'],bundle:true,platform:'browser',format:'cjs',write:false});
+ const module={exports:{}};
+ vm.runInNewContext(build.outputFiles[0].text,{module,document,window,location,history,URL,URLSearchParams,fetch});
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.ok(root.querySelector('.public-call-grid'),root.textContent);
+ assert.equal(location.hash,'#first-round');
+ assert.equal(location.search,'?q=drama');
+ const box=root.querySelector('details#first-round');
+ let scrolled=false;
+ box.scrollIntoView=()=>{scrolled=true;};
+ release({ok:true,json:async()=>({pages:{'/collections/notices-1':encode('notices-1',[record])}})});
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.ok(box.open && scrolled);
+ assert.ok(box.querySelector('.round-greeting'));
+});

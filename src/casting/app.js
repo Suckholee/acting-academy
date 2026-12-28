@@ -69,7 +69,8 @@ async function publicHome(){
   count.textContent='공고 '+calls.length+'건'+(condition?' · 조건에 맞는 배역 '+matching+'개':' · 모집 배역 '+calls.reduce((sum,c)=>sum+(c.document.roles?.length||0),0)+'개');
   grid.replaceChildren(...calls.map(c=>referenceCard({...c,matchingRoles:condition?(c.document.roles||[]).filter(r=>roleCondition(r)===condition):[]})));
   if(!calls.length)grid.append(el('p','조건에 맞는 오디션 공고가 없습니다.',{class:'reference-empty'}));
-  const query=new URLSearchParams(location.search);condition?query.set('condition',condition):query.delete('condition');search.value.trim()?query.set('q',search.value.trim()):query.delete('q');saved.checked?query.set('saved','1'):query.delete('saved');history.replaceState(null,'',location.pathname+(query.size?'?'+query:''));
+  const query=new URLSearchParams(location.search);condition?query.set('condition',condition):query.delete('condition');search.value.trim()?query.set('q',search.value.trim()):query.delete('q');saved.checked?query.set('saved','1'):query.delete('saved');
+  history.replaceState(null,'',location.pathname+(query.size?'?'+query:'')+location.hash);
  }
  filters.onsubmit=e=>{e.preventDefault();render();};search.value=params.get('q')||'';search.oninput=phase.onchange=roleType.onchange=order.onchange=saved.onchange=render;render();
 }
