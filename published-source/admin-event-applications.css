@@ -17,3 +17,29 @@ td details{min-width:240px;max-width:340px;white-space:normal}td summary{color:#
   color: #213047;
   font: inherit;
 }
+
+#session-totals{display:grid;grid-template-columns:1fr 2fr 2fr;gap:12px;margin-bottom:16px}
+#session-totals button{text-align:left;padding:14px 18px;color:#253850;border-radius:10px;word-break:keep-all}
+#session-totals button[aria-pressed=true]{background:#192d47;border-color:#192d47;color:#fff;box-shadow:inset 0 -4px #e9c172}
+#session-totals strong,#session-totals span{display:block}
+#session-totals span{font-size:14px;margin-top:3px}
+#sms-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px;background:#fff;border:1px solid #cedae8;border-radius:10px;word-break:keep-all}
+#sms-tools h2{font-size:18px;margin:0}
+#sms-tools p{font-size:13px;margin:4px 0 0;color:#475b72}
+#sms-tools #sms-count{font-size:15px;font-weight:700;color:#125788}
+.sms-buttons{display:flex;gap:10px;flex-wrap:wrap}
+#copy-sms{color:#fff;background:#154b7e;border-color:#154b7e}
+#sms-feedback,#sms-manual{flex-basis:100%;min-width:0}
+#sms-feedback:empty{display:none}
+.per-session tr>:nth-child(n+4):nth-child(-n+7){display:none}
+@media(max-width:800px){
+  #session-totals{grid-template-columns:1fr;gap:8px}
+  #session-totals button{padding:10px 14px}
+  #session-totals button:first-child{display:flex;align-items:center;justify-content:space-between}
+  #sms-tools{padding:16px}
+  .sms-buttons{width:100%}
+  .sms-buttons button{flex:1 1 auto;padding:10px;font-size:14px}
+  .record-actions{position:static;box-shadow:none}
+  #login input{min-width:0;max-width:100%}
+  #login label{width:100%}
+}
